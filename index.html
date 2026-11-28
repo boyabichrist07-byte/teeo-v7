@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEEO V7 - Prof BOYA - BTS1 / BTS2</title>
+<style>body{font-family:Arial;background:#f2f4f8;margin:0;padding:15px}.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px #0001}h1{color:#0b4a8f}input,select,textarea{width:100%;padding:13px;margin:8px 0;border:2px solid #ddd;border-radius:10px;font-size:16px}button{width:100%;padding:14px;border:0;border-radius:10px;background:#0b4a8f;color:#fff;font-size:17px;font-weight:700;margin-top:8px}button:disabled{background:#aaa}.green{background:#0a8a4a}.gris{background:#eee;color:#333}.q{border:1px solid #eee;border-radius:10px;padding:10px;margin:8px 0}.ok{background:#d9f9e3;padding:12px;border-radius:10px}</style>
+</head><body>
+<h1>TEEO V7 - Prof BOYA</h1><p>BTS1 / BTS2 - FCGE / RHCOM / IDA</p>
+
+<div class="card" id="accueil">
+<h2>👨‍🎓 Espace Étudiant</h2>
+<label>Code du devoir</label><input id="codeEleve" placeholder="Ex: BTS1-01">
+<label>TON NOM *</label><input id="nom" placeholder="Ex: KOUASSI">
+<label>TON PRÉNOM *</label><input id="prenom" placeholder="Ex: Yao">
+<button onclick="commencer()">COMMENCER LE DEVOIR</button>
+<p id="msgEleve" style="color:red"></p>
+</div>
+
+<div class="card" id="zoneDevoir" style="display:none">
+<h2 id="titreDevoir"></h2><div id="questions"></div>
+<button class="green" onclick="envoyer()">✅ ENVOYER MON DEVOIR</button>
+</div>
+
+<div class="card" id="confirmation" style="display:none"></div>
+
+<div class="card">
+<h2>👨‍🏫 Espace Prof</h2>
+<label>Code Prof</label><input id="codeProf" type="password" placeholder="Code Prof">
+<button onclick="ouvrirProf()">Ouvrir volet Prof</button>
+<div id="zoneProf" style="display:none">
+<hr><h3>Créer un devoir</h3>
+<input id="codeDevoir" placeholder="Code : Ex BTS1-01">
+<input id="titre" placeholder="Titre : Ex Devoir Compta 1">
+<textarea id="q1" placeholder="Question 1 : ... | Réponse A | Réponse B | Réponse C | Bonne réponse (A/B/C) - Ex: 2+2 ? | 3 | 4 | 5 | B"></textarea>
+<textarea id="q2" placeholder="Question 2 (optionnel) - même format"></textarea>
+<button onclick="creerDevoir()">Créer le devoir</button>
+<hr><h3>Résultats reçus</h3><div id="resultats"></div>
+<button class="gris" onclick="effacerResultats()">Effacer les anciens scores bloqués</button>
+</div>
+</div>
+
+<script>
+let devoirs = JSON.parse(localStorage.getItem('teeo_v7_devoirs')||'{}');
+let copies = JSON.parse(localStorage.getItem('teeo_v7_copies')||'[]');
+let devoirActuel=null, eleveActuel=null;
+
+function commencer(){
+  let code=document.getElementById('codeEleve').value.trim().toUpperCase();
+  let nom=document.getElementById('nom').value.trim();
+  let prenom=document.getElementById('prenom').value.trim();
+  if(!code||!nom||!prenom){document.getElementById('msgEleve').innerText='⚠️ Mets le Code + TON NOM + TON PRÉNOM pour continuer';return;}
+  if(!devoirs[code]){document.getElementById('msgEleve').innerText='⚠️ Code introuvable. Demande le bon code à Prof BOYA';return;}
+  devoirActuel=devoirs[code]; eleveActuel={nom,prenom,code,date:new Date().toLocaleString()};
+  document.getElementById('accueil').style.display='none';
+  document.getElementById('zoneDevoir').style.display='block';
+  document.getElementById('titreDevoir').innerText=devoirActuel.titre+' - '+nom+' '+prenom;
+  let html='';
+  devoirActuel.questions.forEach((q,i)=>{
+    html+='<div class="q"><b>Q'+(i+1)+': '+q.q+'</b><br>';
+    ['A','B','C'].forEach((l,j)=>{html+='<label><input type="radio" name="q'+i+'" value="'+l+'"> '+l+') '+q.rep[j]+'</label><br>';});
+    html+='</div>';
+  });
+  document.getElementById('questions').innerHTML=html;
+}
+function envoyer(){
+  let score=0, total=devoirActuel.questions.length;
+  devoirActuel.questions.forEach((q,i)=>{
+    let c=document.querySelector('input[name="q'+i+'"]:checked');
+    if(c && c.value===q.bonne) score++;
+  });
+  let copie={...eleveActuel, titre:devoirActuel.titre, score, total, id:Date.now()};
+  copies.push(copie); localStorage.setItem('teeo_v7_copies',JSON.stringify(copies));
+  document.getElementById('zoneDevoir').style.display='none';
+  document.getElementById('confirmation').style.display='block';
+  document.getElementById('confirmation').innerHTML='<div class="ok"><h2>✅ Devoir bien transmis à Prof BOYA !</h2><p><b>'+eleveActuel.nom+' '+eleveActuel.prenom+'</b><br>Devoir : '+devoirActuel.titre+'<br>Score : '+score+' / '+total+'</p><p>Tu peux fermer la page.</p></div><button onclick="location.reload()">Faire un autre devoir</button>';
+}
+function ouvrirProf(){
+  if(document.getElementById('codeProf').value!=='BOYA-2026'){alert('Code Prof incorrect');return;}
+  document.getElementById('zoneProf').style.display='block'; afficherResultats();
+}
+function creerDevoir(){
+  let code=document.getElementById('codeDevoir').value.trim().toUpperCase();
+  let titre=document.getElementById('titre').value.trim();
+  if(!code||!titre){alert('Mets un Code et un Titre');return;}
+  let questions=[];
+  ['q1','q2'].forEach(id=>{
+    let v=document.getElementById(id).value.trim(); if(!v) return;
+    let p=v.split('|'); if(p.length>=5) questions.push({q:p[0],rep:[p[1],p[2],p[3]],bonne:p[4].trim().toUpperCase()});
+  });
+  if(!questions.length){alert('Mets au moins 1 question au format : Question | A | B | C | B');return;}
+  devoirs[code]={titre,questions}; localStorage.setItem('teeo_v7_devoirs',JSON.stringify(devoirs));
+  alert('Devoir '+code+' créé ! Donne ce code aux étudiants.');
+}
+function afficherResultats(){
+  if(!copies.length){document.getElementById('resultats').innerHTML='Aucune copie pour le moment';return;}
+  document.getElementById('resultats').innerHTML=copies.map(c=>'<div class="q"><b>'+c.nom+' '+c.prenom+'</b> - '+c.titre+' - <b>'+c.score+'/'+c.total+'</b><br><small>'+c.date+' - Code: '+c.code+'</small></div>').join('');
+}
+function effacerResultats(){ if(confirm('Effacer toutes les copies ?')){copies=[];localStorage.setItem('teeo_v7_copies','[]');afficherResultats();} }
+</script></body></html>
