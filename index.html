@@ -1,147 +1,27 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEEO V7 - Prof BOYA</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f1f5f9;color:#0f172a}
-header{background:#0f172a;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:28px} header p{opacity:.8;margin:5px 0}
-.container{max-width:900px;margin:20px auto;padding:0 12px}
-.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-h2{margin-top:0} label{display:block;margin:10px 0 5px;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#2563eb;color:white;font-weight:bold;font-size:16px;cursor:pointer;margin-top:12px}
-button.green{background:#16a34a} button.dark{background:#0f172a} button.red{background:#dc2626} button.gray{background:#e2e8f0;color:#0f172a}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qbox{border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:10px}
-.opt{display:flex;gap:8px;margin-top:6px} .opt input[type=radio]{width:20px}
-.badge{display:inline-block;background:#dbeafe;padding:5px 10px;border-radius:20px;font-size:13px;margin:2px}
-.timer{font-size:32px;font-weight:900;text-align:center;color:#dc2626}
-table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left}
-.hidden{display:none} .small{font-size:13px;opacity:.7}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><h1>TEEO V7 - Prof BOYA</h1><p>BTS1 / BTS2 - Espace Étudiant & Prof</p><p>⏱️ Timing 30 min à 1h30 • 📅 Deadline • 🔀 Mélange • 🛡️ Anti-triche</p></header>
-<div class="container">
-
-<!-- ETUDIANT -->
-<div class="card" id="studentCard">
-<h2>🎓 Espace Étudiant</h2>
-<label>Code du devoir</label><input id="codeDevoir" placeholder="Ex: BTS1-01">
-<div class="row"><div><label>Ton Nom</label><input id="nom" placeholder="NOM"></div><div><label>Ton Prénom</label><input id="prenom" placeholder="Prénom"></div></div>
-<label>Ta Classe</label>
-<select id="classe">
-<option value="">-- Choisis ta classe --</option>
-<optgroup label="BTS1"><option>BTS1 RIT</option><option>BTS1 MMA</option><option>BTS1 LOG</option></optgroup>
-<optgroup label="BTS2"><option>BTS2 FCGE</option><option>BTS2 RHCOM</option><option>BTS2 IDA</option><option>BTS2 MSP</option><option>BTS2 GBAT</option></optgroup>
-<option value="AUTRE">Autre classe / Nouvelle classe...</option>
-</select>
-<input id="autreClasse" class="hidden" placeholder="Écris ta classe ex: BTS1 COM">
-<div id="infoDevoir" class="small"></div>
-<button onclick="commencer()">COMMENCER LE DEVOIR</button>
-</div>
-
-<!-- EXAMEN -->
-<div class="card hidden" id="examCard">
-<div class="timer" id="timer">--:--</div>
-<div id="examInfo"></div><div id="questionsZone"></div>
-<button class="green" onclick="terminer()">TERMINER ET ENVOYER ✅</button>
-<p class="small">⚠️ Ne quitte pas la page. Sortie détectée = signalée au prof. Copier-coller désactivé.</p>
-</div>
-
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEEO V7 ULTIME - Prof BOYA</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f9}header{background:#0f172a;color:#fff;padding:20px;text-align:center}.container{max-width:920px;margin:16px auto;padding:0 12px}.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}label{display:block;margin:10px 0 5px;font-weight:bold}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}button{width:100%;padding:13px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}button.green{background:#16a34a}button.dark{background:#0f172a}button.gray{background:#e2e8f0;color:#0f172a}button.red{background:#dc2626}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qbox{border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:10px}.badge{background:#dbeafe;padding:5px 10px;border-radius:20px;font-size:13px}.timer{font-size:32px;font-weight:900;text-align:center;color:#dc2626}.hidden{display:none}.small{font-size:13px;opacity:.7}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left}.corrige{background:#fef9c3;border:2px dashed #eab308;padding:12px;border-radius:10px;margin-top:10px}.corrige textarea{background:#fff}.typeTag{background:#fef9c3;padding:3px 8px;border-radius:10px;font-size:12px}@media(max-width:600px){.row{grid-template-columns:1fr}}</style></head>
+<body><header><h1>TEEO V7 ULTIME - Prof BOYA</h1><p>BTS1 RIT / MMA / LOG • BTS2 FCGE / RHCOM / IDA / MSP / GBAT</p><p>QCM • Vrai/Faux • Ouverte • Calcul • Dissertation • Résumé • Oral • À Trous</p></header><div class="container">
+<div class="card" id="studentCard"><h2>🎓 Espace Étudiant</h2><label>Code du devoir</label><input id="codeDevoir" placeholder="Ex: BTS2-01"><div class="row"><div><label>Ton Nom</label><input id="nom"></div><div><label>Ton Prénom</label><input id="prenom"></div></div><label>Ta Classe</label><select id="classe"><option value="">-- Choisis --</option><optgroup label="BTS1"><option>BTS1 RIT</option><option>BTS1 MMA</option><option>BTS1 LOG</option></optgroup><optgroup label="BTS2"><option>BTS2 FCGE</option><option>BTS2 RHCOM</option><option>BTS2 IDA</option><option>BTS2 MSP</option><option>BTS2 GBAT</option></optgroup><option value="AUTRE">Autre classe...</option></select><input id="autreClasse" class="hidden" placeholder="Écris ta classe"><button onclick="commencer()">COMMENCER LE DEVOIR</button></div>
+<div class="card hidden" id="examCard"><div class="timer" id="timer">--:--</div><div id="examInfo"></div><div id="questionsZone"></div><button class="green" onclick="terminer()">TERMINER ET ENVOYER ✅</button></div>
 <div class="card hidden" id="resultCard"><h2>✅ Résultat</h2><div id="resultText"></div><button onclick="location.reload()">Retour</button></div>
-
-<!-- PROF LOGIN -->
-<div class="card">
-<h2>🔒 Espace Prof</h2>
-<label>Code Prof</label><input id="codeProf" type="password" placeholder="Code Prof">
-<button class="dark" onclick="loginProf()">ENTRER</button>
-<p class="small">Code actuel : BOYA-2026 (à garder secret)</p>
-</div>
-
-<!-- PROF PANEL -->
-<div class="card hidden" id="profCard">
-<h2>👨‍🏫 Créer un Devoir</h2>
-<label>Titre du devoir</label><input id="titre" placeholder="Ex: Devoir Compta BTS2">
-<div class="row"><div><label>Classe ciblée</label><select id="classeCible">
-<option>BTS1 RIT</option><option>BTS1 MMA</option><option>BTS1 LOG</option>
-<option>BTS2 FCGE</option><option>BTS2 RHCOM</option><option>BTS2 IDA</option><option>BTS2 MSP</option><option>BTS2 GBAT</option><option>TOUTES CLASSES</option>
-</select></div><div><label>Code (auto si vide)</label><input id="codeNew" placeholder="Ex: BTS2-01"></div></div>
-<div class="row"><div><label>⏱️ Durée (Timing)</label><select id="duree"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>60 minutes (1h)</option><option value="90">90 minutes (1h30)</option></select></div>
-<div><label>📅 Deadline (Date limite)</label><input id="deadline" type="datetime-local"></div></div>
-<label><input type="checkbox" id="melange" checked style="width:auto"> 🔀 Mélanger les questions pour chaque étudiant</label>
-<label><input type="checkbox" id="antitriche" checked style="width:auto"> 🛡️ Anti-triche (détecter sortie de page)</label>
-<div id="qEditor"></div>
-<button class="gray" onclick="ajoutQuestion()">+ Ajouter une question</button>
-<button class="green" onclick="sauvegarderDevoir()">💾 PUBLIER LE DEVOIR</button>
-<div id="listeDevoirs"></div>
-<h2>📊 Résultats</h2>
-<div id="resultats"></div>
-<button class="gray" onclick="exportCSV()">⬇️ Télécharger résultats (CSV Excel)</button>
-<button class="red" onclick="effacerTout()">🗑️ Tout effacer</button>
-</div>
-</div>
-
+<div class="card"><h2>🔒 Espace Prof</h2><label>Code Prof</label><input id="codeProf" type="password" placeholder="BOYA-2026"><button class="dark" onclick="loginProf()">ENTRER</button></div>
+<div class="card hidden" id="profCard"><h2>👨‍🏫 Créer un Devoir</h2><label>Titre</label><input id="titre" placeholder="Ex: Résumé argumentatif BTS2"><div class="row"><div><label>Classe</label><select id="classeCible"><option>BTS1 RIT</option><option>BTS1 MMA</option><option>BTS1 LOG</option><option>BTS2 FCGE</option><option>BTS2 RHCOM</option><option>BTS2 IDA</option><option>BTS2 MSP</option><option>BTS2 GBAT</option><option>TOUTES CLASSES</option></select></div><div><label>Code</label><input id="codeNew" placeholder="Ex: BTS2-01"></div></div><div class="row"><div><label>⏱️ Durée</label><select id="duree"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>60 min (1h)</option><option value="90">90 min (1h30)</option></select></div><div><label>📅 Deadline</label><input id="deadline" type="datetime-local"></div></div><label><input type="checkbox" id="melange" checked style="width:auto"> 🔀 Mélanger</label><label><input type="checkbox" id="antitriche" checked style="width:auto"> 🛡️ Anti-triche</label>
+<div id="qEditor"></div><button class="gray" onclick="ajoutQuestion()">+ Ajouter une question</button><button class="green" onclick="sauvegarderDevoir()">💾 PUBLIER LE DEVOIR</button><div id="listeDevoirs"></div><h2>📊 Résultats & Corrections</h2><div id="resultats"></div><button class="gray" onclick="exportCSV()">⬇️ Télécharger résultats (CSV)</button><button class="red" onclick="effacerTout()">🗑️ Tout effacer</button></div></div>
 <script>
-let devoirs=JSON.parse(localStorage.getItem('teeo_v7_devoirs')||'[]');
-let resultats=JSON.parse(localStorage.getItem('teeo_v7_resultats')||'[]');
-let current=null, reponses=[], timerInt=null, tempsRestant=0, sorties=0, ordre=[];
-let qCount=0;
-document.getElementById('classe').onchange=e=>{document.getElementById('autreClasse').classList.toggle('hidden',e.target.value!=='AUTRE')};
+let devoirs=JSON.parse(localStorage.getItem('teeo_v7_devoirs')||'[]'), resultats=JSON.parse(localStorage.getItem('teeo_v7_resultats')||'[]');
+let current=null, reponses=[], timerInt=null, tempsRestant=0, sorties=0, ordre=[], qCount=0;
+document.getElementById('classe').onchange=e=>document.getElementById('autreClasse').classList.toggle('hidden',e.target.value!=='AUTRE');
 function save(){localStorage.setItem('teeo_v7_devoirs',JSON.stringify(devoirs));localStorage.setItem('teeo_v7_resultats',JSON.stringify(resultats));}
-function ajoutQuestion(){
- qCount++; let d=document.createElement('div'); d.className='qbox'; d.innerHTML=`<b>Question ${qCount}</b><input placeholder="Écris la question" class="qtext"><div class="opt"><input type="radio" name="q${qCount}"><input placeholder="Option A" class="oa"></div><div class="opt"><input type="radio" name="q${qCount}"><input placeholder="Option B" class="ob"></div><div class="opt"><input type="radio" name="q${qCount}"><input placeholder="Option C" class="oc"></div><div class="opt"><input type="radio" name="q${qCount}"><input placeholder="Option D" class="od"></div><p class="small">Coche la bonne réponse à gauche</p>`;
- document.getElementById('qEditor').appendChild(d);
-}
+function ajoutQuestion(){ qCount++; let d=document.createElement('div'); d.className='qbox'; d.innerHTML=`<b>Question ${qCount}</b><label>1️⃣ Type de question</label><select class="qtype" onchange="changeType(this)"><option value="qcm">✅ QCM (4 choix)</option><option value="vf">✅/❌ Vrai / Faux</option><option value="ouverte">✍️ Question ouverte</option><option value="calcul">🔢 Calcul / Chiffre</option><option value="trou">✏️ À trous</option><option value="dissertation">📝 Dissertation / Cas pratique</option><option value="resume">📄 Résumé de texte argumentatif</option><option value="oral">🎤 Devoir oral</option></select><label>2️⃣ Question / Consigne pour l'étudiant</label><textarea class="qtext" placeholder="Ex: Qu'est-ce que... ? Ou collez le texte à résumer ici..."></textarea><div class="qoptions"><label>3️⃣ Options pour l'étudiant</label><input class="oa" placeholder="Option A"><input class="ob" placeholder="Option B"><input class="oc" placeholder="Option C"><input class="od" placeholder="Option D"><label>👉 Quelle est la BONNE réponse ?</label><select class="bonne"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div class="corrige"><label>🔐 4️⃣ TON ESPACE CORRIGÉ PROF - L'étudiant ne verra JAMAIS ça</label><p class="small">Mets ici TA réponse attendue / ton corrigé / ton barème. Ex: Pour Calcul: 15000. Pour Dissertation: Introduction 2pts, Développement 5pts...</p><textarea class="corrigeProf" placeholder="ÉCRIS ICI TON CORRIGÉ :&#10;Ex: Réponse attendue: Le capital est 15000&#10;Barème: 2 pts si..."></textarea><label>Points pour cette question</label><input class="points" type="number" value="2" min="1" max="20"></div>`;
+ document.getElementById('qEditor').appendChild(d); }
+function changeType(sel){ let box=sel.closest('.qbox'); let t=sel.value; let opt=box.querySelector('.qoptions'); if(t==='qcm'){opt.classList.remove('hidden');} else if(t==='vf'){opt.classList.remove('hidden'); box.querySelector('.oa').value='Vrai'; box.querySelector('.ob').value='Faux'; box.querySelector('.oc').value='-'; box.querySelector('.od').value='-';} else {opt.classList.add('hidden');} }
 ajoutQuestion();
-function sauvegarderDevoir(){
- let qs=[]; document.querySelectorAll('.qbox').forEach((box,i)=>{
-  let radios=box.querySelectorAll('input[type=radio]'); let bonne=[...radios].findIndex(r=>r.checked);
-  if(bonne<0) bonne=0;
-  qs.push({q:box.querySelector('.qtext').value||'Question '+(i+1), opts:[box.querySelector('.oa').value||'A',box.querySelector('.ob').value||'B',box.querySelector('.oc').value||'C',box.querySelector('.od').value||'D'], bonne});
- });
- if(!qs.length) return alert('Ajoute au moins 1 question');
- let code=document.getElementById('codeNew').value.trim()||('BTS-'+Math.floor(Math.random()*90+10));
- let dv={code:code.toUpperCase(), titre:document.getElementById('titre').value||'Devoir '+code, classe:document.getElementById('classeCible').value, duree:+document.getElementById('duree').value, deadline:document.getElementById('deadline').value, melange:document.getElementById('melange').checked, antitriche:document.getElementById('antitriche').checked, qs};
- devoirs.push(dv); save(); alert('✅ Devoir publié ! Code à donner aux étudiants : '+dv.code); renderProf();
-}
-function renderProf(){
- document.getElementById('listeDevoirs').innerHTML='<h3>Devoirs publiés</h3>'+(devoirs.map(d=>`<div><span class="badge">${d.code}</span> <b>${d.titre}</b> - ${d.classe} - ⏱️ ${d.duree} min - 📅 ${d.deadline?new Date(d.deadline).toLocaleString('fr-FR'):'Pas de deadline'} - ${d.qs.length} questions</div>`).join('')||'Aucun devoir');
- document.getElementById('resultats').innerHTML=resultats.length?`<table><tr><th>Nom</th><th>Classe</th><th>Devoir</th><th>Note</th><th>Temps</th><th>Sorties</th><th>Date</th></tr>${resultats.map(r=>`<tr><td>${r.nom} ${r.prenom}</td><td>${r.classe}</td><td>${r.code}</td><td>${r.note}/${r.total}</td><td>${r.temps}</td><td>${r.sorties}</td><td>${r.date}</td></tr>`).join('')}</table>`:'Aucun résultat pour l\'instant';
-}
-function loginProf(){ if(document.getElementById('codeProf').value.trim()==='BOYA-2026'){ document.getElementById('profCard').classList.remove('hidden'); renderProf(); alert('Bienvenue Prof BOYA 👨‍🏫'); } else alert('❌ Code Prof incorrect'); }
-function commencer(){
- let code=document.getElementById('codeDevoir').value.trim().toUpperCase();
- let nom=document.getElementById('nom').value.trim(), prenom=document.getElementById('prenom').value.trim();
- let classe=document.getElementById('classe').value; if(classe==='AUTRE') classe=document.getElementById('autreClasse').value.trim()||'AUTRE';
- if(!code||!nom||!prenom||!classe) return alert('Remplis Code, Nom, Prénom, Classe');
- let dv=devoirs.find(d=>d.code===code); if(!dv) return alert('❌ Code introuvable. Vérifie avec ton prof. Codes dispo: '+devoirs.map(d=>d.code).join(', '));
- if(dv.deadline && new Date()>new Date(dv.deadline)) return alert('⛔ Deadline dépassée ! Devoir fermé le '+new Date(dv.deadline).toLocaleString('fr-FR'));
- current=dv; ordre=dv.qs.map((_,i)=>i); if(dv.melange) ordre.sort(()=>Math.random()-.5);
- reponses=new Array(dv.qs.length).fill(-1); sorties=0; tempsRestant=dv.duree*60;
- document.getElementById('studentCard').classList.add('hidden'); document.getElementById('examCard').classList.remove('hidden');
- document.getElementById('examInfo').innerHTML=`<h3>${dv.titre}</h3><p>${dv.classe} • ⏱️ ${dv.duree} min • 📅 Deadline: ${dv.deadline?new Date(dv.deadline).toLocaleString('fr-FR'):'Aucune'} • ${dv.qs.length} questions</p>`;
- let html=''; ordre.forEach((qi,idx)=>{ let q=dv.qs[qi]; html+=`<div class="qbox"><b>Q${idx+1}. ${q.q}</b>`+q.opts.map((o,oi)=>`<label style="font-weight:normal"><input type="radio" name="ex${idx}" onchange="reponses[${idx}]=${oi}" style="width:auto"> ${o}</label>`).join('')+`</div>`; });
- document.getElementById('questionsZone').innerHTML=html;
- clearInterval(timerInt); timerInt=setInterval(()=>{ tempsRestant--; let m=Math.floor(tempsRestant/60), s=tempsRestant%60; document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); if(tempsRestant<=0){clearInterval(timerInt); alert('⏱️ Temps écoulé ! Envoi automatique.'); terminer(); } },1000);
- if(dv.antitriche){ document.addEventListener('visibilitychange',()=>{ if(document.hidden){sorties++; alert('⚠️ Sortie détectée ! ('+sorties+') Le prof sera informé.'); } }); document.oncopy=e=>e.preventDefault(); document.onpaste=e=>e.preventDefault(); }
-}
-function terminer(){
- if(!current) return; clearInterval(timerInt);
- let score=0; ordre.forEach((qi,idx)=>{ if(reponses[idx]===current.qs[qi].bonne) score++; });
- let tempsUtilise=current.duree*60-tempsRestant; let mm=Math.floor(tempsUtilise/60);
- let r={nom:document.getElementById('nom').value, prenom:document.getElementById('prenom').value, classe:document.getElementById('classe').value==='AUTRE'?document.getElementById('autreClasse').value:document.getElementById('classe').value, code:current.code, note:score, total:current.qs.length, temps:mm+' min', sorties, date:new Date().toLocaleString('fr-FR')};
- resultats.push(r); save();
- document.getElementById('examCard').classList.add('hidden'); document.getElementById('resultCard').classList.remove('hidden');
- document.getElementById('resultText').innerHTML=`<h3>${r.prenom} ${r.nom} - ${r.classe}</h3><p><b>Devoir:</b> ${current.titre} (${current.code})</p><p style="font-size:32px"><b>${score} / ${current.qs.length}</b></p><p>Temps: ${mm} min • Sorties: ${sorties}</p>`;
-}
-function exportCSV(){ if(!resultats.length) return alert('Pas de résultats'); let csv='Nom,Prenom,Classe,Devoir,Note,Total,Temps,Sorties,Date\n'+resultats.map(r=>`${r.nom},${r.prenom},${r.classe},${r.code},${r.note},${r.total},${r.temps},${r.sorties},${r.date}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='resultats-teeo-v7.csv'; a.click(); }
-function effacerTout(){ if(confirm('Effacer TOUS les devoirs et résultats ?')){ devoirs=[]; resultats=[]; save(); renderProf(); } }
-</script>
-</body>
-</html>
+function sauvegarderDevoir(){ let qs=[]; document.querySelectorAll('.qbox').forEach((box,i)=>{ qs.push({type:box.querySelector('.qtype').value, q:box.querySelector('.qtext').value||'Question '+(i+1), opts:[box.querySelector('.oa').value||'A',box.querySelector('.ob').value||'B',box.querySelector('.oc').value||'C',box.querySelector('.od').value||'D'], bonne:['A','B','C','D'].indexOf(box.querySelector('.bonne').value), corrige:box.querySelector('.corrigeProf').value||'', points:+box.querySelector('.points').value||2}); }); let code=document.getElementById('codeNew').value.trim()||('BTS-'+Math.floor(Math.random()*90+10)); let dv={code:code.toUpperCase(), titre:document.getElementById('titre').value||'Devoir '+code, classe:document.getElementById('classeCible').value, duree:+document.getElementById('duree').value, deadline:document.getElementById('deadline').value, melange:document.getElementById('melange').checked, antitriche:document.getElementById('antitriche').checked, qs}; devoirs.push(dv); save(); alert('✅ Publié ! Code : '+dv.code); renderProf(); }
+function renderProf(){ document.getElementById('listeDevoirs').innerHTML='<h3>Devoirs publiés</h3>'+(devoirs.map(d=>`<div><span class="badge">${d.code}</span> <b>${d.titre}</b> - ${d.classe} - ⏱️ ${d.duree} min - 📅 ${d.deadline?new Date(d.deadline).toLocaleString('fr-FR'):'Pas de deadline'} - ${d.qs.length} questions</div><div class="small">Tes corrigés: ${d.qs.map((q,i)=>`Q${i+1}: ${q.corrige||'(pas de corrigé)'}`).join(' | ')}</div>`).join('')||'Aucun devoir'); document.getElementById('resultats').innerHTML=resultats.length?`<table><tr><th>Nom</th><th>Classe</th><th>Devoir</th><th>Note auto</th><th>Réponses + Ton corrigé</th><th>Temps</th></tr>${resultats.map(r=>`<tr><td>${r.nom} ${r.prenom}</td><td>${r.classe}</td><td>${r.code}</td><td>${r.note}/${r.totalAuto}</td><td><details><summary>Voir + Corriger</summary>${r.details}</details></td><td>${r.temps}</td></tr>`).join('')}</table>`:'Aucun résultat'; }
+function loginProf(){ if(document.getElementById('codeProf').value.trim()==='BOYA-2026'){document.getElementById('profCard').classList.remove('hidden'); renderProf(); alert('Bienvenue Prof BOYA');} else alert('❌ Code incorrect'); }
+function commencer(){ let code=document.getElementById('codeDevoir').value.trim().toUpperCase(); let nom=document.getElementById('nom').value.trim(), prenom=document.getElementById('prenom').value.trim(); let classe=document.getElementById('classe').value; if(classe==='AUTRE') classe=document.getElementById('autreClasse').value.trim()||'AUTRE'; if(!code||!nom||!prenom||!classe) return alert('Remplis Code, Nom, Prénom, Classe'); let dv=devoirs.find(d=>d.code===code); if(!dv) return alert('❌ Code introuvable. Codes: '+devoirs.map(d=>d.code).join(', ')); if(dv.deadline && new Date()>new Date(dv.deadline)) return alert('⛔ Deadline dépassée !'); current=dv; ordre=dv.qs.map((_,i)=>i); if(dv.melange) ordre.sort(()=>Math.random()-.5); reponses=new Array(dv.qs.length).fill(''); sorties=0; tempsRestant=dv.duree*60; document.getElementById('studentCard').classList.add('hidden'); document.getElementById('examCard').classList.remove('hidden'); document.getElementById('examInfo').innerHTML=`<h3>${dv.titre}</h3><p>${dv.classe} • ⏱️ ${dv.duree} min • 📅 ${dv.deadline?new Date(dv.deadline).toLocaleString('fr-FR'):'Aucune'} • ${dv.qs.length} questions</p>`; let html=''; ordre.forEach((qi,idx)=>{ let q=dv.qs[qi]; let label={qcm:'✅ QCM',vf:'✅/❌ VRAI/FAUX',ouverte:'✍️ OUVERTE',calcul:'🔢 CALCUL',trou:'✏️ À TROUS',dissertation:'📝 DISSERTATION',resume:'📄 RÉSUMÉ',oral:'🎤 ORAL'}[q.type]; html+=`<div class="qbox"><span class="typeTag">${label} • ${q.points} pts</span> <b>Q${idx+1}. ${q.q}</b>`; if(q.type==='qcm'||q.type==='vf'){ let opts=q.type==='vf'?['Vrai','Faux']:q.opts; html+=opts.map((o,oi)=> oi<2||q.type==='qcm'?`<label style="font-weight:normal"><input type="radio" name="ex${idx}" onchange="reponses[${idx}]=${oi}" style="width:auto"> ${o}</label>`:'').join(''); } else if(q.type==='calcul'||q.type==='trou'){ html+=`<input placeholder="Tape ta réponse ici" oninput="reponses[${idx}]=this.value">`; } else if(q.type==='oral'){ html+=`<p class="small">🎤 Prépare 2 min, écris ton plan + texte à dire.</p><textarea placeholder="Ton plan + texte d'oral..." oninput="reponses[${idx}]=this.value"></textarea>`; } else { html+=`<textarea placeholder="Écris ta réponse ici..." oninput="reponses[${idx}]=this.value"></textarea>`; } html+=`</div>`; }); document.getElementById('questionsZone').innerHTML=html; clearInterval(timerInt); timerInt=setInterval(()=>{tempsRestant--; let m=Math.floor(tempsRestant/60),s=tempsRestant%60; document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); if(tempsRestant<=0){clearInterval(timerInt); alert('⏱️ Temps écoulé !'); terminer();}},1000); if(dv.antitriche){document.addEventListener('visibilitychange',()=>{if(document.hidden){sorties++; alert('⚠️ Sortie détectée ('+sorties+')');}}); document.oncopy=e=>e.preventDefault(); document.onpaste=e=>e.preventDefault();} }
+function terminer(){ if(!current) return; clearInterval(timerInt); let score=0, totalAuto=0, details=''; ordre.forEach((qi,idx)=>{ let q=current.qs[qi]; let rep=reponses[idx]; let txt=''; if(q.type==='qcm'||q.type==='vf'){ totalAuto+=q.points; let ok=(rep===q.bonne); if(ok) score+=q.points; txt=`<b>Q${idx+1} [${q.type} ${q.points}pts]</b> ${q.q}<br>Réponse élève: ${q.opts[rep]||'vide'} ${ok?'✅':'❌'}<br><b>Ton corrigé:</b> ${q.corrige||q.opts[q.bonne]}`; } else if(q.type==='calcul'||q.type==='trou'){ totalAuto+=q.points; let ok=String(rep).trim().toLowerCase()===String(q.corrige).trim().toLowerCase() && rep!==''; if(ok) score+=q.points; txt=`<b>Q${idx+1} [${q.type} ${q.points}pts]</b> ${q.q}<br>Réponse élève: ${rep} ${ok?'✅':'❌'}<br><b>Ton corrigé:</b> ${q.corrige}`; } else { txt=`<b>Q${idx+1} [${q.type} ${q.points}pts - À CORRIGER]</b> ${q.q}<br>Réponse élève: <i>${String(rep||'vide').substring(0,800)}</i><br><b>Ton corrigé:</b> ${q.corrige||'(pas de corrigé)'}`; } details+=txt+'<br><br>'; }); let tempsUtilise=current.duree*60-tempsRestant; let mm=Math.floor(tempsUtilise/60); let r={nom:document.getElementById('nom').value, prenom:document.getElementById('prenom').value, classe:document.getElementById('classe').value==='AUTRE'?document.getElementById('autreClasse').value:document.getElementById('classe').value, code:current.code, note:score, totalAuto, details, temps:mm+' min', sorties, date:new Date().toLocaleString('fr-FR')}; resultats.push(r); save(); document.getElementById('examCard').classList.add('hidden'); document.getElementById('resultCard').classList.remove('hidden'); document.getElementById('resultText').innerHTML=`<h3>${r.prenom} ${r.nom} - ${r.classe}</h3><p><b>${current.titre} (${current.code})</b></p><p style="font-size:28px"><b>Note auto: ${score} / ${totalAuto}</b></p><p>+ Questions à corriger par le prof</p><p>Temps: ${mm} min • Sorties: ${sorties}</p>`; }
+function exportCSV(){ if(!resultats.length) return alert('Pas de résultats'); let csv='Nom,Prenom,Classe,Devoir,NoteAuto,TotalAuto,Temps,Sorties,Date\n'+resultats.map(r=>`${r.nom},${r.prenom},${r.classe},${r.code},${r.note},${r.totalAuto},${r.temps},${r.sorties},${r.date}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='resultats-teeo-v7.csv'; a.click(); }
+function effacerTout(){ if(confirm('Effacer TOUS les devoirs et résultats ?')){devoirs=[]; resultats=[]; save(); renderProf();} }
+</script></body></html>
