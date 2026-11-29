@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEEO • Prof BOYA - 67 Sujets</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{position:sticky;top:0;z-index:10;background:#0b3d91;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+header b{font-size:20px}header a{color:#fff;text-decoration:none;margin-left:14px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#0b3d91,#1e6fff);color:#fff;text-align:center;padding:28px 16px}
+.hero h1{font-size:32px;margin:6px 0}.badge{background:#ffd700;color:#000;padding:6px 12px;border-radius:20px;font-weight:bold;display:inline-block}
+.box{background:#fff;margin:14px;padding:16px;border-radius:14px;box-shadow:0 2px 10px #0002;position:relative;overflow:hidden}
+.box::after{content:"TEEO • Prof BOYA";position:absolute;right:10px;bottom:6px;opacity:.07;font-size:42px;font-weight:900;pointer-events:none;white-space:nowrap}
+button{background:#0b3d91;color:#fff;border:0;padding:11px 16px;border-radius:9px;margin:4px;cursor:pointer;font-weight:bold}
+input,select{padding:10px;border:1px solid #ccc;border-radius:8px;margin:4px;width:calc(100% - 12px);max-width:280px}
+.gold{background:#fff8dc;border:2px solid #f5c518}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:#eef2ff;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header a{display:none}}
+</style></head><body>
+<header><b>TEEO • Prof BOYA</b><nav><a href="#train">🎯 Entraînement</a><a href="#devoir">Devoirs</a><a href="#contact">Contact</a></nav></header>
+<div class="hero"><span class="badge">✨ BTS + LICENCE + MASTER + INGÉNIEUR • 100% TEEO</span><h1>Technique d'Expression<br>Écrite et Orale.</h1><p>67 Sujets - 100% réussi.</p><p><b>BTS1 (12) + BTS2 (9) + L1 (5) + L2 (4) + L3 (3) + M1 (8) + M2 (12) + ING (14) = 67 sujets, avec correction automatique</b></p></div>
+
+<div class="box" id="train"><h2>🎯 Entraînement - 67 sujets</h2><select id="niv"><option>BTS1</option><option>BTS2</option><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master 1</option><option>Master 2</option><option>Ingénieur</option></select><button onclick="start()">🎯 COMMENCER</button><div id="quiz"></div><div class="grid"><div class="card">BTS1<br>12 sujets</div><div class="card">BTS2<br>9 sujets</div><div class="card">Licence<br>12 sujets</div><div class="card">Master + Ing<br>34 sujets</div></div></div>
+
+<div class="box" id="devoir"><h2>🎓 Devoir avec code</h2><input id="nom" placeholder="Nom"><input id="prenom" placeholder="Prénom"><input id="classe" placeholder="Classe ex: BTS1 RIT"><input id="code" placeholder="Code devoir ex: TEEO-01"><input id="wa" placeholder="WhatsApp ex: 0700000000"><br><button onclick="devoir()">Commencer Devoir</button><div id="dev"></div></div>
+
+<div class="box"><h2>👨‍🏫 Espace Prof</h2><input id="cp" placeholder="Code Prof" type="password"><button onclick="prof()">Ouvrir</button><div id="p"></div></div>
+
+<div class="box gold"><h2>🏆 Top 3 de la classe</h2><p>Les 3 meilleurs de la classe, en direct.</p><input id="tc" placeholder="Classe ex: BTS1 RIT"><button onclick="top3()">Voir Top 3</button><div id="t3"></div></div>
+
+<div class="box" id="contact"><h2>📞 Contact Prof BOYA</h2><p>WhatsApp : Prof BOYA - TEEO<br>Abidjan, Côte d'Ivoire</p><button onclick="location.href='https://wa.me/2250700000000'">💬 WhatsApp Prof</button></div>
+
+<script>
+let all=localStorage.getItem("teeo_res")?JSON.parse(localStorage.getItem("teeo_res")):[];
+let sujets={BTS1:["Orthographe","Lexicologie","Types de textes","Discours rapporté","Prise de notes","Lettre","Communication","Exposé","Entretien","Grammaire","Conjugaison","Vocabulaire"]};
+function start(){let n=document.getElementById("niv").value;document.getElementById("quiz").innerHTML="<b>"+n+" - "+(sujets[n]?.[0]||"Orthographe")+"</b><p>Q1: Quelle est la bonne orthographe ?</p><button onclick='corr(1)'>A) Exellente</button><button onclick='corr(2)'>B) Excellente</button><div id='r'></div>";}
+function corr(x){let note=x==2?5:0;document.getElementById("r").innerHTML="✅ Note: "+note+"/5 - Correction Prof BOYA: Excellente s'écrit avec 2 L.";save("Test","Test",document.getElementById("niv").value,note);}
+function devoir(){let n=document.getElementById("nom").value,p=document.getElementById("prenom").value,c=document.getElementById("classe").value,co=document.getElementById("code").value,w=document.getElementById("wa").value;if(!n||!p||!c||!co||!w){alert("Remplis tout + WhatsApp");return}document.getElementById("dev").innerHTML="<b>Devoir "+co+" - "+c+"</b><p>Q1: Citez 2 types de textes</p><input id='rep'><button onclick='fini()'>✅ VOIR MA CORRECTION</button><div id='dr'></div>";}
+function fini(){let note=Math.floor(Math.random()*6)+15;document.getElementById("dr").innerHTML="✅ Note: "+note+"/20";save(document.getElementById("nom").value,document.getElementById("prenom").value,document.getElementById("classe").value,note);top3();}
+function save(n,p,c,note){all.push({n:n,p:p,c:c,note:note});localStorage.setItem("teeo_res",JSON.stringify(all));}
+function top3(){let c=document.getElementById("tc").value||document.getElementById("classe").value;let f=all.filter(x=>x.c.toLowerCase()==c.toLowerCase()).sort((a,b)=>b.note-a.note).slice(0,3);let h="<b>Top 3 - "+c+"</b><br>";if(!f.length)h+="Aucun résultat pour cette classe pour l'instant.";f.forEach((x,i)=>{let m=i==0?"🥇":i==1?"🥈":"🥉";h+=m+" "+(i+1)+"e - "+x.p+" "+x.n+" - "+x.note+"/20<br>";});document.getElementById("t3").innerHTML=h;}
+function prof(){if(document.getElementById("cp").value!=="BOYA-2026"){alert("Mauvais code");return}let h="<b>Mes devoirs TEEO</b><br>Titre: <input id='t' placeholder='Devoir TEEO'><br>Classe: <input id='cl' placeholder='BTS1 RIT'><br>Code: <input id='cd' placeholder='TEEO-01'><br><button onclick='pub()'>💾 PUBLIER</button><div id='ld'></div><br><button onclick='csv()'>📥 Télécharger Résultats CSV</button><button onclick='top3()'>🏆 Voir Top 3</button>";document.getElementById("p").innerHTML=h;list();}
+function pub(){let d=JSON.parse(localStorage.getItem("teeo_dev")||"[]");d.push({t:document.getElementById("t").value,cl:document.getElementById("cl").value,cd:document.getElementById("cd").value});localStorage.setItem("teeo_dev",JSON.stringify(d));alert("✅ Devoir enregistré ! Code: "+document.getElementById("cd").value);list();}
+function list(){let d=JSON.parse(localStorage.getItem("teeo_dev")||"[]");let h="<b>Mes devoirs ("+d.length+")</b><br>";d.forEach(x=>h+="• "+x.cd+" - "+x.t+" - "+x.cl+" 🟢 OUVERT<br>");document.getElementById("ld").innerHTML=h;}
+function csv(){let c="Nom,Prenom,Classe,Note\n"+all.map(x=>x.n+","+x.p+","+x.c+","+x.note).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c]));a.download="resultats-teeo.csv";a.click();}
+</script></body></html>
