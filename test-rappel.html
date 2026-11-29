@@ -1,3 +1,71 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rappel TEEO</title><style>body{font-family:Arial;margin:0;background:#f4f6f8;text-align:center}.box{background:#fff;margin:14px;padding:16px;border-radius:14px}input,textarea{padding:10px;margin:4px;border:1px solid #ccc;border-radius:8px;width:90%;max-width:320px}textarea{height:70px}button{background:#25D366;color:#fff;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;font-size:16px}</style></head><body>
-<div class="box"><h2>⏰ Rappel WhatsApp - TEEO</h2><p>Prof BOYA</p><input id="c" placeholder="Classe ex: Licence 3 RHCOM"><input id="d" placeholder="Date ex: Lundi 02 Déc à 10h"><textarea id="m" placeholder="Message ex: N'oubliez pas le devoir TEEO-01"></textarea><br><button onclick="send()">💬 ENVOYER RAPPEL WHATSAPP</button><div id="r"></div></div>
-<script>function send(){if(!c.value||!m.value){alert("Mets classe + message");return}let t="📚 RAPPEL TEEO - Prof BOYA%0A%0AClasse: "+c.value+"%0A"+(d.value?"Date: "+d.value+"%0A":"")+"Message: "+m.value+"%0A%0A✅ Merci de confirmer.";r.innerHTML="<br><a href='https://wa.me/?text="+t+"' target='_blank'><button>👉 Ouvrir WhatsApp et Envoyer</button></a>";}</script></body></html>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEEO • Prof BOYA - V7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
+header{padding:20px}.logo{font-size:42px;font-weight:900}.logo span{color:#facc15}
+.badge{background:#facc15;color:#111827;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin:8px}
+nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 10px}
+nav a{padding:14px 16px;border-radius:14px;text-decoration:none;font-weight:900;color:white;flex:1;min-width:140px;max-width:200px}
+.b1{background:#2563eb}.b2{background:#f59e0b}.b3{background:#111827;color:#facc15;border:2px solid #facc15}.b4{background:#16a34a}
+.card{background:white;color:#111827;margin:15px;border-radius:18px;padding:20px;text-align:left}
+.card h2{margin-top:0}.btn{display:block;background:#2563eb;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-top:12px}
+.btn-gold{background:#facc15;color:#111827}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+footer{padding:20px;opacity:.7}
+</style></head><body>
+
+<header>
+<div class="logo">TEEO <span>• Prof BOYA</span></div>
+<div class="badge">67 Sujets • 100% réussi</div>
+<p>Tous niveaux : BTS1 • BTS2 • L1 • L2 • L3</p>
+</header>
+
+<!-- 4 BOUTONS -->
+<nav>
+<a class="b1" href="#etudiants">👨‍🎓 ETUDIANTS</a>
+<a class="b2" href="#entrainement">🎯 ENTRAÎNEMENT</a>
+<a class="b3" href="espace-prof.html">🔐 PROF</a>
+<a class="b4" href="#contacts">📞 CONTACTS</a>
+</nav>
+
+<!-- ETUDIANTS -->
+<div class="card" id="etudiants">
+<h2>👨‍🎓 Espace Etudiants</h2>
+<p>Choisis ta classe pour t'entraîner :</p>
+<p><b>BTS1 RIT • BTS2 • L1 • L2 • L3 RHCOM</b></p>
+<a class="btn" href="#entrainement">Voir les sujets ↓</a>
+</div>
+
+<!-- ENTRAINEMENT -->
+<div class="card" id="entrainement">
+<h2>🎯 Entraînement</h2>
+<p>67 sujets TEEO corrigés. Travaille, progresse, réussis.</p>
+<p>📚 <b>Exemples :</b> TEEO-01 • TEEO-02 • TEEO-03 ...</p>
+<a class="btn btn-gold" href="#devoir">▶ S'ENTRAÎNER</a>
+</div>
+
+<!-- PROF -->
+<div class="card" id="prof">
+<h2>🔐 Espace Prof</h2>
+<p>Réservé au Prof. Top 3, Attestations, Rappels WhatsApp.</p>
+<a class="btn" href="espace-prof.html">ENTRER COMME PROF →</a>
+</div>
+
+<!-- DEVOIR -->
+<div class="card" id="devoir">
+<h2>🧑‍🏫 Créer un Devoir TEEO</h2>
+<label>Titre</label><input placeholder="Ex : Devoir TEEO-01">
+<label>Classe</label><select><option>BTS1 RIT</option><option>BTS2</option><option>L1</option><option>L2</option><option>L3 RHCOM</option></select>
+<label>Code</label><input value="TEEO-01">
+<a class="btn btn-gold" href="#">+ CRÉER LE DEVOIR</a>
+</div>
+
+<!-- CONTACTS -->
+<div class="card" id="contacts">
+<h2>📞 Contacts</h2>
+<p><b>Prof BOYA</b><br>TEEO • Abidjan<br>WhatsApp : Contact via Espace Prof</p>
+<a class="btn" style="background:#16a34a" href="https://wa.me/2250000000000">💬 WhatsApp Prof</a>
+</div>
+
+<footer>TEEO V7 • Prof BOYA • 2026</footer>
+</body></html>
