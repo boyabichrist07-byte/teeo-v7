@@ -1,71 +1,38 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TEEO • Prof BOYA - V7</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
-header{padding:20px}.logo{font-size:42px;font-weight:900}.logo span{color:#facc15}
-.badge{background:#facc15;color:#111827;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin:8px}
-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 10px}
-nav a{padding:14px 16px;border-radius:14px;text-decoration:none;font-weight:900;color:white;flex:1;min-width:140px;max-width:200px}
-.b1{background:#2563eb}.b2{background:#f59e0b}.b3{background:#111827;color:#facc15;border:2px solid #facc15}.b4{background:#16a34a}
-.card{background:white;color:#111827;margin:15px;border-radius:18px;padding:20px;text-align:left}
-.card h2{margin-top:0}.btn{display:block;background:#2563eb;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-top:12px}
-.btn-gold{background:#facc15;color:#111827}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
-footer{padding:20px;opacity:.7}
-</style></head><body>
+<title>TEEO V7 FINAL • Prof BOYA</title>
+<style>body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}header{padding:20px}.logo{font-size:38px;font-weight:900}.logo span{color:#facc15}nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px}nav a{padding:14px;border-radius:14px;text-decoration:none;font-weight:900;color:white;flex:1;min-width:140px}.b1{background:#2563eb}.b2{background:#f59e0b}.b3{background:#111827;color:#facc15;border:2px solid #facc15}.b4{background:#16a34a}.card{background:white;color:#111827;margin:15px;border-radius:18px;padding:20px;text-align:left}.btn{display:block;background:#2563eb;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-top:10px}.gold{background:#facc15;color:#111827}.green{background:#16a34a}.retour{display:inline-block;background:#facc15;color:#111827;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:900;margin:10px}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}.hidden{display:none}</style></head><body>
 
-<header>
-<div class="logo">TEEO <span>• Prof BOYA</span></div>
-<div class="badge">67 Sujets • 100% réussi</div>
-<p>Tous niveaux : BTS1 • BTS2 • L1 • L2 • L3</p>
-</header>
-
-<!-- 4 BOUTONS -->
+<!-- ACCUEIL -->
+<div id="accueil">
+<header><div class="logo">TEEO <span>• Prof BOYA</span></div><p>67 Sujets • 100% réussi<br>Tous niveaux : BTS1 • BTS2 • L1 • L2 • L3</p></header>
 <nav>
 <a class="b1" href="#etudiants">👨‍🎓 ETUDIANTS</a>
 <a class="b2" href="#entrainement">🎯 ENTRAÎNEMENT</a>
-<a class="b3" href="espace-prof.html">🔐 PROF</a>
+<a class="b3" href="#" onclick="showProf()">🔐 PROF</a>
 <a class="b4" href="#contacts">📞 CONTACTS</a>
 </nav>
-
-<!-- ETUDIANTS -->
-<div class="card" id="etudiants">
-<h2>👨‍🎓 Espace Etudiants</h2>
-<p>Choisis ta classe pour t'entraîner :</p>
-<p><b>BTS1 RIT • BTS2 • L1 • L2 • L3 RHCOM</b></p>
-<a class="btn" href="#entrainement">Voir les sujets ↓</a>
+<div class="card" id="etudiants"><h2>👨‍🎓 Espace Etudiants</h2><p>BTS1 RIT • BTS2 • L1 • L2 • L3 RHCOM</p><a class="btn" href="#entrainement">Voir les sujets ↓</a></div>
+<div class="card" id="entrainement"><h2>🎯 Entraînement</h2><p>67 sujets TEEO corrigés.</p><a class="btn gold" href="#devoir">▶ S'ENTRAÎNER</a></div>
+<div class="card" id="devoir"><h2>🧑‍🏫 Créer un Devoir</h2><p>Titre : Devoir TEEO-01 • Classe : L3 RHCOM</p><a class="btn gold" href="#">+ CRÉER LE DEVOIR</a></div>
+<div class="card" id="contacts"><h2>📞 Contacts</h2><p><b>Prof BOYA</b> • TEEO • Abidjan</p><a class="btn green" href="https://wa.me/2250000000000">💬 WhatsApp Prof</a></div>
 </div>
 
-<!-- ENTRAINEMENT -->
-<div class="card" id="entrainement">
-<h2>🎯 Entraînement</h2>
-<p>67 sujets TEEO corrigés. Travaille, progresse, réussis.</p>
-<p>📚 <b>Exemples :</b> TEEO-01 • TEEO-02 • TEEO-03 ...</p>
-<a class="btn btn-gold" href="#devoir">▶ S'ENTRAÎNER</a>
+<!-- ESPACE PROF -->
+<div id="prof" class="hidden">
+<header><h1>🔐 ESPACE PROF • TEEO</h1><p>Prof BOYA • Licence 3 RHCOM</p><a class="retour" href="#" onclick="showAccueil()">← 🏠 RETOUR ACCUEIL</a></header>
+<div class="card"><h2>🏆 TOP 3 TEEO</h2><p>🥇 <span id="t1">---</span></p><p>🥈 <span id="t2">---</span></p><p>🥉 <span id="t3">---</span></p><input id="nomTop" placeholder="Nom étudiant"><input id="noteTop" placeholder="Note ex: 18" type="number"><button class="btn gold" onclick="ajouterTop()">+ AJOUTER AU TOP 3</button></div>
+<div class="card"><h2>🎓 ATTESTATION</h2><input id="nomAtt" placeholder="Nom complet"><select id="classeAtt"><option>BTS1 RIT</option><option>BTS2</option><option>L1</option><option>L2</option><option>L3 RHCOM</option></select><button class="btn" onclick="genererAtt()">📄 GÉNÉRER ATTESTATION</button><div id="attestation" style="display:none;border:2px solid #111827;padding:15px;margin-top:15px;text-align:center"><h3>TEEO • Prof BOYA</h3><p>ATTESTATION DE RÉUSSITE</p><p>Nous attestons que <b id="aNom"></b><br>Classe : <b id="aClasse"></b></p><p>Abidjan, le <span id="aDate"></span></p><p><b>Prof BOYA</b></p><button class="btn gold" onclick="window.print()">🖨️ IMPRIMER / PDF</button></div></div>
+<div class="card"><h2>🔔 RAPPEL WHATSAPP</h2><input id="nomRappel" placeholder="Nom étudiant"><input id="numRappel" placeholder="Numéro ex: 2250700000000"><select id="msgRappel"><option>Rappel : Devoir TEEO demain à 8h</option><option>Rappel : Séance TEEO aujourd'hui</option><option>Félicitations Top 3 TEEO !</option></select><a id="lienRappel" class="btn green" href="#" target="_blank">📲 ENVOYER RAPPEL</a></div>
+<a class="retour" href="#" onclick="showAccueil()">← 🏠 RETOUR ACCUEIL</a><br><br>
 </div>
 
-<!-- PROF -->
-<div class="card" id="prof">
-<h2>🔐 Espace Prof</h2>
-<p>Réservé au Prof. Top 3, Attestations, Rappels WhatsApp.</p>
-<a class="btn" href="espace-prof.html">ENTRER COMME PROF →</a>
-</div>
-
-<!-- DEVOIR -->
-<div class="card" id="devoir">
-<h2>🧑‍🏫 Créer un Devoir TEEO</h2>
-<label>Titre</label><input placeholder="Ex : Devoir TEEO-01">
-<label>Classe</label><select><option>BTS1 RIT</option><option>BTS2</option><option>L1</option><option>L2</option><option>L3 RHCOM</option></select>
-<label>Code</label><input value="TEEO-01">
-<a class="btn btn-gold" href="#">+ CRÉER LE DEVOIR</a>
-</div>
-
-<!-- CONTACTS -->
-<div class="card" id="contacts">
-<h2>📞 Contacts</h2>
-<p><b>Prof BOYA</b><br>TEEO • Abidjan<br>WhatsApp : Contact via Espace Prof</p>
-<a class="btn" style="background:#16a34a" href="https://wa.me/2250000000000">💬 WhatsApp Prof</a>
-</div>
-
-<footer>TEEO V7 • Prof BOYA • 2026</footer>
-</body></html>
+<footer style="padding:20px;opacity:.7">TEEO V7 FINAL • Prof BOYA • 2026</footer>
+<script>
+function showProf(){document.getElementById('accueil').style.display='none';document.getElementById('prof').classList.remove('hidden');window.scrollTo(0,0)}
+function showAccueil(){document.getElementById('prof').classList.add('hidden');document.getElementById('accueil').style.display='block';window.scrollTo(0,0)}
+let top3=[];function ajouterTop(){let n=document.getElementById('nomTop').value;let note=document.getElementById('noteTop').value;if(!n)return alert('Mets un nom');top3.push(n+' - '+note+'/20');top3=top3.slice(-3);document.getElementById('t1').innerText=top3[0]||'---';document.getElementById('t2').innerText=top3[1]||'---';document.getElementById('t3').innerText=top3[2]||'---';localStorage.setItem('teoo_top3',JSON.stringify(top3));}
+function genererAtt(){let n=document.getElementById('nomAtt').value;if(!n)return alert('Mets un nom');document.getElementById('aNom').innerText=n;document.getElementById('aClasse').innerText=document.getElementById('classeAtt').value;document.getElementById('aDate').innerText=new Date().toLocaleDateString('fr-FR');document.getElementById('attestation').style.display='block';}
+document.getElementById('numRappel').addEventListener('input',function(){let num=this.value.replace(/\D/g,'');let msg=document.getElementById('msgRappel').value;let nom=document.getElementById('nomRappel').value;document.getElementById('lienRappel').href='https://wa.me/'+num+'?text='+encodeURIComponent('Bonjour '+nom+', '+msg+' - Prof BOYA / TEEO');});
+let saved=JSON.parse(localStorage.getItem('teoo_top3')||'[]');if(saved.length){top3=saved;document.getElementById('t1').innerText=top3[0]||'---';document.getElementById('t2').innerText=top3[1]||'---';document.getElementById('t3').innerText=top3[2]||'---';}
+</script></body></html>
