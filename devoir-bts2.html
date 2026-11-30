@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devoirs BTS2 - Prof BOYA - Samedi 5 Décembre</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:15px}
+h1{text-align:center;color:#1b5e20}
+.card{background:white;padding:18px;border-radius:15px;margin-bottom:20px;box-shadow:0 2px 8px #ccc}
+select,input{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid #ccc;margin-top:10px}
+button{width:100%;padding:13px;margin-top:10px;border:none;border-radius:10px;font-size:16px;color:white;cursor:pointer}
+.btn-vert{background:#2e7d32}.btn-rouge{background:#c62828}
+.box{margin-top:15px;padding:15px;background:#f1f8e9;border-radius:10px}
+.box-blanc{margin-top:15px;padding:15px;background:white;border-radius:10px}
+.petit{font-size:13px;color:#555}
+</style>
+</head>
+<body>
+
+<h1>📚 DEVOIRS BTS2<br>Prof BOYA</h1>
+<p style="text-align:center"><b>SAMEDI 5 DÉCEMBRE À 8H00 - Durée 2h - Note /20</b><br>Analyse (10 pts) + Résumé (10 pts)</p>
+
+<!-- PARTIE ELEVES -->
+<div class="card" style="border:3px solid #2e7d32">
+<h2>👨‍🎓 ESPACE ÉLÈVES - CHOISIS TA CLASSE</h2>
+<select id="classeBTS" onchange="voirDevoir()">
+<option value="">-- CHOISIS TA CLASSE --</option>
+<option value="IDA2B">IDA2B - Réplique 1 - IA</option>
+<option value="MSP2B">MSP2B - Réplique 2 - IA</option>
+<option value="GBAT2A">GBAT2A - Réplique 3 - Ville</option>
+<option value="GBAT2B">GBAT2B - Réplique 4 - Ville</option>
+<option value="FCGE2A">FCGE2A - Réplique 5 - Entrepreneuriat</option>
+<option value="FCGE2B">FCGE2B - Réplique 6 - Entrepreneuriat</option>
+<option value="RHCOM-A">FCGE-RHCOM-IDA2 - Rangée A - Réseaux sociaux</option>
+<option value="RHCOM-B">FCGE-RHCOM-IDA2 - Rangée B - Réseaux sociaux</option>
+</select>
+<div id="resultatDevoir" class="box" style="display:none"></div>
+<p class="petit">⏰ Devoir programmé Samedi 5 Décembre à 8h00. L'élève choisit sa classe, il voit son devoir.</p>
+</div>
+
+<!-- PARTIE PROF -->
+<div class="card" style="border:3px solid #c62828;background:#fff3e0">
+<h2>🔐 ESPACE PROF - CORRIGÉS CACHÉS</h2>
+<p>Réservé Prof BOYA. Mot de passe : <b>BOYA2026</b></p>
+<input type="password" id="mdpProf" placeholder="Mot de passe Prof">
+<button class="btn-rouge" onclick="ouvrirProf()">🔓 OUVRIR MES CORRIGÉS</button>
+<p id="erreurProf" style="color:red;display:none">Mot de passe faux.</p>
+<div id="zoneProf" style="display:none;margin-top:15px">
+<h3>Choisis la correction :</h3>
+<select id="choixCorrige" onchange="voirCorrige()">
+<option value="">-- CHOISIS --</option>
+<option value="c1">IDA2B - Réplique 1 - IA</option>
+<option value="c2">MSP2B - Réplique 2 - IA</option>
+<option value="c3">GBAT2A - Réplique 3 - Ville</option>
+<option value="c4">GBAT2B - Réplique 4 - Ville</option>
+<option value="c5">FCGE2A - Réplique 5 - Entrepreneuriat</option>
+<option value="c6">FCGE2B - Réplique 6 - Entrepreneuriat</option>
+<option value="c7">RHCOM-IDA2 A - Réplique 7 - Réseaux sociaux</option>
+<option value="c8">RHCOM-IDA2 B - Réplique 8 - Réseaux sociaux</option>
+</select>
+<div id="affCorrige" class="box-blanc"></div>
+</div>
+</div>
+
+<p style="text-align:center"><a href="https://boyabichrist07-byte.github.io/teeo-v7/" style="color:#2e7d32">← Retour à l'accueil TEEO</a></p>
+
+<script>
+function voirDevoir(){
+var c=document.getElementById('classeBTS').value;
+var r=document.getElementById('resultatDevoir');
+var d={
+"IDA2B":"<b>IDA2B - Réplique 1</b><br>Texte : IA et le travail (181 mots)<br><b>Analyse (10 pts) + Résumé au 1/3 = 60 mots (54 à 66)</b><br>Date : Samedi 5 Décembre à 8h",
+"MSP2B":"<b>MSP2B - Réplique 2</b><br>Texte : IA et le travail (181 mots)<br><b>Analyse (10 pts) + Résumé au 1/4 = 45 mots (40 à 50)</b><br>Date : Samedi 5 Décembre à 8h",
+"GBAT2A":"<b>GBAT2A - Réplique 3</b><br>Texte : Urbanisation et écologie (155 mots)<br><b>Analyse (10 pts) + Résumé au 1/3 = 52 mots (47 à 57)</b><br>Date : Samedi 5 Décembre à 8h",
+"GBAT2B":"<b>GBAT2B - Réplique 4</b><br>Texte : Urbanisation et écologie (155 mots)<br><b>Analyse (10 pts) + Résumé au 1/4 = 39 mots (35 à 43)</b><br>Date : Samedi 5 Décembre à 8h",
+"FCGE2A":"<b>FCGE2A - Réplique 5</b><br>Texte : Entrepreneuriat des jeunes (155 mots)<br><b>Analyse (10 pts) + Résumé au 1/3 = 52 mots (47 à 57)</b><br>Date : Samedi 5 Décembre à 8h",
+"FCGE2B":"<b>FCGE2B - Réplique 6</b><br>Texte : Entrepreneuriat des jeunes (155 mots)<br><b>Analyse (10 pts) + Résumé au 1/4 = 39 mots (35 à 43)</b><br>Date : Samedi 5 Décembre à 8h",
+"RHCOM-A":"<b>FCGE-RHCOM-IDA2 - Rangée A - Réplique 7</b><br>Texte : Réseaux sociaux (155 mots)<br><b>Analyse (10 pts) + Résumé au 1/3 = 52 mots (47 à 57)</b><br>Date : Samedi 5 Décembre à 8h",
+"RHCOM-B":"<b>FCGE-RHCOM-IDA2 - Rangée B - Réplique 8</b><br>Texte : Réseaux sociaux (155 mots)<br><b>Analyse (10 pts) + Résumé au 1/4 = 39 mots (35 à 43)</b><br>Date : Samedi 5 Décembre à 8h"
+};
+if(c){r.style.display='block'; r.innerHTML=d[c]+'<br><br><a href="https://wa.me/2250709177852?text=Bonjour Prof BOYA, je suis '+c+' je veux mon sujet complet" style="display:block;text-align:center;background:#25D366;color:white;padding:10px;border-radius:10px;text-decoration:none">📲 DEMANDER MON SUJET COMPLET SUR WHATSAPP</a>';}
+else{r.style.display='none';}
+}
+function ouvrirProf(){
+var m=document.getElementById('mdpProf').value;
+if(m==="BOYA2026"){document.getElementById('zoneProf').style.display='block';document.getElementById('erreurProf').style.display='none';}
+else{document.getElementById('erreurProf').style.display='block';}
+}
+function voirCorrige(){
+var c=document.getElementById('choixCorrige').value;
+var a=document.getElementById('affCorrige');
+var t={
+"c1":"<b>IDA2B - CORRIGÉ Réplique 1 - IA</b><br><br><b>1. Vocabulaire :</b> Essor fulgurant = développement très rapide. Fonctions d'exécution = tâches simples, répétitives.<br><b>2. Thèse :</b> L'IA est une chance si on se forme, un danger si on l'ignore.<br><b>3. Structure :</b> Certes = avantages / Cependant = dangers / Face à = solution : esprit critique, créativité.<br><b>4. Reformulation :</b> Ce n'est pas la machine qui remplacera l'homme, mais celui qui maîtrise le numérique remplacera celui qui l'ignore.<br><br><b>RÉSUMÉ TYPE - 60 mots :</b><br>L'intelligence artificielle suscite enthousiasme et inquiétude. Elle optimise la productivité en automatisant les tâches répétitives et en accélérant le traitement des données. Cependant, elle menace les emplois intermédiaires administratifs et commerciaux et risque d'aggraver le sous-emploi. Face à cette mutation, l'école doit former à l'esprit critique, à la créativité et à l'adaptation. La machine ne remplacera pas l'homme, mais celui qui maîtrise le numérique supplantera celui qui l'ignore. <b>(60 mots)</b>",
+"c2":"<b>MSP2B - CORRIGÉ Réplique 2 - IA</b><br><br><b>1. Vocabulaire :</b> Assistance algorithmique = aide des logiciels / IA. Supplantera = remplacera.<br><b>2. Paradoxe :</b> L'IA est utile (productivité) et dangereuse (chômage).<br><b>3. Progression :</b> Avantages / Menaces / Solution : formation.<br><b>4. Solution :</b> Réinventer l'école : esprit critique, créativité, polyvalence, adaptation.<br><br><b>RÉSUMÉ TYPE - 45 mots :</b><br>L'intelligence artificielle optimise la productivité en automatisant les tâches répétitives. Mais elle menace les emplois intermédiaires et aggrave le sous-emploi. L'école doit donc former à l'esprit critique, à la créativité et à l'adaptation, car celui qui maîtrise le numérique supplantera celui qui l'ignore. <b>(45 mots)</b>",
+"c3":"<b>GBAT2A - CORRIGÉ Réplique 3 - Ville</b><br><br><b>1. Vocabulaire :</b> Étalement urbain anarchique = ville qui grandit sans plan. Brassage culturel = mélange de cultures.<br><b>2. Thèse :</b> La ville a des problèmes (pollution, déchets) mais elle est aussi moteur économique. Il faut la rendre durable.<br><b>3. Connecteurs :</b> En effet = explique / Toutefois = opposition / Ainsi = conclusion.<br><b>4. Reformulation :</b> La ville ne crée pas que des problèmes. Elle crée aussi richesse, rencontres et innovations.<br><br><b>RÉSUMÉ TYPE - 52 mots :</b><br>La croissance des métropoles africaines crée des défis environnementaux : embouteillages, déchets plastiques et pollution. Pourtant, les villes restent des moteurs de croissance, de culture et d'innovation, avec universités et emplois. Pour concilier économie et écologie, il faut promouvoir transports propres, tri des déchets et espaces verts. La ville durable exige une gouvernance rigoureuse et une citoyenneté écologique. <b>(52 mots)</b>",
+"c4":"<b>GBAT2B - CORRIGÉ Réplique 4 - Ville</b><br><br><b>1. Vocabulaire :</b> Saturation chronique = blocage permanent. Utopie = rêve impossible.<br><b>2. Compréhension :</b> 2 conséquences : saturation routière, déchets / pollution. 2 atouts : croissance économique, brassage culturel / universités, emplois.<br><b>3. Plan :</b> Problèmes / Atouts / Solutions ville durable.<br><b>4. Synthèse :</b> Ville durable possible si transports propres + tri + espaces verts + bonne gouvernance.<br><br><b>RÉSUMÉ TYPE - 39 mots :</b><br>Les métropoles africaines souffrent d'embouteillages, de déchets et de pollution. Pourtant, elles restent des moteurs économiques et culturels. Pour une ville durable, il faut transports propres, recyclage et espaces verts, grâce à une gouvernance rigoureuse. <b>(39 mots)</b>",
+"c5":"<b>FCGE2A - CORRIGÉ Réplique 5 - Entrepreneuriat</b><br><br><b>1. Vocabulaire :</b> Panacée absolue = solution miracle. Jeunes pousses = jeunes entreprises fragiles.<br><b>2. Critique :</b> L'auteur critique les discours qui poussent tous les jeunes à créer une entreprise sans voir les obstacles.<br><b>3. Connecteurs :</b> Néanmoins = opposition / Par conséquent = conséquence / Donc = conclusion.<br><b>4. Reformulation :</b> L'entrepreneuriat ne doit pas être un refuge par défaut, mais le résultat d'une bonne formation et d'un soutien financier.<br><br><b>RÉSUMÉ TYPE - 52 mots :</b><br>Face au chômage des jeunes diplômés, l'entrepreneuriat est présenté comme la solution miracle. Les programmes encouragent les étudiants à créer leur entreprise pour devenir créateurs d'emplois. Cependant, cette injonction occulte les obstacles : accès au crédit, charges fiscales, concurrence informelle et manque d'expérience. Sans assainir l'environnement des affaires, on expose les jeunes à l'échec. L'entrepreneuriat doit résulter d'une formation solide et d'un accompagnement financier. <b>(52 mots)</b>",
+"c6":"<b>FCGE2B - CORRIGÉ Réplique 6 - Entrepreneuriat</b><br><br><b>1. Vocabulaire :</b> Injonction = ordre, obligation. Assainir l'environnement des affaires = rendre le cadre plus sain pour entreprendre.<br><b>2. 4 freins :</b> Accès au crédit / Charges fiscales / Concurrence informelle / Manque d'expérience.<br><b>3. Architecture :</b> Constat / Limite / Conclusion.<br><b>4. Refuge :</b> Sans formation et sans argent, l'entrepreneur échoue vite.<br><br><b>RÉSUMÉ TYPE - 39 mots :</b><br>L'entrepreneuriat est présenté comme la solution au chômage des jeunes diplômés. Mais les jeunes se heurtent au crédit, aux taxes, à la concurrence informelle et au manque d'expérience. Sans assainir l'environnement des affaires et sans accompagnement, l'échec est prévisible. <b>(39 mots)</b>",
+"c7":"<b>RHCOM-IDA2 A - CORRIGÉ Réplique 7 - Réseaux sociaux</b><br><br><b>1. Vocabulaire :</b> Mobilisation citoyenne = citoyens qui s'engagent pour une cause. Recherche effrénée de visibilité = vouloir être vu à tout prix.<br><b>2. Thème / Attitude :</b> Réseaux sociaux, avantages et dangers. Attitude : devenir critique et responsable.<br><b>3. Structure :</b> D'une part = avantages / D'autre part = dangers / Dès lors = conclusion.<br><b>4. Reformulation :</b> On ne distingue plus ce qui est vrai de ce qui est rumeur.<br><br><b>RÉSUMÉ TYPE - 49 mots :</b><br>Les réseaux sociaux ont transformé communication, sociabilité et accès à l'information. Ils favorisent expression libre, mobilisation citoyenne et promotion des petites entreprises. Mais sans régulation, ils propagent fausses nouvelles, haine, désinformation et harcèlement, brouillant vérifié et rumeur. L'utilisateur doit donc développer esprit critique et responsabilité pour préserver cohésion sociale. <b>(49 mots)</b>",
+"c8":"<b>RHCOM-IDA2 B - CORRIGÉ Réplique 8 - Réseaux sociaux</b><br><br><b>1. Vocabulaire :</b> Consommateur passif et crédule = croit tout sans vérifier. Remparts indispensables = protections nécessaires.<br><b>2. Bilan :</b> 3 avantages : liberté d'expression, mobilisation citoyenne, promotion PME / 3 dangers : fausses nouvelles, discours haineux, cyberharcèlement.<br><b>3. Mouvement :</b> Avantages / Dangers / Solution.<br><b>4. Synthèse :</b> 2 leviers : éducation critique aux médias + responsabilité individuelle.<br><br><b>RÉSUMÉ TYPE - 39 mots :</b><br>Les réseaux sociaux favorisent l'expression, la mobilisation citoyenne et la promotion des petites entreprises. Mais sans régulation, ils propagent fausses nouvelles, haine et harcèlement. L'utilisateur doit développer esprit critique et responsabilité pour préserver la cohésion sociale. <b>(39 mots)</b>"
+};
+if(c){a.innerHTML=t[c];} else{a.innerHTML='';}
+}
+</script>
+</body>
+</html>
