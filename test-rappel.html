@@ -1,33 +1,44 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TEEO V7 FINAL • Prof BOYA</title>
-<style>body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}header{padding:20px}.logo{font-size:38px;font-weight:900}.logo span{color:#facc15}nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px}nav a{padding:14px;border-radius:14px;text-decoration:none;font-weight:900;color:white;flex:1;min-width:140px}.b1{background:#2563eb}.b2{background:#f59e0b}.b3{background:#111827;color:#facc15;border:2px solid #facc15}.b4{background:#16a34a}.card{background:white;color:#111827;margin:15px;border-radius:18px;padding:20px;text-align:left}.btn{display:block;background:#2563eb;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-top:10px}.gold{background:#facc15;color:#111827}.green{background:#16a34a}.retour{display:inline-block;background:#facc15;color:#111827;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:900;margin:10px}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}.hidden{display:none}</style></head><body>
+<title>TEEO • Prof BOYA</title>
+<style>body{margin:0;font-family:Arial;background:#0a1e4a;color:white}header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#081737}header b{font-size:20px}header b span{color:#facc15}header a{color:white;text-decoration:none;margin:0 8px;font-size:14px}.hero{padding:20px}.badge{background:#facc15;color:#111827;display:inline-block;padding:8px 14px;border-radius:20px;font-weight:900;font-size:13px}h1{font-size:32px;line-height:1.2}h1 span{color:#facc15}.btns{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.btns a{flex:1;min-width:140px;text-align:center;padding:16px;border-radius:14px;text-decoration:none;font-weight:900;color:white}.b1{background:#2563eb}.b2{background:#f59e0b}.b3{background:#111827;color:#facc15;border:2px solid #facc15}.b4{background:#16a34a}.card{background:white;color:#111827;margin:15px;border-radius:18px;padding:20px}.btn{display:block;background:#2563eb;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-top:10px}.gold{background:#facc15;color:#111827}.green{background:#16a34a}.retour{display:inline-block;background:#facc15;color:#111827;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:900;margin:10px}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}.hidden{display:none}img{width:100%;border-radius:18px}.vert{background:#16a34a;color:white;padding:16px;border-radius:12px;text-align:center;font-weight:900;display:block;text-decoration:none;margin:15px}</style></head><body>
 
 <!-- ACCUEIL -->
 <div id="accueil">
-<header><div class="logo">TEEO <span>• Prof BOYA</span></div><p>67 Sujets • 100% réussi<br>Tous niveaux : BTS1 • BTS2 • L1 • L2 • L3</p></header>
-<nav>
+<header><b>TEEO <span>• Prof BOYA</span></b><div><a href="#entrainement">🎯 Entraînement</a><a href="#devoir">Devoirs</a><a href="#contacts">Contact</a></div><div>67 Sujets</div></header>
+<div class="hero">
+<div class="badge">⭐ BTS + LICENCE + MASTER + INGÉNIEUR • 100% TEEO</div>
+<h1>Technique d'Expression<br>Écrite et Orale.<br><span>67 Sujets - 100% réussi.</span></h1>
+<p>BTS1 (12) + BTS2 (9) + L1 (5) + L2 (4) + L3 (3) + M1 (8) + M2 (12) + ING (14) = 67 sujets, avec correction automatique de Prof BOYA.</p>
+
+<!-- LES 4 BOUTONS QUE TU N'AVAIS PAS -->
+<div class="btns">
 <a class="b1" href="#etudiants">👨‍🎓 ETUDIANTS</a>
 <a class="b2" href="#entrainement">🎯 ENTRAÎNEMENT</a>
 <a class="b3" href="#" onclick="showProf()">🔐 PROF</a>
 <a class="b4" href="#contacts">📞 CONTACTS</a>
-</nav>
-<div class="card" id="etudiants"><h2>👨‍🎓 Espace Etudiants</h2><p>BTS1 RIT • BTS2 • L1 • L2 • L3 RHCOM</p><a class="btn" href="#entrainement">Voir les sujets ↓</a></div>
+</div>
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200" alt="Etudiants TEEO">
+<a class="vert" href="#entrainement">🎯 S'ENTRAÎNER →</a>
+</div>
+
+<div class="card" id="etudiants"><h2>👨‍🎓 Espace Etudiants</h2><p>BTS1 • BTS2 • L1 • L2 • L3 • M1 • M2 • ING</p><a class="btn" href="#entrainement">Voir les sujets ↓</a></div>
 <div class="card" id="entrainement"><h2>🎯 Entraînement</h2><p>67 sujets TEEO corrigés.</p><a class="btn gold" href="#devoir">▶ S'ENTRAÎNER</a></div>
-<div class="card" id="devoir"><h2>🧑‍🏫 Créer un Devoir</h2><p>Titre : Devoir TEEO-01 • Classe : L3 RHCOM</p><a class="btn gold" href="#">+ CRÉER LE DEVOIR</a></div>
+<div class="card" id="devoir"><h2>🧑‍🏫 Créer un Devoir</h2><p>Devoir TEEO-01 • L3 RHCOM</p><a class="btn gold" href="#">+ CRÉER LE DEVOIR</a></div>
 <div class="card" id="contacts"><h2>📞 Contacts</h2><p><b>Prof BOYA</b> • TEEO • Abidjan</p><a class="btn green" href="https://wa.me/2250000000000">💬 WhatsApp Prof</a></div>
 </div>
 
 <!-- ESPACE PROF -->
 <div id="prof" class="hidden">
-<header><h1>🔐 ESPACE PROF • TEEO</h1><p>Prof BOYA • Licence 3 RHCOM</p><a class="retour" href="#" onclick="showAccueil()">← 🏠 RETOUR ACCUEIL</a></header>
+<header><b>TEEO <span>• Prof BOYA</span></b><a href="#" onclick="showAccueil()" style="color:#facc15;font-weight:900">← 🏠 ACCUEIL</a></header>
+<div style="padding:20px"><h1>🔐 ESPACE PROF</h1><a class="retour" href="#" onclick="showAccueil()">← 🏠 RETOUR ACCUEIL</a></div>
 <div class="card"><h2>🏆 TOP 3 TEEO</h2><p>🥇 <span id="t1">---</span></p><p>🥈 <span id="t2">---</span></p><p>🥉 <span id="t3">---</span></p><input id="nomTop" placeholder="Nom étudiant"><input id="noteTop" placeholder="Note ex: 18" type="number"><button class="btn gold" onclick="ajouterTop()">+ AJOUTER AU TOP 3</button></div>
 <div class="card"><h2>🎓 ATTESTATION</h2><input id="nomAtt" placeholder="Nom complet"><select id="classeAtt"><option>BTS1 RIT</option><option>BTS2</option><option>L1</option><option>L2</option><option>L3 RHCOM</option></select><button class="btn" onclick="genererAtt()">📄 GÉNÉRER ATTESTATION</button><div id="attestation" style="display:none;border:2px solid #111827;padding:15px;margin-top:15px;text-align:center"><h3>TEEO • Prof BOYA</h3><p>ATTESTATION DE RÉUSSITE</p><p>Nous attestons que <b id="aNom"></b><br>Classe : <b id="aClasse"></b></p><p>Abidjan, le <span id="aDate"></span></p><p><b>Prof BOYA</b></p><button class="btn gold" onclick="window.print()">🖨️ IMPRIMER / PDF</button></div></div>
 <div class="card"><h2>🔔 RAPPEL WHATSAPP</h2><input id="nomRappel" placeholder="Nom étudiant"><input id="numRappel" placeholder="Numéro ex: 2250700000000"><select id="msgRappel"><option>Rappel : Devoir TEEO demain à 8h</option><option>Rappel : Séance TEEO aujourd'hui</option><option>Félicitations Top 3 TEEO !</option></select><a id="lienRappel" class="btn green" href="#" target="_blank">📲 ENVOYER RAPPEL</a></div>
-<a class="retour" href="#" onclick="showAccueil()">← 🏠 RETOUR ACCUEIL</a><br><br>
+<div style="text-align:center"><a class="retour" href="#" onclick="showAccueil()">← 🏠 RETOUR ACCUEIL</a></div><br>
 </div>
 
-<footer style="padding:20px;opacity:.7">TEEO V7 FINAL • Prof BOYA • 2026</footer>
 <script>
 function showProf(){document.getElementById('accueil').style.display='none';document.getElementById('prof').classList.remove('hidden');window.scrollTo(0,0)}
 function showAccueil(){document.getElementById('prof').classList.add('hidden');document.getElementById('accueil').style.display='block';window.scrollTo(0,0)}
