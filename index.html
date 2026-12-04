@@ -12,7 +12,7 @@
 <div class="btns">
 <a class="b1" href="#etudiants">👨‍🎓 ETUDIANTS</a>
 <a class="b2" href="#entrainement">🎯 ENTRAÎNEMENT</a>
-<a class="b3" href="#" onclick="showProf()">🔐 PROF</a>
+<a class="b3" href="javascript:void(0)" onclick="showProf();return false;">🔐 PROF</a>
 <a class="b4" href="#contacts">📞 CONTACTS</a>
 </div>
 <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200" alt="Etudiants TEEO">
@@ -20,21 +20,21 @@
 </div>
 <div class="card" id="etudiants"><h2>👨‍🎓 Espace Etudiants</h2><p>BTS1 • BTS2 • L1 • L2 • L3 • M1 • M2 • ING</p><a class="btn" href="#entrainement">Voir les sujets ↓</a></div>
 <div class="card" id="entrainement"><h2>🎯 Entraînement</h2><p>67 sujets TEEO corrigés.</p><a class="btn gold" href="#devoir">▶ S'ENTRAÎNER</a></div>
-<div class="card" id="devoir"><h2>🧑‍🏫 Créer un Devoir</h2><p>Devoir TEEO-01 • L3 RHCOM</p><a class="btn gold" href="#">+ CRÉER LE DEVOIR</a></div>
+<div class="card" id="devoir"><h2>🧑‍🏫 Créer un Devoir</h2><p>Devoir TEEO-01 • L3 RHCOM</p><a class="btn gold" href="javascript:void(0)">+ CRÉER LE DEVOIR</a></div>
 <div class="card" id="contacts"><h2>📞 Contacts</h2><p><b>Prof BOYA</b> • TEEO • Abidjan • 0709177852</p><a class="btn green" href="https://wa.me/2250709177852">💬 WhatsApp Prof</a></div>
 </div>
 
 <div id="prof" class="hidden">
-<header><b>TEEO <span>• Prof BOYA</span></b><a href="#" onclick="showAccueil()" style="color:#facc15;font-weight:900">← 🏠 ACCUEIL</a></header>
-<div style="padding:20px"><h1>🔐 ESPACE PROF</h1><a class="retour" href="#" onclick="showAccueil()">← 🏠 RETOUR ACCUEIL</a></div>
+<header><b>TEEO <span>• Prof BOYA</span></b><a href="javascript:void(0)" onclick="showAccueil();return false;" style="color:#facc15;font-weight:900">← 🏠 ACCUEIL</a></header>
+<div style="padding:20px"><h1>🔐 ESPACE PROF</h1><a class="retour" href="javascript:void(0)" onclick="showAccueil();return false;">← 🏠 RETOUR ACCUEIL</a></div>
 <div class="card"><h2>🏆 TOP 3 TEEO</h2><p>🥇 <span id="t1">---</span></p><p>🥈 <span id="t2">---</span></p><p>🥉 <span id="t3">---</span></p><input id="nomTop" placeholder="Nom étudiant"><input id="noteTop" placeholder="Note ex: 18" type="number"><button class="btn gold" onclick="ajouterTop()">+ AJOUTER AU TOP 3</button></div>
 <div class="card"><h2>🎓 ATTESTATION</h2><input id="nomAtt" placeholder="Nom complet"><select id="classeAtt"><option>BTS1 RIT</option><option>BTS2</option><option>L1</option><option>L2</option><option>L3 RHCOM</option></select><button class="btn" onclick="genererAtt()">📄 GÉNÉRER ATTESTATION</button><div id="attestation" style="display:none;border:2px solid #111827;padding:15px;margin-top:15px;text-align:center"><h3>TEEO • Prof BOYA</h3><p>ATTESTATION DE RÉUSSITE</p><p>Nous attestons que <b id="aNom"></b><br>Classe : <b id="aClasse"></b></p><p>Abidjan, le <span id="aDate"></span></p><p><b>Prof BOYA</b></p><button class="btn gold" onclick="window.print()">🖨️ IMPRIMER / PDF</button></div></div>
-<div class="card"><h2>🔔 RAPPEL WHATSAPP</h2><input id="nomRappel" placeholder="Nom étudiant"><input id="numRappel" placeholder="Numéro ex: 2250700000000"><select id="msgRappel"><option>Rappel : Devoir TEEO demain à 8h</option><option>Rappel : Séance TEEO aujourd'hui</option><option>Félicitations Top 3 TEEO !</option></select><a id="lienRappel" class="btn green" href="#" target="_blank">📲 ENVOYER RAPPEL</a></div>
-<div style="text-align:center"><a class="retour" href="#" onclick="showAccueil()">← 🏠 RETOUR ACCUEIL</a></div><br>
+<div class="card"><h2>🔔 RAPPEL WHATSAPP</h2><input id="nomRappel" placeholder="Nom étudiant"><input id="numRappel" placeholder="Numéro ex: 2250700000000"><select id="msgRappel"><option>Rappel : Devoir TEEO demain à 8h</option><option>Rappel : Séance TEEO aujourd'hui</option><option>Félicitations Top 3 TEEO !</option></select><a id="lienRappel" class="btn green" href="javascript:void(0)" target="_blank">📲 ENVOYER RAPPEL</a></div>
+<div style="text-align:center"><a class="retour" href="javascript:void(0)" onclick="showAccueil();return false;">← 🏠 RETOUR ACCUEIL</a></div><br>
 </div>
 <script>
-function showProf(){document.getElementById('accueil').style.display='none';document.getElementById('prof').classList.remove('hidden');window.scrollTo(0,0)}
-function showAccueil(){document.getElementById('prof').classList.add('hidden');document.getElementById('accueil').style.display='block';window.scrollTo(0,0)}
+function showProf(){let p=prompt("🔐 Mot de passe Prof :");if(p!=="Kolby0707"){alert("Mot de passe incorrect");return;}document.getElementById('accueil').style.display='none';document.getElementById('prof').classList.remove('hidden');document.getElementById('prof').style.display='block';window.scrollTo(0,0)}
+function showAccueil(){document.getElementById('prof').classList.add('hidden');document.getElementById('prof').style.display='none';document.getElementById('accueil').style.display='block';window.scrollTo(0,0)}
 let top3=[];function ajouterTop(){let n=document.getElementById('nomTop').value;let note=document.getElementById('noteTop').value;if(!n)return alert('Mets un nom');top3.push(n+' - '+note+'/20');top3=top3.slice(-3);document.getElementById('t1').innerText=top3[0]||'---';document.getElementById('t2').innerText=top3[1]||'---';document.getElementById('t3').innerText=top3[2]||'---';localStorage.setItem('teoo_top3',JSON.stringify(top3));}
 function genererAtt(){let n=document.getElementById('nomAtt').value;if(!n)return alert('Mets un nom');document.getElementById('aNom').innerText=n;document.getElementById('aClasse').innerText=document.getElementById('classeAtt').value;document.getElementById('aDate').innerText=new Date().toLocaleDateString('fr-FR');document.getElementById('attestation').style.display='block';}
 document.getElementById('numRappel').addEventListener('input',function(){let num=this.value.replace(/\D/g,'');let msg=document.getElementById('msgRappel').value;let nom=document.getElementById('nomRappel').value;document.getElementById('lienRappel').href='https://wa.me/'+num+'?text='+encodeURIComponent('Bonjour '+nom+', '+msg+' - Prof BOYA / TEEO');});
