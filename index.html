@@ -23,6 +23,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:none;border:1px so
 .date{text-align:center;font-weight:bold;font-size:18px}
 .box{border:3px solid #0a7a3a;border-radius:12px;padding:15px;margin-top:10px;background:white}
 select{width:100%;font-size:17px;padding:12px;border:2px solid #000;border-radius:8px}
+input{width:100%;padding:10px;margin:5px 0;box-sizing:border-box;font-size:15px}
 .info{background:#f1f8e9;padding:12px;border-radius:8px;margin-top:15px;line-height:1.5}
 .devoir{background:white;padding:10px;margin-top:12px;line-height:1.6}
 textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
@@ -46,7 +47,6 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 
 <div class="cont">
 
-<!-- ACCUEIL -->
 <div id="page-accueil">
 <div class="hero">
 <div class="badge">🔥 67 SUJETS - 100% RÉUSSI</div>
@@ -74,7 +74,6 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 </div></div>
 </div>
 
-<!-- ENTRAINEMENT -->
 <div id="page-entrainement" style="display:none">
 <div class="card"><h2>🎯 ENTRAÎNEMENT - 67 Sujets</h2><p>Choisis ton niveau pour t'entraîner. Même méthode que le devoir : Analyse (10 pts) + Résumé (10 pts) avec correction de Prof BOYA.</p>
 <div class="sujet-liste">
@@ -85,13 +84,13 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 </div></div>
 </div>
 
-<!-- DEVOIRS -->
 <div id="page-devoirs" style="display:none">
 <div class="card" style="text-align:center"><h1 style="color:#0a5a2a;margin:0">📚 DEVOIRS BTS2 - Prof BOYA</h1>
 <div class="date">SAMEDI 5 DÉCEMBRE À 8H00 - Durée 2h - Note /20<br><span>Analyse (10 pts) + Résumé (10 pts)</span></div>
 <div id="chrono">⏰ Chargement du chrono...</div>
 <div id="deadline">⏳ DEADLINE : Lundi 7 Décembre à 10h00 - 48h pour envoyer - Après, envoi fermé</div>
 </div>
+<div id="nouveauxDevoirsBox"></div>
 <div class="box"><h2>👨‍🎓 ESPACE ÉLÈVES - CHOISIS TA CLASSE</h2>
 <select id="classeSelect" onchange="afficherDevoirClasse()">
 <option value="">-- Choisis ta classe --</option>
@@ -107,7 +106,6 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 <div id="devoirClasseBox"></div></div>
 </div>
 
-<!-- CONTACT / ESPACE PROF -->
 <div id="page-contact" style="display:none">
 <div class="card"><h2>📞 Contact - Prof BOYA</h2><p>Pour toute question sur les devoirs, l'entraînement ou les corrections.</p><p><b>Prof BOYA</b><br>Technique d'Expression Ecrite et Orale (TEEO)<br>BTS - Licence - Master - Ingénieur</p><button class="btn" onclick="window.open('https://wa.me/?text='+encodeURIComponent('Bonjour Prof BOYA, question sur TEEO'))">💬 ÉCRIRE SUR WHATSAPP</button></div>
 <div class="card"><h2>👨‍🏫 Espace Prof</h2><p>Espace réservé au professeur pour les corrections et le suivi des copies.</p>
@@ -115,6 +113,21 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 <div id="espaceProfContenu" style="display:none;margin-top:15px;border:2px solid #0a5a2a;padding:15px;border-radius:10px;background:#f1f8e9">
 <h3>👨‍🏫 Bienvenue Prof BOYA</h3>
 <p><b>📚 Devoir du jour - BTS2</b><br>Deadline : Lundi 7 Décembre à 10h00<br>Les copies arrivent sur ton WhatsApp.</p>
+<div style="background:white;padding:12px;border-radius:10px;margin-top:10px">
+<h3>➕ CRÉER UN NOUVEAU DEVOIR</h3>
+<label>Titre du devoir :</label><br>
+<input id="newTitre" placeholder="Ex: Devoir BTS2 - Les réseaux sociaux"><br>
+<label>Classe :</label><br>
+<select id="newClasse" style="border:2px solid #000">
+<option>GBAT2A</option><option>GBAT2B</option><option>IDA2</option><option>MSP2</option><option>FCGE2A</option><option>FCGE2B</option><option>FCGE - RHCOM - IDA2</option><option>Toutes les classes</option>
+</select><br><br>
+<label>Texte support :</label><br>
+<textarea id="newTexte" rows="5" placeholder="Colle ici le texte du devoir..."></textarea><br>
+<label>Questions Analyse + Résumé :</label><br>
+<textarea id="newQuestions" rows="5" placeholder="Ex: 1. Vocabulaire... 2. Thème... II. Résumé au 1/3..."></textarea><br>
+<button class="btn" onclick="creerDevoir()">✅ CRÉER LE DEVOIR</button>
+<div id="resultatDevoir" style="margin-top:10px"></div>
+</div>
 <p><b>📊 Suivi :</b><br>- GBAT2A : Réplique 3<br>- GBAT2B : Réplique 4<br>- IDA2 : Réplique 1<br>- MSP2 : Réplique 2<br>- FCGE2A : Réplique 5<br>- FCGE2B : Réplique 6<br>- FCGE - RHCOM - IDA2 : Réplique 7 et 8</p>
 <p><b>📝 Correction :</b><br>Analyse /10 + Résumé /10 = Note /20</p>
 <button class="btn" onclick="document.getElementById('espaceProfContenu').style.display='none'">🔒 FERMER ESPACE PROF</button>
@@ -124,6 +137,7 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 
 </div>
 <script>
+let nouveauDevoirMsg = '';
 function showPage(p){['accueil','entrainement','devoirs','contact'].forEach(x=>{document.getElementById('page-'+x).style.display=(x===p?'block':'none');document.getElementById('btn-'+x).classList.toggle('actif',x===p)});window.scrollTo(0,0)}
 function ouvrirEspaceProf(){
   let m = prompt('Mot de passe Prof :');
@@ -133,6 +147,23 @@ function ouvrirEspaceProf(){
   } else if(m){
     alert('Mot de passe incorrect');
   }
+}
+function creerDevoir(){
+  let t = document.getElementById('newTitre').value.trim();
+  let c = document.getElementById('newClasse').value;
+  let txt = document.getElementById('newTexte').value.trim();
+  let q = document.getElementById('newQuestions').value.trim();
+  if(!t || !txt){ alert('Mets au moins le titre et le texte'); return; }
+  nouveauDevoirMsg = 'NOUVEAU DEVOIR TEEO - Prof BOYA\n\nClasse : ' + c + '\nTitre : ' + t + '\n\nTEXTE :\n' + txt + '\n\nQUESTIONS :\n' + q + '\n\nDeadline : à préciser par le Prof';
+  let html = '<div class="card" style="border:2px solid #0a5a2a"><b>✅ Devoir créé : ' + t + '</b><br><b>Classe : ' + c + '</b><br><br>' + txt.substring(0,300) + '...<br><br><i>' + q.substring(0,200) + '</i></div>';
+  document.getElementById('resultatDevoir').innerHTML = '<b>✅ Devoir créé !</b><br>Il est maintenant visible dans la page Devoirs pour les élèves.<br><button class="btn" onclick="envoyerNouveauDevoir()">📤 ENVOYER SUR WHATSAPP AUX ÉLÈVES</button>' + html;
+  let box = document.getElementById('nouveauxDevoirsBox');
+  box.innerHTML = html + box.innerHTML;
+  alert('Devoir créé pour ' + c + ' ! Va dans Devoirs pour le voir.');
+}
+function envoyerNouveauDevoir(){
+  if(!nouveauDevoirMsg){ alert('Crée d’abord un devoir'); return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(nouveauDevoirMsg), '_blank');
 }
 const devoirsParClasse = {
 'GBAT2A':{sujet:"GBAT2A - Réplique 3",texte:"Texte : Urbanisation et écologie (155 mots)",detail:"Analyse (10 pts) + Résumé au 1/3 = 52 mots (47 à 57)",date:"Date : Samedi 5 Décembre à 8h",texteComplet:"La croissance démographique galopante des grandes métropoles africaines engendre aujourd’hui des défis environnementaux et sociaux sans précédent. En effet, l’étalement urbain anarchique entraîne une saturation chronique des infrastructures routières, une prolifération alarmante des déchets plastiques et une pollution atmosphérique préoccupante pour la santé publique.<br><br>Toutefois, réduire la ville moderne à un simple foyer de nuisances serait une grave erreur d’analyse. Les grands centres urbains demeurent d’incontestables moteurs de croissance économique, de brassage culturel et d’innovation sociale. C’est au cœur des agglomérations que se concentrent les universités, les industries et les opportunités d’ascension professionnelle.<br><br>Pour concilier dynamisme économique et préservation écologique, les municipalités doivent impérativement promouvoir les transports collectifs propres, généraliser le tri et le recyclage des ordures, et aménager davantage d’espaces verts accessibles à tous. Ainsi, la ville durable ne relève nullement de l’utopie, mais d’une gouvernance urbaine rigoureuse et d’une véritable citoyenneté écologique.",questions:"<b>I. ANALYSE DE TEXTE (10 points)</b><br>1. Vocabulaire (2 pts) : Expliquez en contexte les expressions « étalement urbain anarchique » et « brassage culturel ».<br>2. Thème et thèse (3 pts) : Quel est le problème posé par l’auteur et quelle position défend-il ?<br>3. Articulations logiques (3 pts) : Analysez la valeur des connecteurs « En effet », « Toutefois » et « Ainsi ».<br>4. Reformulation (2 pts) : Reformulez l’idée contenue dans le deuxième paragraphe sans reprendre les mots du texte.<br><br><b>II. RÉSUMÉ DE TEXTE (10 points)</b><br>Résumez ce texte au tiers (1/3), soit 52 mots (47-57 mots). Indiquez obligatoirement le nombre exact de mots utilisés à la fin de votre résumé."},
