@@ -113,6 +113,7 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 <div id="espaceProfContenu" style="display:none;margin-top:15px;border:2px solid #0a5a2a;padding:15px;border-radius:10px;background:#f1f8e9">
 <h3>👨‍🏫 Bienvenue Prof BOYA</h3>
 <p><b>📚 Devoir du jour - BTS2</b><br>Deadline : Lundi 7 Décembre à 10h00<br>Les copies arrivent sur ton WhatsApp.</p>
+
 <div style="background:white;padding:12px;border-radius:10px;margin-top:10px">
 <h3>➕ CRÉER UN NOUVEAU DEVOIR</h3>
 <label>Titre du devoir :</label><br>
@@ -128,6 +129,26 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 <button class="btn" onclick="creerDevoir()">✅ CRÉER LE DEVOIR</button>
 <div id="resultatDevoir" style="margin-top:10px"></div>
 </div>
+
+<div style="background:#fff8e1;padding:12px;border-radius:10px;margin-top:15px;border:2px solid #ffd700">
+<h3>✅ CRÉER UN CORRIGÉ - QUE POUR LE PROF</h3>
+<p style="font-size:13px;color:#666">🔒 Les élèves ne voient PAS ce corrigé. Il reste dans ton Espace Prof.</p>
+<label>Pour quel devoir / classe ?</label><br>
+<select id="corrClasse" style="border:2px solid #000">
+<option>GBAT2A - Réplique 3 - Ville</option><option>GBAT2B - Réplique 4 - Ville</option><option>IDA2 - Réplique 1 - IA</option><option>MSP2 - Réplique 2 - IA</option><option>FCGE2A - Réplique 5 - Entrepreneuriat</option><option>FCGE2B - Réplique 6 - Entrepreneuriat</option><option>FCGE - RHCOM - IDA2 - Réplique 7 et 8 - Réseaux sociaux</option><option>Autre devoir créé</option>
+</select><br><br>
+<label>Corrigé Analyse (10 pts) :</label><br>
+<textarea id="corrAnalyse" rows="6" placeholder="Colle ici le corrigé de l'Analyse... Ex: 1. étalement urbain anarchique = ... (2 pts) 2. Thème = ..."></textarea><br>
+<label>Corrigé Résumé (10 pts) :</label><br>
+<textarea id="corrResume" rows="6" placeholder="Colle ici le corrigé du Résumé... Ex: Résumé modèle : ... (52 mots) + Barème : ..."></textarea><br>
+<label>Barème / Remarques :</label><br>
+<textarea id="corrBareme" rows="3" placeholder="Ex: -1 si hors sujet, -2 si mots non comptés, etc."></textarea><br>
+<button class="btn" style="background:#ff9800" onclick="creerCorrige()">✅ CRÉER LE CORRIGÉ</button>
+<div id="resultatCorrige" style="margin-top:10px"></div>
+</div>
+
+<div id="listeCorriges" style="margin-top:15px"></div>
+
 <p><b>📊 Suivi :</b><br>- GBAT2A : Réplique 3<br>- GBAT2B : Réplique 4<br>- IDA2 : Réplique 1<br>- MSP2 : Réplique 2<br>- FCGE2A : Réplique 5<br>- FCGE2B : Réplique 6<br>- FCGE - RHCOM - IDA2 : Réplique 7 et 8</p>
 <p><b>📝 Correction :</b><br>Analyse /10 + Résumé /10 = Note /20</p>
 <button class="btn" onclick="document.getElementById('espaceProfContenu').style.display='none'">🔒 FERMER ESPACE PROF</button>
@@ -138,6 +159,7 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 </div>
 <script>
 let nouveauDevoirMsg = '';
+let dernierCorrigeMsg = '';
 function showPage(p){['accueil','entrainement','devoirs','contact'].forEach(x=>{document.getElementById('page-'+x).style.display=(x===p?'block':'none');document.getElementById('btn-'+x).classList.toggle('actif',x===p)});window.scrollTo(0,0)}
 function ouvrirEspaceProf(){
   let m = prompt('Mot de passe Prof :');
@@ -164,6 +186,22 @@ function creerDevoir(){
 function envoyerNouveauDevoir(){
   if(!nouveauDevoirMsg){ alert('Crée d’abord un devoir'); return; }
   window.open('https://wa.me/?text=' + encodeURIComponent(nouveauDevoirMsg), '_blank');
+}
+function creerCorrige(){
+  let c = document.getElementById('corrClasse').value;
+  let a = document.getElementById('corrAnalyse').value.trim();
+  let r = document.getElementById('corrResume').value.trim();
+  let b = document.getElementById('corrBareme').value.trim();
+  if(!a && !r){ alert('Mets au moins le corrigé Analyse ou Résumé'); return; }
+  dernierCorrigeMsg = 'CORRIGÉ PROF BOYA - ' + c + '\n\nCORRIGÉ ANALYSE /10 :\n' + a + '\n\nCORRIGÉ RÉSUMÉ /10 :\n' + r + '\n\nBARÈME :\n' + b;
+  let html = '<div style="background:white;padding:12px;border-radius:10px;margin-top:10px;border:2px solid #ff9800"><b>✅ CORRIGÉ CRÉÉ - ' + c + '</b><br><br><b>Analyse /10 :</b><br>' + a.substring(0,400) + '<br><br><b>Résumé /10 :</b><br>' + r.substring(0,400) + '<br><br><b>Barème :</b> ' + b + '<br><br><button class="btn" style="background:#ff9800" onclick="copierCorrige()">📋 COPIER LE CORRIGÉ</button></div>';
+  document.getElementById('resultatCorrige').innerHTML = '<b>✅ Corrigé enregistré ! Il reste dans ton Espace Prof.</b>';
+  document.getElementById('listeCorriges').innerHTML = html + document.getElementById('listeCorriges').innerHTML;
+  alert('Corrigé créé pour ' + c + ' ! Il est en dessous, que pour toi.');
+}
+function copierCorrige(){
+  if(!dernierCorrigeMsg){ alert('Crée d’abord un corrigé'); return; }
+  navigator.clipboard.writeText(dernierCorrigeMsg).then(function(){ alert('Corrigé copié ! Tu peux le coller sur WhatsApp pour corriger.'); }, function(){ window.open('https://wa.me/?text=' + encodeURIComponent(dernierCorrigeMsg), '_blank'); });
 }
 const devoirsParClasse = {
 'GBAT2A':{sujet:"GBAT2A - Réplique 3",texte:"Texte : Urbanisation et écologie (155 mots)",detail:"Analyse (10 pts) + Résumé au 1/3 = 52 mots (47 à 57)",date:"Date : Samedi 5 Décembre à 8h",texteComplet:"La croissance démographique galopante des grandes métropoles africaines engendre aujourd’hui des défis environnementaux et sociaux sans précédent. En effet, l’étalement urbain anarchique entraîne une saturation chronique des infrastructures routières, une prolifération alarmante des déchets plastiques et une pollution atmosphérique préoccupante pour la santé publique.<br><br>Toutefois, réduire la ville moderne à un simple foyer de nuisances serait une grave erreur d’analyse. Les grands centres urbains demeurent d’incontestables moteurs de croissance économique, de brassage culturel et d’innovation sociale. C’est au cœur des agglomérations que se concentrent les universités, les industries et les opportunités d’ascension professionnelle.<br><br>Pour concilier dynamisme économique et préservation écologique, les municipalités doivent impérativement promouvoir les transports collectifs propres, généraliser le tri et le recyclage des ordures, et aménager davantage d’espaces verts accessibles à tous. Ainsi, la ville durable ne relève nullement de l’utopie, mais d’une gouvernance urbaine rigoureuse et d’une véritable citoyenneté écologique.",questions:"<b>I. ANALYSE DE TEXTE (10 points)</b><br>1. Vocabulaire (2 pts) : Expliquez en contexte les expressions « étalement urbain anarchique » et « brassage culturel ».<br>2. Thème et thèse (3 pts) : Quel est le problème posé par l’auteur et quelle position défend-il ?<br>3. Articulations logiques (3 pts) : Analysez la valeur des connecteurs « En effet », « Toutefois » et « Ainsi ».<br>4. Reformulation (2 pts) : Reformulez l’idée contenue dans le deuxième paragraphe sans reprendre les mots du texte.<br><br><b>II. RÉSUMÉ DE TEXTE (10 points)</b><br>Résumez ce texte au tiers (1/3), soit 52 mots (47-57 mots). Indiquez obligatoirement le nombre exact de mots utilisés à la fin de votre résumé."},
