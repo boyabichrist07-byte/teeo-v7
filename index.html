@@ -28,7 +28,7 @@ textarea{width:100%;font-size:15px;padding:10px;box-sizing:border-box}
 <h1>📚 DEVOIRS BTS2<br>Prof BOYA</h1>
 <div class="date">SAMEDI 5 DÉCEMBRE À 8H00 - Durée 2h - Note /20<br><span>Analyse (10 pts) + Résumé (10 pts)</span></div>
 <div id="chrono">⏰ Chargement du chrono...</div>
-<div id="deadline">⏳ DEADLINE : Samedi 5 Décembre à 10h00 - Après 10h00, envoi fermé</div>
+<div id="deadline">⏳ DEADLINE : Lundi 7 Décembre à 10h00 - 48h pour envoyer - Après, envoi fermé</div>
 
 <div class="box">
 <h2>👨‍🎓 ESPACE ÉLÈVES - CHOISIS TA CLASSE</h2>
@@ -76,12 +76,12 @@ function afficherDevoirClasse(){
 let c=document.getElementById('classeSelect').value;
 if(!c){document.getElementById('devoirClasseBox').innerHTML='';return;}
 let d=window.devoirsParClasse[c];
-let depasse = new Date() > new Date('2026-12-05T10:00:00');
+let depasse = new Date() > new Date('2026-12-07T10:00:00');
 let btn = depasse ? '<button class="btn" disabled>⛔ DEADLINE DÉPASSÉE - Envoi fermé</button>' : '<button class="btn btn2" onclick="envoyerDevoir()">📤 ENVOYER MON DEVOIR</button>';
 document.getElementById('devoirClasseBox').innerHTML='<div class="info"><b>'+d.sujet+'</b><br>'+d.texte+'<br><b>'+d.detail+'</b><br>'+d.date+'</div><div class="devoir"><b>TEXTE SUPPORT :</b><br>'+d.texteComplet+'<br><br>'+d.questions+'<br><br><b>✍️ VOTRE RÉPONSE :</b><br><textarea id="repClasse" rows="12" placeholder="Écrivez ici votre Analyse + votre Résumé..."></textarea>'+btn+'</div>';
 }
 function envoyerDevoir(){
-if(new Date() > new Date('2026-12-05T10:00:00')){alert('⛔ Deadline dépassée : Samedi 5 Décembre à 10h00. Envoi fermé.');return;}
+if(new Date() > new Date('2026-12-07T10:00:00')){alert('⛔ Deadline dépassée : Lundi 7 Décembre à 10h00. Envoi fermé.');return;}
 let c=document.getElementById('classeSelect').value;
 let r=document.getElementById('repClasse').value;
 if(!r || r.trim().length<10){alert('Écris d’abord ta réponse avant d’envoyer.');return;}
@@ -89,16 +89,17 @@ let msg='DEVOIR '+c+'%0A%0A'+encodeURIComponent(r);
 window.open('https://wa.me/?text='+msg,'_blank');
 alert('Ton devoir est prêt à envoyer. Vérifie et appuie sur Envoyer sur WhatsApp.');
 }
-// CHRONO + DEADLINE
-let fin = new Date('2026-12-05T10:00:00');
+// CHRONO + DEADLINE 48H
+let fin = new Date('2026-12-07T10:00:00');
 function majChrono(){
 let diff = fin - new Date();
 let el = document.getElementById('chrono');
-if(diff <= 0){el.innerHTML='⏰ TEMPS ÉCOULÉ - DEADLINE 10H00 DÉPASSÉE';return;}
-let h = Math.floor(diff/3600000);
+if(diff <= 0){el.innerHTML='⏰ TEMPS ÉCOULÉ - DEADLINE 7 DÉC. 10H00 DÉPASSÉE';return;}
+let j = Math.floor(diff/86400000);
+let h = Math.floor((diff%86400000)/3600000);
 let m = Math.floor((diff%3600000)/60000);
 let s = Math.floor((diff%60000)/1000);
-el.innerHTML='⏰ Temps restant : '+h+'h '+m+'min '+s+'s';
+el.innerHTML='⏰ Temps restant : '+j+'j '+h+'h '+m+'min '+s+'s';
 }
 majChrono();
 setInterval(majChrono,1000);
