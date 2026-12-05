@@ -41,7 +41,33 @@
 </div>
 <script>
 function aller(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-function voirDevoirs(){document.getElementById('listeSujets').classList.add('hidden');let box=document.getElementById('devoirsBox');let devoirs=JSON.parse(localStorage.getItem('teoo_devoirs')||'[]');if(devoirs.length===0){devoirs=[{classe:'BTS2',sujet:'TEEO-01 : Rédiger un compte-rendu de réunion',heure:'Aujourd\'hui à 8h00',statut:'À FAIRE AUJOURD\'HUI'},{classe:'L3 RHCOM',sujet:'TEEO-01 : Exposé oral - Présenter son entreprise',heure:'Aujourd\'hui à 10h00',statut:'À FAIRE AUJOURD\'HUI'}];}box.innerHTML=devoirs.map(d=>'<div class="devoir"><b>📋 '+d.classe+' - '+d.sujet+'</b><br>🕐 '+d.heure+'<br>📌 <b>'+d.statut+'</b><br><a href="https://wa.me/2250709177852?text='+encodeURIComponent('Bonjour Prof, je veux faire le devoir : '+d.classe+' '+d.sujet)+'">▶ FAIRE CE DEVOIR</a></div>').join('');document.getElementById('listeDevoirs').classList.remove('hidden');document.getElementById('listeDevoirs').scrollIntoView({behavior:'smooth'});}
+function voirDevoirs(){
+document.getElementById('listeSujets').classList.add('hidden');
+let box=document.getElementById('devoirsBox');
+let devoirsParClasse={
+'BTS1':{sujet:'À compléter - Mets le devoir BTS1 ici',heure:'Samedi 5 Déc à 8h00'},
+'BTS2 - GBAT2A':{sujet:'Réplique 3 - Urbanisation et écologie (155 mots) - Analyse + Résumé au 1/3 = 52 mots',heure:'Samedi 5 Déc à 8h00'},
+'L1':{sujet:'À compléter - Mets le devoir L1 ici',heure:'Samedi 5 Déc à 8h00'},
+'L2':{sujet:'À compléter - Mets le devoir L2 ici',heure:'Samedi 5 Déc à 8h00'},
+'L3 RHCOM':{sujet:'À compléter - Mets le devoir L3 ici',heure:'Samedi 5 Déc à 10h00'},
+'M1':{sujet:'À compléter - Mets le devoir M1 ici',heure:'Samedi 5 Déc à 8h00'},
+'M2':{sujet:'À compléter - Mets le devoir M2 ici',heure:'Samedi 5 Déc à 8h00'},
+'ING':{sujet:'À compléter - Mets le devoir ING ici',heure:'Samedi 5 Déc à 8h00'}
+};
+let html='<p><b>Choisis ta classe :</b></p><select id="choixClasseDevoir" onchange="afficherDevoirClasse()"><option value="">-- Choisis ta classe --</option>';
+for(let c in devoirsParClasse){html+='<option value="'+c+'">'+c+'</option>';}
+html+='</select><div id="devoirClasseBox" style="margin-top:15px"></div>';
+box.innerHTML=html;
+window.devoirsParClasse=devoirsParClasse;
+document.getElementById('listeDevoirs').classList.remove('hidden');
+document.getElementById('listeDevoirs').scrollIntoView({behavior:'smooth'});
+}
+function afficherDevoirClasse(){
+let c=document.getElementById('choixClasseDevoir').value;
+if(!c) return;
+let d=window.devoirsParClasse[c];
+document.getElementById('devoirClasseBox').innerHTML='<div class="devoir"><b>📋 '+c+' - '+d.sujet+'</b><br>🕐 '+d.heure+'<br>📌 <b>À FAIRE AUJOURD\'HUI</b><br><br><a href="https://wa.me/2250709177852?text='+encodeURIComponent('Bonjour Prof, je suis '+c+', je veux faire mon devoir : '+d.sujet)+'">▶ FAIRE CE DEVOIR</a></div>';
+}
 function voirSujets(){document.getElementById('listeDevoirs').classList.add('hidden');document.getElementById('listeSujets').classList.remove('hidden');filtrerSujets();document.getElementById('listeSujets').scrollIntoView({behavior:'smooth'});}
 function filtrerSujets(){let f=document.getElementById('filtreClasse').value;let box=document.getElementById('sujetsBox');let sujets=[];let classes={BTS1:12,BTS2:9,L1:5,L2:4,L3:3,M1:8,M2:12,ING:14};if(f==='tous'){for(let c in classes){for(let i=1;i<=classes[c];i++) sujets.push(c+' - Sujet '+i+' : Technique d\'Expression Écrite et Orale');}}else{for(let i=1;i<=classes[f];i++) sujets.push(f+' - Sujet '+i+' : Technique d\'Expression Écrite et Orale');}box.innerHTML=sujets.map(s=>'<div class="sujet">📝 '+s+'<br><a href="https://wa.me/2250709177852?text='+encodeURIComponent('Bonjour Prof, je veux faire : '+s)+'">▶ Faire ce sujet d\'entraînement</a></div>').join('');}
 function creerDevoir(){let classe=prompt("Classe du devoir ? Ex: BTS2, L3 RHCOM");if(!classe) return;let sujet=prompt("Intitulé du devoir ? Ex: Compte-rendu de réunion");if(!sujet) sujet="TEEO-01";let devoirs=JSON.parse(localStorage.getItem('teoo_devoirs')||'[]');devoirs.unshift({classe:classe,sujet:sujet,heure:'Aujourd\'hui à 8h00',statut:'NOUVEAU - À FAIRE AUJOURD\'HUI'});localStorage.setItem('teoo_devoirs',JSON.stringify(devoirs));let box=document.getElementById('devoirCree');box.classList.remove('hidden');box.innerHTML='<b>✅ DEVOIR CRÉÉ !</b><br><br>Classe : <b>'+classe+'</b><br>Devoir : <b>'+sujet+'</b><br>Les étudiants le verront dans ESPACE ÉTUDIANTS > DEVOIRS D\'AUJOURD\'HUI<br><br><a href="https://wa.me/2250709177852?text='+encodeURIComponent('Bonjour, devoir créé pour '+classe+' : '+sujet)+'">📲 ENVOYER AUX ÉLÈVES SUR WHATSAPP</a>';box.scrollIntoView({behavior:'smooth'});}
