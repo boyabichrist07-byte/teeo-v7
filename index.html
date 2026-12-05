@@ -83,22 +83,6 @@ let c=window.classeActuelle;
 let msg='Bonjour Prof, je suis '+c+'.\nVoici mon devoir :\n'+txt;
 window.open('https://wa.me/2250709177852?text='+encodeURIComponent(msg),'_blank');
 }
-'FCGE2B':"TEXTE - L'entrepreneuriat des jeunes diplômés (155 mots) - Lis ton texte dans ton document et écris ton résumé ici.",
-'IDA2':"TEXTE - L'intelligence artificielle et le travail (181 mots) - Lis ton texte dans ton document et écris ton résumé ici.",
-'MSP2':"TEXTE - L'intelligence artificielle et le travail (181 mots) - Lis ton texte dans ton document et écris ton résumé ici.",
-'GBAT2A':"TEXTE - Urbanisation et écologie (155 mots) - Lis ton texte dans ton document et écris ton résumé ici.",
-'GBAT2B':"TEXTE - Urbanisation et écologie (155 mots) - Lis ton texte dans ton document et écris ton résumé ici.",
-'FCGE-RHCOM-IDA':"TEXTE - Réseaux sociaux et information (155 mots) - Lis ton texte dans ton document et écris ton résumé ici."
-};
-document.getElementById('devoirClasseBox').innerHTML='<div class="devoir"><b>📋 '+c+' - '+d.sujet+'</b><br>🕐 '+d.heure+'<br><br><b>📖 TON TEXTE :</b><br><div style="background:white;padding:10px;border-radius:8px;margin:10px 0">'+textes[c]+'</div><b>✍️ ÉCRIS TON RÉSUMÉ ICI :</b><br><textarea id="reponseEleve" rows="6" style="width:100%;padding:10px;border-radius:8px" placeholder="Écris ton résumé ici..."></textarea><br><br><button onclick="envoyerDevoir()" style="background:#25D366;color:white;padding:12px;border:none;border-radius:8px;width:100%;font-weight:bold">📤 ENVOYER MON RÉSUMÉ SUR WHATSAPP</button></div>';
-window.classeActuelle=c;
-}
-function envoyerDevoir(){
-let txt=document.getElementById('reponseEleve').value;
-let c=window.classeActuelle;
-let msg='Bonjour Prof, je suis '+c+'.\nVoici mon devoir :\n'+txt;
-window.open('https://wa.me/2250709177852?text='+encodeURIComponent(msg),'_blank');
-}
 function voirSujets(){document.getElementById('listeDevoirs').classList.add('hidden');document.getElementById('listeSujets').classList.remove('hidden');filtrerSujets();document.getElementById('listeSujets').scrollIntoView({behavior:'smooth'});}
 function filtrerSujets(){let f=document.getElementById('filtreClasse').value;let box=document.getElementById('sujetsBox');let sujets=[];let classes={BTS1:12,BTS2:9,L1:5,L2:4,L3:3,M1:8,M2:12,ING:14};if(f==='tous'){for(let c in classes){for(let i=1;i<=classes[c];i++) sujets.push(c+' - Sujet '+i+' : Technique d\'Expression Écrite et Orale');}}else{for(let i=1;i<=classes[f];i++) sujets.push(f+' - Sujet '+i+' : Technique d\'Expression Écrite et Orale');}box.innerHTML=sujets.map(s=>'<div class="sujet">📝 '+s+'<br><a href="https://wa.me/2250709177852?text='+encodeURIComponent('Bonjour Prof, je veux faire : '+s)+'">▶ Faire ce sujet d\'entraînement</a></div>').join('');}
 function creerDevoir(){let classe=prompt("Classe du devoir ? Ex: BTS2, L3 RHCOM");if(!classe) return;let sujet=prompt("Intitulé du devoir ? Ex: Compte-rendu de réunion");if(!sujet) sujet="TEEO-01";let devoirs=JSON.parse(localStorage.getItem('teoo_devoirs')||'[]');devoirs.unshift({classe:classe,sujet:sujet,heure:'Aujourd\'hui à 8h00',statut:'NOUVEAU - À FAIRE AUJOURD\'HUI'});localStorage.setItem('teoo_devoirs',JSON.stringify(devoirs));let box=document.getElementById('devoirCree');box.classList.remove('hidden');box.innerHTML='<b>✅ DEVOIR CRÉÉ !</b><br><br>Classe : <b>'+classe+'</b><br>Devoir : <b>'+sujet+'</b><br>Les étudiants le verront dans ESPACE ÉTUDIANTS > DEVOIRS D\'AUJOURD\'HUI<br><br><a href="https://wa.me/2250709177852?text='+encodeURIComponent('Bonjour, devoir créé pour '+classe+' : '+sujet)+'">📲 ENVOYER AUX ÉLÈVES SUR WHATSAPP</a>';box.scrollIntoView({behavior:'smooth'});}
