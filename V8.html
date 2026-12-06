@@ -1,104 +1,138 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TEEO - Prof BOYA V9.2</title>
+<title>TEEO - Prof BOYA V9.4 FINAL</title>
 <style>
 body{font-family:Arial;background:#F2F2F2;margin:0;padding:10px}
 .card{background:white;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px #0001}
 h2{margin:0 0 10px;color:#0A2540}
 input,select,textarea{padding:10px;border:1px solid #ddd;border-radius:8px;margin-bottom:8px;width:100%;box-sizing:border-box}
 .btn{padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-bottom:8px}
-.btn-green{background:#22C55E;color:white}.btn-yellow{background:#FFD500}.btn-red{background:#EF4444;color:white}.btn-blue{background:#2563EB;color:white}
+.btn-green{background:#22C55E;color:white}.btn-yellow{background:#FFD500}.btn-red{background:#EF4444;color:white}.btn-blue{background:#2563EB;color:white}.btn-purple{background:#7C3AED;color:white}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .chronoBox{text-align:center;font-size:42px;font-weight:bold;background:#0A2540;color:white;padding:16px;border-radius:12px}
 .small{font-size:12px;color:#666}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6px;font-size:13px}
+.nav{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.nav button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;background:#ddd}
+.nav button.active{background:#0A2540;color:white}
+.locked{background:#FEF2F2;border:2px dashed #EF4444;border-radius:12px;padding:14px;text-align:center}
+.unlocked{background:#F0FDF4;border:2px solid #22C55E;border-radius:12px;padding:14px}
 </style></head><body>
 
-<h1 style="text-align:center;color:#0A2540">TEEO - Prof BOYA V9.2</h1>
+<h1 style="text-align:center;color:#0A2540">TEEO - Prof BOYA V9.4 FINAL</h1>
 
-<!-- ============ 1. CREER DEVOIR ============ -->
+<!-- NAV 5 ESPACES -->
+<div class="nav">
+<button id="btnNavProf" class="active" onclick="showEspace('prof')">👨‍🏫 PROF</button>
+<button id="btnNavDevoirs" onclick="showEspace('devoirs')">📝 DEVOIRS</button>
+<button id="btnNavEntrainement" onclick="showEspace('entrainement')">🎯 ENTRAINEMENT</button>
+<button id="btnNavCorriges" onclick="showEspace('corriges')">✅ CORRIGES</button>
+<button id="btnNavTop3" onclick="showEspace('top3')">🏆 TOP 3 / NOTES</button>
+</div>
+
+<div class="card" style="background:#FFF8D6"><b>➕ Ajouter une classe a venir :</b>
+<div class="row"><input id="nouvelleClasse" placeholder="Ex : FCGE3A ANGRE"><button class="btn btn-yellow" onclick="ajouterNouvelleClasse()">+ Ajouter partout</button></div></div>
+
+<!-- ================= 1. ESPACE PROF ================= -->
+<div id="espaceProf">
 <div class="card"><h2>Creer Devoir</h2>
 <input id="titreDevoirProf" placeholder="Titre : DEVOIR FCGE2A - Entrepreneuriat">
-<label><b>Classe :</b></label>
-<select id="classeDevoir">
-<option>BTS1</option><option>BTS2</option><option>IDA1</option><option>IDA2</option><option>FCGE1</option><option>FCGE2A</option><option>FCGE2B</option><option>RHCOM1</option><option>RHCOM2</option><option>RHCOM3 - Licence 3</option><option>L1</option><option>L2</option><option>L3</option><option>M1</option><option>M2</option><option>ING</option><option>Toutes classes</option>
-</select>
-<label><b>Type de sujet :</b></label>
-<select id="typeDevoir">
-<option>Devoir Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option>
-</select>
-<textarea id="sujetDevoirProf" rows="4" placeholder="Ecris le sujet du devoir..."></textarea>
-<div class="row"><input type="datetime-local" id="deadlineDevoir">
-<select id="dureeDevoir"><option>Duree : 30 min</option><option>Duree : 1h00</option><option selected>Duree : 1h30</option><option>Duree : 2h00</option></select></div>
+<label><b>Classe :</b></label><select id="classeDevoir" class="selectClasse"></select>
+<label><b>Type :</b></label><select id="typeDevoir"><option>Devoir Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option></select>
+<textarea id="sujetDevoirProf" rows="4" placeholder="Ecris le sujet..."></textarea>
+<div class="row"><input type="datetime-local" id="deadlineDevoir"><select id="dureeDevoir"><option>Duree : 30 min</option><option>Duree : 1h00</option><option selected>Duree : 1h30</option><option>Duree : 2h00</option></select></div>
 <button class="btn" style="width:100%;background:#0A2540;color:white" onclick="creerDevoir()">+ Creer ce devoir</button>
 <div id="infoDeadline" style="text-align:center">Pas de deadline definie.</div>
-<button class="btn btn-green" style="width:100%" onclick="envoyerLienDevoir()">Envoyer ce devoir par WhatsApp</button>
-<p class="small" style="text-align:center">Lien WhatsApp -> l'eleve tombe direct dans Espace Devoirs, sur ce devoir.</p>
-</div>
+<button class="btn btn-green" style="width:100%" onclick="envoyerLienDevoir()">Envoyer ce devoir par WhatsApp</button></div>
 
-<!-- ============ 2. CHRONO DEVOIRS PROF ============ -->
-<div class="card"><h2>Chrono pour les devoirs - Cote Prof</h2>
-<div id="chronoDevoirProf" class="chronoBox">01:30:00</div>
+<div class="card"><h2>Chrono Prof</h2><div id="chronoDevoirProf" class="chronoBox">01:30:00</div>
 <div class="row"><button class="btn btn-green" onclick="startChronoDevoirProf()">Demarrer</button><button class="btn btn-red" onclick="stopChronoDevoirProf()">Arreter</button><button class="btn" onclick="resetChronoDevoirProf()">Reset</button></div>
-<p class="small" id="infoChronoProf" style="text-align:center">Duree du devoir en cours : 1h30</p>
-</div>
+<p class="small" id="infoChronoProf" style="text-align:center">Duree du devoir en cours : 1h30</p></div>
 
-<!-- ============ 3. MODE 1 - FABRIQUER ============ -->
-<div class="card"><h2>MODE 1 - Fabriquer : Corrige / Devoir</h2>
-<select id="typeSujetProf">
-<option>Devoir Analyse + Resume</option><option>Entrainement Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option>
-</select>
+<div class="card"><h2>MODE 1 - Fabriquer</h2>
+<select id="typeSujetProf"><option>Devoir Analyse + Resume</option><option>Entrainement Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option></select>
 <textarea id="sujetMode1" rows="3" placeholder="Colle le sujet ou le theme..."></textarea>
-<button class="btn btn-yellow" style="width:100%" onclick="genererMode1()">1 - Generer le texte MODE 1 a copier dans Meta AI</button>
-<textarea id="promptMode1" rows="4" placeholder="Ton texte MODE 1 va apparaitre ici..."></textarea>
-<button class="btn" style="width:100%;background:#0A2540;color:white" onclick="copierPrompt1()">2 - Copier le prompt</button>
-</div>
+<button class="btn btn-yellow" style="width:100%" onclick="genererMode1()">1 - Generer le texte MODE 1</button><textarea id="promptMode1" rows="4"></textarea>
+<button class="btn" style="width:100%;background:#0A2540;color:white" onclick="copierPrompt1()">2 - Copier le prompt</button></div>
 
-<!-- ============ 4. MODE 2 - CORRIGER : CONFRONTER ============ -->
-<div class="card"><h2>MODE 2 - Corriges : Confronter Copie VS Corrige-type</h2>
-<div class="row">
-<select id="classeMode2Conf"><option>BTS1</option><option>BTS2</option><option>IDA1</option><option>IDA2</option><option>FCGE1</option><option>FCGE2A</option><option>FCGE2B</option><option>RHCOM1</option><option>RHCOM2</option><option>RHCOM3 - Licence 3</option><option>L1</option><option>L2</option><option>L3</option></select>
-<select id="typeMode2Conf" onchange="changerExempleCorrige()"><option>Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option></select>
-</div>
-<div class="row"><div><b>TON CORRIGE-TYPE</b><textarea id="corrigeTypeProf" rows="4" placeholder="Colle ici TON corrige-type : Analyse 12 pts + Resume 8 pts..."></textarea></div>
-<div><b>COPIE ELEVE</b><textarea id="copieEleveConf" rows="4" placeholder="Colle ici la copie de l'eleve..."></textarea></div></div>
-<b>RESUME SEUL de l'eleve</b><textarea id="resumeSeulEleve" rows="2" placeholder="Colle uniquement le resume..."></textarea>
-<div class="row"><input id="nomEleveConf" placeholder="Nom eleve">
-<select id="classeEleveConf"><option>FCGE2A</option><option>FCGE2B</option><option>FCGE1</option><option>IDA1</option><option>IDA2</option><option>BTS1</option><option>BTS2</option><option>RHCOM1</option><option>RHCOM2</option><option>RHCOM3 - Licence 3</option></select>
-<input id="motsAnnonces" placeholder="Mots annonces : Ex : 52"></div>
-<p class="small">Mots annonces = Nombre de mots que l'eleve dit avoir fait. Ex : Il ecrit "52 mots", tu tapes 52.</p>
-<button class="btn btn-yellow" style="width:100%" onclick="confronter()">CONFRONTER Copie VS Corrige-type</button>
-<div id="resConfronter" style="font-weight:bold;margin-top:8px"></div>
-</div>
+<div class="card"><h2>MODE 2 - Corriger : Confronter</h2>
+<div class="row"><select id="classeMode2Conf" class="selectClasse"></select>
+<select id="typeMode2Conf" onchange="changerExempleCorrige()"><option>Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option></select></div>
+<div class="row"><div><b>TON CORRIGE-TYPE</b><textarea id="corrigeTypeProf" rows="4" placeholder="Colle ici TON corrige-type : Analyse 12 pts + Resume 8 pts..."></textarea></div><div><b>COPIE ELEVE</b><textarea id="copieEleveConf" rows="4" placeholder="Colle ici la copie de l'eleve..."></textarea></div></div>
+<b>RESUME SEUL</b><textarea id="resumeSeulEleve" rows="2" placeholder="Colle uniquement le resume..."></textarea>
+<div class="row"><input id="nomEleveConf" placeholder="Nom eleve"><select id="classeEleveConf" class="selectClasse"></select><input id="motsAnnonces" placeholder="Mots annonces : Ex : 52"></div>
+<p class="small">Mots annonces = Nombre de mots que l'eleve dit avoir fait.</p>
+<button class="btn btn-yellow" style="width:100%" onclick="confronter()">CONFRONTER</button><div id="resConfronter" style="font-weight:bold"></div></div>
 
-<!-- ============ 5. NOTES - 2,3,4 EXERCICES ============ -->
-<div class="card"><h2>Mets les notes apres confrontation :</h2>
+<div class="card"><h2>Mets les notes :</h2>
 <label><b>Combien d'exercices ?</b></label>
 <select id="nbExos" onchange="creerChampsNotes()"><option value="1">1 exercice</option><option value="2" selected>2 exercices</option><option value="3">3 exercices</option><option value="4">4 exercices</option></select>
-<label><b>Type de sujet :</b></label>
+<label><b>Type :</b></label>
 <select id="typePourNotes" onchange="creerChampsNotes()"><option>Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option></select>
-<div id="zoneNotesExos" style="margin-top:10px"></div>
-<input id="noteSynthese" placeholder="Note de Synthese (si besoin) : Ex : 14">
+<div id="zoneNotesExos"></div><input id="noteSynthese" placeholder="Note de Synthese (si besoin) : Ex : 14">
 <div id="totalNote" style="font-weight:bold;text-align:center">Total : 0 / 20</div>
 <input id="conseilEleve" placeholder="1 conseil pour l'eleve...">
-<button class="btn" style="width:100%;background:#0A2540;color:white" onclick="calculerNoteTotale()">Calculer Note + Generer Message WhatsApp</button>
+<button class="btn" style="width:100%;background:#0A2540;color:white" onclick="calculerNoteTotale()">Calculer Note + Generer Message</button>
 <textarea id="msgCorrectionFinal" rows="4"></textarea>
 <button class="btn btn-green" style="width:100%" onclick="envoyerCorrectionFinal()">ENVOYER CORRECTION PAR WHATSAPP</button>
-<button class="btn btn-yellow" style="width:100%" onclick="ajouterNoteTableau()">+ AJOUTER au Tableau Notes</button>
-</div>
+<button class="btn btn-yellow" style="width:100%" onclick="ajouterNoteTableau()">+ AJOUTER au Tableau Notes</button></div>
 
-<!-- ============ 6. CREER CORRIGE ============ -->
-<div class="card"><h2>Creer Corrige</h2>
-<input id="titreCorrige" placeholder="Titre corrige : CORRIGE FCGE2A">
-<select id="classeCorrige"><option>BTS1</option><option>BTS2</option><option>IDA1</option><option>IDA2</option><option>FCGE1</option><option>FCGE2A</option><option>FCGE2B</option><option>RHCOM1</option><option>RHCOM2</option><option>RHCOM3 - Licence 3</option><option>L1</option><option>L2</option><option>L3</option><option>Toutes classes</option></select>
+<div class="card"><h2>Creer Corrige + Publier - SEUL LE PROF</h2>
+<input id="titreCorrige" placeholder="Titre corrige">
+<select id="classeCorrige" class="selectClasse"></select>
 <select id="typeCorrige"><option>Devoir Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option></select>
-<textarea id="texteCorrige" rows="4" placeholder="Colle ou ecris le corrige-type..."></textarea>
-<button class="btn btn-yellow" style="width:100%" onclick="enregistrerCorrige()">+ Enregistrer ce corrige</button>
-<button class="btn btn-green" style="width:100%" onclick="envoyerCorrige()">Envoyer le corrige par WhatsApp</button>
+<textarea id="texteCorrige" rows="4" placeholder="Colle le corrige-type..."></textarea>
+<button class="btn btn-yellow" style="width:100%" onclick="enregistrerCorrige()">+ Enregistrer ce corrige (reste cache)</button>
+<div style="border:2px solid #0A2540;border-radius:12px;padding:12px;margin-top:10px;background:#FFF8D6">
+<b>🔒 Deblocage Prof seul - Code :</b>
+<div class="row"><input id="codeDeblocageCorrige" type="password" placeholder="Entre ton code Prof"><button class="btn btn-blue" onclick="publierCorrige()">🔓 PUBLIER le corrige</button></div>
+<p class="small" style="text-align:center">Code : BOYA2026 - Seul le Prof connait ce code.</p>
+<div id="statutCorrigeProf" style="text-align:center;font-weight:bold">Statut : 🔒 Corrige VERROUILLE</div>
+</div>
+</div>
 </div>
 
-<!-- ============ 7. TOP 3 ============ -->
-<div class="card"><h2>TOP 3 - TEEO</h2>
+<!-- ================= 2. ESPACE DEVOIRS ================= -->
+<div id="espaceDevoirs" style="display:none">
+<div class="card"><h2>📝 ESPACE DEVOIRS - Eleves - NOTE</h2>
+<label><b>Ta classe :</b></label><select id="classeEleveDevoir" class="selectClasse" onchange="voirDevoirEleve()"></select>
+<div id="devoirEleveAffiche" style="border:2px solid #0A2540;border-radius:12px;padding:12px">Aucun devoir pour le moment.</div>
+<textarea id="reponseEleveDevoir" rows="5" placeholder="Ecris ta reponse ici..."></textarea>
+<div id="chronoEleveDevoir" class="chronoBox">01:30:00</div>
+<div class="row"><button class="btn btn-green" onclick="startChronoEleve()">Demarrer</button><button class="btn btn-red" onclick="stopChronoEleve()">Arreter</button></div>
+<button class="btn btn-green" style="width:100%" onclick="envoyerDevoirEleve()">Envoyer mon devoir par WhatsApp au Prof</button>
+<p class="small" style="text-align:center">Apres avoir envoye ton devoir, attends que le Prof publie le corrige.</p>
+</div>
+</div>
+
+<!-- ================= 3. ESPACE ENTRAINEMENT ================= -->
+<div id="espaceEntrainement" style="display:none">
+<div class="card"><h2>🎯 ESPACE ENTRAINEMENT - Eleves - SANS NOTE</h2>
+<p class="small">Pour s'entrainer, sans stress. Pas de note, pas de deadline.</p>
+<label><b>Ta classe :</b></label><select id="classeEleveEntrainement" class="selectClasse" onchange="voirEntrainement()"></select>
+<label><b>Choisis ton entrainement :</b></label>
+<select id="choixEntrainement" onchange="voirEntrainement()"><option>Analyse + Resume - Theme : Entrepreneuriat</option><option>Resume seul - Theme : Communication</option><option>Analyse seule - Theme : Gestion</option><option>QCM - 10 questions</option><option>Questions a trous</option><option>Dissertation - Theme libre</option></select>
+<div id="sujetEntrainementAffiche" style="border:2px solid #7C3AED;border-radius:12px;padding:12px">Choisis ta classe et ton entrainement.</div>
+<textarea id="reponseEntrainement" rows="5" placeholder="Ecris ton entrainement ici..."></textarea>
+<div id="chronoEntrainement" class="chronoBox">00:30:00</div>
+<div class="row"><button class="btn btn-purple" onclick="startChronoEntrainement()">Demarrer 30 min</button><button class="btn btn-red" onclick="stopChronoEntrainement()">Arreter</button></div>
+<button class="btn btn-purple" style="width:100%" onclick="voirCorrigeEntrainement()">Voir le corrige-type d'entrainement</button>
+<div id="corrigeEntrainementAffiche" style="display:none;border:2px solid #22C55E;border-radius:12px;padding:12px;margin-top:10px"></div>
+<button class="btn btn-green" style="width:100%" onclick="envoyerEntrainement()">Envoyer mon entrainement au Prof (optionnel)</button>
+</div>
+</div>
+
+<!-- ================= 4. ESPACE CORRIGES - VERROUILLE ================= -->
+<div id="espaceCorriges" style="display:none">
+<div class="card"><h2>✅ ESPACE CORRIGES - Apres le devoir</h2>
+<label><b>Ta classe :</b></label><select id="classeEleveCorrige" class="selectClasse" onchange="voirCorrigeEleve()"></select>
+<div id="corrigeEleveAffiche">Aucun corrige pour le moment.</div>
+<p class="small" style="text-align:center">Tu vois le corrige SEULEMENT quand le Prof l'a publie avec son code BOYA2026.</p>
+</div>
+</div>
+
+<!-- ================= 5. ESPACE TOP 3 / NOTES ================= -->
+<div id="espaceTop3" style="display:none">
+<div class="card"><h2>🏆 TOP 3 - TEEO</h2>
 <div style="text-align:center"><button class="btn btn-yellow" onclick="showTop3('top3')">Top 3</button> <button class="btn btn-blue" onclick="showTop3('attestation')">Attestation</button> <button class="btn btn-green" onclick="showTop3('rappel')">Rappel</button></div>
 <div id="blocTop3">
 <div class="row"><input id="nom1" placeholder="1er - Nom"><input id="note1" placeholder="Note /20"></div>
@@ -110,133 +144,62 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 <div id="blocAttestation" style="display:none;text-align:center;border:2px solid #0A2540;border-radius:12px;padding:12px"><h3>ATTESTATION TEEO</h3><p>Nous attestons que <b id="nomAttest">Eleve</b> a participe avec excellence au programme TEEO - Prof BOYA.</p><p>Note : <b id="noteAttest">-/20</b></p><button class="btn btn-blue" style="width:100%" onclick="envoyerAttestation()">Envoyer Attestation par WhatsApp</button></div>
 <div id="blocRappel" style="display:none;text-align:center"><h3>RAPPEL TEEO</h3><textarea id="msgRappel" rows="3">Rappel TEEO - Prof BOYA : N'oubliez pas votre devoir. Deadline bientot. Bon courage !</textarea><button class="btn btn-green" style="width:100%" onclick="envoyerRappel()">Envoyer Rappel par WhatsApp</button></div>
 </div>
-
-<!-- ============ 8. TABLEAU NOTES + MOYENNE ============ -->
-<div class="card"><h2>Tableau Notes - Toutes les notes + Classement</h2>
-<div class="row"><select id="filtreClasseNotes"><option>Toutes classes</option><option>BTS1</option><option>BTS2</option><option>IDA1</option><option>IDA2</option><option>FCGE1</option><option>FCGE2A</option><option>FCGE2B</option><option>RHCOM1</option><option>RHCOM2</option></select><input id="rechercheNotes" placeholder="Rechercher..." oninput="filtrerNotes()"></div>
+<div class="card"><h2>Tableau Notes + Moyenne</h2>
+<div class="row"><select id="filtreClasseNotes" class="selectClasse"></select><input id="rechercheNotes" placeholder="Rechercher..." oninput="filtrerNotes()"></div>
 <button class="btn" style="width:100%;background:#0A2540;color:white;margin-top:8px" onclick="classerNotes()">Classer du meilleur au plus faible</button>
-<p class="small" style="text-align:center">Le tableau se remplit tout seul apres chaque correction. Pas besoin de taper.</p>
-<table><tr style="background:#0A2540;color:white"><th>Rang</th><th>Nom</th><th>Classe</th><th>Note 1</th><th>Note 2</th><th>Note 3</th><th>Note Synthese</th><th>Note /20</th><th>Mots</th><th>ATS</th><th>X</th></tr>
-<tbody id="tbodyNotes"><tr><td colspan="11">Aucune note.</td></tr></tbody>
-<tfoot><tr style="background:#FFD500;font-weight:bold"><td colspan="3">MOYENNE CLASSE</td><td id="moyN1">-</td><td id="moyN2">-</td><td id="moyN3">-</td><td id="moySyn">-</td><td id="moyTotal">- / 20</td><td id="moyMots">-</td><td id="moyATS">-</td><td></td></tr></tfoot></table>
-<div style="text-align:center;margin-top:10px;background:#0A2540;color:white;padding:10px;border-radius:10px"><b>Moyenne de la classe : <span id="moyenneClasseGrand">- / 20</span></b><br><span id="infoMoyenne" class="small">Aucune note.</span></div>
+<p class="small" style="text-align:center">Le tableau se remplit tout seul apres chaque correction.</p>
+<table><tr style="background:#0A2540;color:white"><th>Rang</th><th>Nom</th><th>Classe</th><th>Note 1</th><th>Note 2</th><th>Note 3</th><th>Note Synthese</th><th>Note /20</th><th>Mots</th><th>ATS</th><th>X</th></tr><tbody id="tbodyNotes"><tr><td colspan="11">Aucune note.</td></tr></tbody><tfoot><tr style="background:#FFD500;font-weight:bold"><td colspan="3">MOYENNE CLASSE</td><td id="moyN1">-</td><td id="moyN2">-</td><td id="moyN3">-</td><td id="moySyn">-</td><td id="moyTotal">- / 20</td><td id="moyMots">-</td><td id="moyATS">-</td><td></td></tr></tfoot></table>
+<div style="text-align:center;margin-top:10px;background:#0A2540;color:white;padding:10px;border-radius:10px"><b>Moyenne : <span id="moyenneClasseGrand">- / 20</span></b><br><span id="infoMoyenne" class="small">Aucune note.</span></div>
 <div class="row" style="margin-top:10px"><button class="btn btn-green" onclick="envoyerTableauWhatsApp()">Envoyer Tableau par WhatsApp</button><button class="btn btn-red" onclick="effacerToutNotes()">Effacer tout</button></div>
+</div>
 </div>
 
 <script>
-let devoirs=[]; let corriges=[]; let notesEleves=[];
-let timerDevoirProf=null; let secDevoirProf=5400;
+let mesClasses=["MMA-RIT1 CMD","LOG1 AND","FCGE2A ANGRE","FCGE2B CMD","FCGE-RHC-IDA1 IPAM","FCGE-IDA-RHC2 IPAM","MSP2 ANGRE","IDA2A ANGRE","GBAT2B CMD","GBAT2A ANGRE","Toutes classes"];
+let devoirs=[]; let corriges=[]; let notesEleves=[]; let corrigePublie=false;
+const CODE_PROF="BOYA2026";
+let timerDevoirProf=null, secDevoirProf=5400, timerEleve=null, secEleve=5400, timerEntrain=null, secEntrain=1800;
 function fmt(s){let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(sec).padStart(2,'0');}
-function creerDevoir(){
-let titre=document.getElementById('titreDevoirProf').value, classe=document.getElementById('classeDevoir').value, type=document.getElementById('typeDevoir').value, sujet=document.getElementById('sujetDevoirProf').value, deadline=document.getElementById('deadlineDevoir').value, duree=document.getElementById('dureeDevoir').value;
-if(!titre||!sujet){alert('Mets le titre et le sujet.');return;}
-devoirs=[{titre,classe,type,texte:sujet,deadline,duree}];
-document.getElementById('infoDeadline').innerText="Devoir cree : "+titre+" - "+classe+" - "+type+" - Deadline : "+deadline;
-majChronoProfDepuisDevoir();
-alert('Devoir cree ! Clique sur le bouton vert pour envoyer le lien.');
-}
-function majChronoProfDepuisDevoir(){
-let d=document.getElementById('dureeDevoir').value; let min=90;
-if(d.includes("30 min"))min=30; if(d.includes("1h00"))min=60; if(d.includes("1h30"))min=90; if(d.includes("2h00"))min=120;
-secDevoirProf=min*60; document.getElementById('chronoDevoirProf').innerText=fmt(secDevoirProf);
-document.getElementById('infoChronoProf').innerText="Duree du devoir en cours : "+d;
-}
-function envoyerLienDevoir(){
-if(devoirs.length===0){alert('Cree d’abord le devoir.');return;}
-let d=devoirs[0]; let lien=window.location.href.split('#')[0]+"#devoirs";
-let msg="NOUVEAU DEVOIR TEEO - Prof BOYA\n\n"+d.titre+"\nClasse : "+d.classe+"\nType : "+d.type+"\nDeadline : "+d.deadline+"\nDuree : "+d.duree+"\n\nClique ici pour faire le devoir :\n"+lien;
-window.open("https://wa.me/?text="+encodeURIComponent(msg),'_blank');
-}
+function remplirClasses(){document.querySelectorAll('.selectClasse').forEach(sel=>{let v=sel.value; sel.innerHTML=""; mesClasses.forEach(c=>{let o=document.createElement('option'); o.text=c; sel.add(o);}); if(v)sel.value=v;});}
+function ajouterNouvelleClasse(){let n=document.getElementById('nouvelleClasse').value.trim(); if(!n){alert('Ecris le nom.');return;} if(!mesClasses.includes(n))mesClasses.splice(mesClasses.length-1,0,n); remplirClasses(); document.getElementById('nouvelleClasse').value=""; alert('Classe ajoutee partout : '+n);}
+function showEspace(nom){['prof','devoirs','entrainement','corriges','top3'].forEach(e=>{document.getElementById('espace'+e.charAt(0).toUpperCase()+e.slice(1)).style.display=e===nom?'block':'none';}); ['Prof','Devoirs','Entrainement','Corriges','Top3'].forEach(b=>{document.getElementById('btnNav'+b).classList.remove('active');}); document.getElementById('btnNav'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active'); if(nom==='corriges')voirCorrigeEleve(); if(nom==='entrainement')voirEntrainement();}
+function creerDevoir(){let titre=document.getElementById('titreDevoirProf').value, classe=document.getElementById('classeDevoir').value, type=document.getElementById('typeDevoir').value, sujet=document.getElementById('sujetDevoirProf').value, deadline=document.getElementById('deadlineDevoir').value, duree=document.getElementById('dureeDevoir').value; if(!titre||!sujet){alert('Mets titre et sujet.');return;} devoirs=[{titre,classe,type,texte:sujet,deadline,duree}]; corrigePublie=false; document.getElementById('statutCorrigeProf').innerText="Statut : 🔒 Corrige VERROUILLE"; document.getElementById('infoDeadline').innerText="Devoir cree : "+titre+" - "+classe+" - "+type; majChronoProfDepuisDevoir(); alert('Devoir cree. Corrige reste verrouille.');}
+function majChronoProfDepuisDevoir(){let d=document.getElementById('dureeDevoir').value; let min=90; if(d.includes("30 min"))min=30; if(d.includes("1h00"))min=60; if(d.includes("1h30"))min=90; if(d.includes("2h00"))min=120; secDevoirProf=min*60; secEleve=min*60; document.getElementById('chronoDevoirProf').innerText=fmt(secDevoirProf); document.getElementById('chronoEleveDevoir').innerText=fmt(secEleve); document.getElementById('infoChronoProf').innerText="Duree : "+d;}
+function envoyerLienDevoir(){if(devoirs.length===0){alert('Cree d’abord le devoir.');return;} let d=devoirs[0]; let lien=window.location.href.split('#')[0]+"#devoirs"; window.open("https://wa.me/?text="+encodeURIComponent("NOUVEAU DEVOIR TEEO - Prof BOYA\n\n"+d.titre+"\nClasse : "+d.classe+"\nType : "+d.type+"\nDeadline : "+d.deadline+"\nDuree : "+d.duree+"\n\nClique ici :\n"+lien),'_blank');}
 function startChronoDevoirProf(){stopChronoDevoirProf(); timerDevoirProf=setInterval(()=>{secDevoirProf--; document.getElementById('chronoDevoirProf').innerText=fmt(secDevoirProf); if(secDevoirProf<=0){clearInterval(timerDevoirProf); alert('Temps ecoule !');}},1000);}
 function stopChronoDevoirProf(){if(timerDevoirProf)clearInterval(timerDevoirProf); timerDevoirProf=null;}
 function resetChronoDevoirProf(){stopChronoDevoirProf(); majChronoProfDepuisDevoir();}
+function voirDevoirEleve(){if(devoirs.length===0){document.getElementById('devoirEleveAffiche').innerText="Aucun devoir pour le moment.";return;} let d=devoirs[0]; let cl=document.getElementById('classeEleveDevoir').value; if(d.classe!==cl&&d.classe!=="Toutes classes"){document.getElementById('devoirEleveAffiche').innerText="Aucun devoir pour "+cl;return;} document.getElementById('devoirEleveAffiche').innerHTML="<b>"+d.titre+"</b><br>Classe : "+d.classe+"<br>Type : "+d.type+"<br>Deadline : "+d.deadline+"<br>Duree : "+d.duree+"<br><br>"+d.texte;}
+function startChronoEleve(){if(timerEleve)clearInterval(timerEleve); timerEleve=setInterval(()=>{secEleve--; document.getElementById('chronoEleveDevoir').innerText=fmt(secEleve); if(secEleve<=0){clearInterval(timerEleve); alert('Temps ecoule ! Envoie ton devoir.');}},1000);}
+function stopChronoEleve(){if(timerEleve)clearInterval(timerEleve); timerEleve=null;}
+function envoyerDevoirEleve(){let rep=document.getElementById('reponseEleveDevoir').value; let cl=document.getElementById('classeEleveDevoir').value; if(!rep){alert('Ecris ta reponse.');return;} window.open("https://wa.me/?text="+encodeURIComponent("DEVOIR TEEO - Eleve\nClasse : "+cl+"\n\n"+rep),'_blank'); alert('Devoir envoye ! Attends que le Prof publie le corrige avec son code.');}
+function voirEntrainement(){let choix=document.getElementById('choixEntrainement').value; let cl=document.getElementById('classeEleveEntrainement').value; document.getElementById('sujetEntrainementAffiche').innerHTML="<b>"+choix+"</b><br>Classe : "+cl+"<br><br><b>Sujet d'entrainement :</b><br>Fais un "+choix+". Tu as 30 min. Pas de note, c'est pour t'entrainer. Bon courage !"; document.getElementById('corrigeEntrainementAffiche').style.display='none';}
+function startChronoEntrainement(){if(timerEntrain)clearInterval(timerEntrain); secEntrain=1800; timerEntrain=setInterval(()=>{secEntrain--; document.getElementById('chronoEntrainement').innerText=fmt(secEntrain); if(secEntrain<=0){clearInterval(timerEntrain); alert('Temps entrainement ecoule !');}},1000);}
+function stopChronoEntrainement(){if(timerEntrain)clearInterval(timerEntrain); timerEntrain=null;}
+function voirCorrigeEntrainement(){let choix=document.getElementById('choixEntrainement').value; let d=document.getElementById('corrigeEntrainementAffiche'); d.style.display='block'; d.innerHTML="<b>Corrige-type d'entrainement - "+choix+"</b><br><br>1. Analyse : Idee principale + 2 arguments + exemple.<br>2. Resume : 1/3 du texte, avec tes propres mots, sans copier.<br>3. Verifie : Mots comptes ? Orthographe ? Ponctuation ?";}
+function envoyerEntrainement(){let rep=document.getElementById('reponseEntrainement').value; let cl=document.getElementById('classeEleveEntrainement').value; if(!rep){alert('Ecris ton entrainement.');return;} window.open("https://wa.me/?text="+encodeURIComponent("ENTRAINEMENT TEEO - Eleve\nClasse : "+cl+"\n\n"+rep),'_blank');}
+function enregistrerCorrige(){let t=document.getElementById('titreCorrige').value, c=document.getElementById('classeCorrige').value, ty=document.getElementById('typeCorrige').value, txt=document.getElementById('texteCorrige').value; if(!t||!txt){alert('Mets titre et corrige.');return;} corriges=[{titre:t,classe:c,type:ty,texte:txt}]; corrigePublie=false; document.getElementById('statutCorrigeProf').innerText="Statut : 🔒 Corrige VERROUILLE - Enregistre mais cache"; alert('Corrige enregistre mais CACHE. Entre ton code BOYA2026 pour publier.');}
+function publierCorrige(){if(corriges.length===0){alert('Enregistre d’abord le corrige.');return;} let code=document.getElementById('codeDeblocageCorrige').value; if(code!==CODE_PROF){alert('Code faux ! Seul le Prof peut publier.'); document.getElementById('codeDeblocageCorrige').value=""; return;} corrigePublie=true; document.getElementById('statutCorrigeProf').innerText="Statut : ✅ Corrige PUBLIE - Les eleves peuvent le voir"; document.getElementById('codeDeblocageCorrige').value=""; alert('✅ Corrige PUBLIE ! Les eleves peuvent maintenant le voir.');}
+function voirCorrigeEleve(){let box=document.getElementById('corrigeEleveAffiche'); if(corriges.length===0){box.className='locked'; box.innerHTML="🔒 Aucun corrige publie pour le moment.<br>Attends que le Prof publie le corrige.";return;} if(!corrigePublie){box.className='locked'; box.innerHTML="🔒 <b>Corrige verrouille.</b><br><br>Tu dois d'abord envoyer ton devoir.<br>Attends que le Prof publie le corrige avec son code.<br>Tu ne peux pas le debloquer toi-meme.";return;} let c=corriges[0]; let cl=document.getElementById('classeEleveCorrige').value; if(c.classe!==cl&&c.classe!=="Toutes classes"){box.className='locked'; box.innerHTML="🔒 Aucun corrige pour "+cl;return;} box.className='unlocked'; box.innerHTML="<b>✅ "+c.titre+"</b><br>Classe : "+c.classe+"<br>Type : "+c.type+"<br><br>"+c.texte;}
 function genererMode1(){let t=document.getElementById('typeSujetProf').value; let s=document.getElementById('sujetMode1').value; document.getElementById('promptMode1').value="Fabrique un sujet de "+t+" niveau BTS/Licence. Sujet : "+s+". Donne le sujet, le bareme sur 20, et le corrige-type.";}
-function copierPrompt1(){let x=document.getElementById('promptMode1'); x.select(); document.execCommand('copy'); alert('Copie ! Colle dans Meta AI.');}
-function changerExempleCorrige(){
-let t=document.getElementById('typeMode2Conf').value; let z=document.getElementById('corrigeTypeProf');
-if(t==="QCM")z.placeholder="Corrige-type : QCM 20 pts - Reponses : 1-B, 2-A...";
-else if(t==="Questions a trous")z.placeholder="Corrige-type : Questions a trous 20 pts - Mots : ...";
-else if(t==="Dissertation")z.placeholder="Corrige-type : Dissertation 20 pts - Plan I, II, III...";
-else if(t==="Analyse + Resume")z.placeholder="Corrige-type : Analyse 12 pts + Resume 8 pts...";
-else z.placeholder="Corrige-type pour : "+t+" - 20 pts...";
-}
+function copierPrompt1(){let x=document.getElementById('promptMode1'); x.select(); document.execCommand('copy'); alert('Copie !');}
+function changerExempleCorrige(){let t=document.getElementById('typeMode2Conf').value; let z=document.getElementById('corrigeTypeProf'); if(t==="QCM")z.placeholder="Corrige-type : QCM 20 pts - 1-B, 2-A..."; else if(t==="Questions a trous")z.placeholder="Corrige-type : Questions a trous 20 pts..."; else if(t==="Dissertation")z.placeholder="Corrige-type : Dissertation 20 pts - Plan..."; else if(t==="Analyse + Resume")z.placeholder="Corrige-type : Analyse 12 pts + Resume 8 pts..."; else z.placeholder="Corrige-type pour : "+t+" - 20 pts...";}
 function compterMots(txt){return txt.trim()===""?0:txt.trim().split(/\s+/).length;}
-function confronter(){
-let resume=document.getElementById('resumeSeulEleve').value; let ann=parseInt(document.getElementById('motsAnnonces').value)||0; let reels=compterMots(resume); let ecart=reels-ann;
-let msg="Mots reels : "+reels+" | Mots annonces : "+ann+" | Ecart : "+(ecart>=0?"+":"")+ecart+" mots.";
-if(Math.abs(ecart)<=2)msg+=" - OK."; else msg+=" - Attention, l'eleve s'est trompe.";
-document.getElementById('resConfronter').innerText=msg;
-}
-function creerChampsNotes(){
-let nb=parseInt(document.getElementById('nbExos').value); let type=document.getElementById('typePourNotes').value; let zone=document.getElementById('zoneNotesExos'); zone.innerHTML="";
-let noms=[];
-if(type==="Analyse + Resume")noms=["Analyse","Resume"];
-else if(type==="QCM")noms=["QCM"];
-else if(type==="Questions a trous")noms=["Questions a trous"];
-else if(type==="Dissertation")noms=["Dissertation"];
-else {for(let i=1;i<=nb;i++)noms.push("Exercice "+i);}
-while(noms.length<nb)noms.push("Exercice "+(noms.length+1));
-for(let i=0;i<nb;i++){
-let bar=20/nb; if(type==="Analyse + Resume"&&nb===2)bar=(i===0?12:8);
-zone.innerHTML+='<div class="row"><input id="nomExo'+i+'" value="'+noms[i]+'"><input id="baremeExo'+i+'" type="number" value="'+bar+'" style="width:80px"><input id="noteExo'+i+'" type="number" value="0" oninput="calculerNoteTotale()" placeholder="Note"></div>';
-}
-calculerNoteTotale();
-}
-function calculerNoteTotale(){
-let nb=parseInt(document.getElementById('nbExos').value); let total=0, totB=0, detail="";
-for(let i=0;i<nb;i++){let nom=document.getElementById('nomExo'+i).value; let bar=parseFloat(document.getElementById('baremeExo'+i).value)||0; let note=parseFloat(document.getElementById('noteExo'+i).value)||0; total+=note; totB+=bar; detail+=nom+" : "+note+" / "+bar+"\n";}
-document.getElementById('totalNote').innerText="Total : "+total+" / "+totB;
-let nomE=document.getElementById('nomEleveConf').value||"Eleve"; let conseil=document.getElementById('conseilEleve').value;
-document.getElementById('msgCorrectionFinal').value="CORRECTION TEEO - Prof BOYA\n\nEleve : "+nomE+"\n"+detail+"TOTAL : "+total+" / "+totB+"\n\nConseil : "+conseil;
-}
+function confronter(){let resume=document.getElementById('resumeSeulEleve').value; let ann=parseInt(document.getElementById('motsAnnonces').value)||0; let reels=compterMots(resume); let ecart=reels-ann; let msg="Mots reels : "+reels+" | Mots annonces : "+ann+" | Ecart : "+(ecart>=0?"+":"")+ecart; if(Math.abs(ecart)<=2)msg+=" - OK."; else msg+=" - Attention."; document.getElementById('resConfronter').innerText=msg;}
+function creerChampsNotes(){let nb=parseInt(document.getElementById('nbExos').value); let type=document.getElementById('typePourNotes').value; let zone=document.getElementById('zoneNotesExos'); zone.innerHTML=""; let noms=[]; if(type==="Analyse + Resume")noms=["Analyse","Resume"]; else if(type==="QCM")noms=["QCM"]; else if(type==="Questions a trous")noms=["Questions a trous"]; else if(type==="Dissertation")noms=["Dissertation"]; else {for(let i=1;i<=nb;i++)noms.push("Exercice "+i);} while(noms.length<nb)noms.push("Exercice "+(noms.length+1)); for(let i=0;i<nb;i++){let bar=20/nb; if(type==="Analyse + Resume"&&nb===2)bar=(i===0?12:8); zone.innerHTML+='<div class="row"><input id="nomExo'+i+'" value="'+noms[i]+'"><input id="baremeExo'+i+'" type="number" value="'+bar+'" style="width:80px"><input id="noteExo'+i+'" type="number" value="0" oninput="calculerNoteTotale()" placeholder="Note"></div>';} calculerNoteTotale();}
+function calculerNoteTotale(){let nb=parseInt(document.getElementById('nbExos').value); let total=0, totB=0, detail=""; for(let i=0;i<nb;i++){let nom=document.getElementById('nomExo'+i).value; let bar=parseFloat(document.getElementById('baremeExo'+i).value)||0; let note=parseFloat(document.getElementById('noteExo'+i).value)||0; total+=note; totB+=bar; detail+=nom+" : "+note+" / "+bar+"\n";} document.getElementById('totalNote').innerText="Total : "+total+" / "+totB; let nomE=document.getElementById('nomEleveConf').value||"Eleve"; let conseil=document.getElementById('conseilEleve').value; document.getElementById('msgCorrectionFinal').value="CORRECTION TEEO - Prof BOYA\n\nEleve : "+nomE+"\n"+detail+"TOTAL : "+total+" / "+totB+"\n\nConseil : "+conseil;}
 function envoyerCorrectionFinal(){let m=document.getElementById('msgCorrectionFinal').value; if(!m){calculerNoteTotale(); m=document.getElementById('msgCorrectionFinal').value;} window.open("https://wa.me/?text="+encodeURIComponent(m),'_blank');}
-function enregistrerCorrige(){let t=document.getElementById('titreCorrige').value, c=document.getElementById('classeCorrige').value, ty=document.getElementById('typeCorrige').value, txt=document.getElementById('texteCorrige').value; if(!t||!txt){alert('Mets le titre et le corrige.');return;} corriges=[{titre:t,classe:c,type:ty,texte:txt}]; alert('Corrige enregistre : '+t+' - '+c+' - '+ty);}
-function envoyerCorrige(){if(corriges.length===0){alert('Enregistre d’abord le corrige.');return;} let c=corriges[0]; let msg="CORRIGE TEEO - Prof BOYA\n\n"+c.titre+"\nClasse : "+c.classe+"\nType : "+c.type+"\n\n"+c.texte; window.open("https://wa.me/?text="+encodeURIComponent(msg),'_blank');}
 function showTop3(v){document.getElementById('blocTop3').style.display=v==='top3'?'block':'none'; document.getElementById('blocAttestation').style.display=v==='attestation'?'block':'none'; document.getElementById('blocRappel').style.display=v==='rappel'?'block':'none';}
 function afficherPodium(){let n1=document.getElementById('nom1').value||'-', n2=document.getElementById('nom2').value||'-', n3=document.getElementById('nom3').value||'-', no1=document.getElementById('note1').value||'-', no2=document.getElementById('note2').value||'-', no3=document.getElementById('note3').value||'-'; document.getElementById('p1').innerText=n1; document.getElementById('p1n').innerText=no1+'/20'; document.getElementById('p2').innerText=n2; document.getElementById('p2n').innerText=no2+'/20'; document.getElementById('p3').innerText=n3; document.getElementById('p3n').innerText=no3+'/20'; document.getElementById('nomAttest').innerText=n1; document.getElementById('noteAttest').innerText=no1+'/20'; alert('Podium affiche !');}
-function envoyerAttestation(){let nom=document.getElementById('nom1').value||'Eleve', note=document.getElementById('note1').value||'-'; let msg="ATTESTATION TEEO - Prof BOYA\n\nNous attestons que "+nom+" a participe avec excellence au programme TEEO.\nNote : "+note+"/20\nFelicitations !"; window.open("https://wa.me/?text="+encodeURIComponent(msg),'_blank');}
-function envoyerRappel(){let msg=document.getElementById('msgRappel').value; window.open("https://wa.me/?text="+encodeURIComponent(msg),'_blank');}
-function ajouterNoteTableau(){
-let nom=document.getElementById('nomEleveConf').value||"Eleve"; let classe=document.getElementById('classeEleveConf').value||"FCGE2A";
-let n1=document.getElementById('noteExo0')?document.getElementById('noteExo0').value:"-";
-let n2=document.getElementById('noteExo1')?document.getElementById('noteExo1').value:"-";
-let n3=document.getElementById('noteExo2')?document.getElementById('noteExo2').value:"-";
-let nSyn=document.getElementById('noteSynthese').value||"-";
-let total=document.getElementById('totalNote').innerText.replace("Total : ","");
-let mots=compterMots(document.getElementById('resumeSeulEleve').value);
-notesEleves.push({nom,classe,n1,n2,n3,nSyn,total,mots,ats:"Non"});
-afficherNotes();
-}
-function afficherNotes(){
-let tb=document.getElementById('tbodyNotes');
-if(notesEleves.length===0){tb.innerHTML='<tr><td colspan="11">Aucune note.</td></tr>'; calculerMoyenne(); return;}
-tb.innerHTML=""; notesEleves.forEach((e,i)=>{tb.innerHTML+=`<tr><td>${i+1}</td><td>${e.nom}</td><td>${e.classe}</td><td>${e.n1}</td><td>${e.n2}</td><td>${e.n3}</td><td>${e.nSyn}</td><td><b>${e.total}</b></td><td>${e.mots}</td><td>${e.ats}</td><td><button onclick="supprimerNote(${i})">X</button></td></tr>`;});
-calculerMoyenne();
-}
+function envoyerAttestation(){let nom=document.getElementById('nom1').value||'Eleve', note=document.getElementById('note1').value||'-'; window.open("https://wa.me/?text="+encodeURIComponent("ATTESTATION TEEO - Prof BOYA\n\nNous attestons que "+nom+" a participe avec excellence.\nNote : "+note+"/20\nFelicitations !"),'_blank');}
+function envoyerRappel(){window.open("https://wa.me/?text="+encodeURIComponent(document.getElementById('msgRappel').value),'_blank');}
+function ajouterNoteTableau(){let nom=document.getElementById('nomEleveConf').value||"Eleve"; let classe=document.getElementById('classeEleveConf').value||"FCGE2A ANGRE"; let n1=document.getElementById('noteExo0')?document.getElementById('noteExo0').value:"-"; let n2=document.getElementById('noteExo1')?document.getElementById('noteExo1').value:"-"; let n3=document.getElementById('noteExo2')?document.getElementById('noteExo2').value:"-"; let nSyn=document.getElementById('noteSynthese').value||"-"; let total=document.getElementById('totalNote').innerText.replace("Total : ",""); let mots=compterMots(document.getElementById('resumeSeulEleve').value); notesEleves.push({nom,classe,n1,n2,n3,nSyn,total,mots,ats:"Non"}); afficherNotes();}
+function afficherNotes(){let tb=document.getElementById('tbodyNotes'); if(notesEleves.length===0){tb.innerHTML='<tr><td colspan="11">Aucune note.</td></tr>'; calculerMoyenne(); return;} tb.innerHTML=""; notesEleves.forEach((e,i)=>{tb.innerHTML+=`<tr><td>${i+1}</td><td>${e.nom}</td><td>${e.classe}</td><td>${e.n1}</td><td>${e.n2}</td><td>${e.n3}</td><td>${e.nSyn}</td><td><b>${e.total}</b></td><td>${e.mots}</td><td>${e.ats}</td><td><button onclick="supprimerNote(${i})">X</button></td></tr>`;}); calculerMoyenne();}
 function supprimerNote(i){notesEleves.splice(i,1); afficherNotes();}
 function classerNotes(){notesEleves.sort((a,b)=>parseFloat(b.total)-parseFloat(a.total)); afficherNotes();}
 function filtrerNotes(){let q=document.getElementById('rechercheNotes').value.toLowerCase(); document.querySelectorAll('#tbodyNotes tr').forEach(r=>{r.style.display=r.innerText.toLowerCase().includes(q)?"":"none";});}
-function effacerToutNotes(){if(confirm('Effacer tout le tableau ?')){notesEleves=[]; afficherNotes();}}
-function calculerMoyenne(){
-if(notesEleves.length===0){document.getElementById('moyenneClasseGrand').innerText="- / 20"; document.getElementById('infoMoyenne').innerText="Aucune note."; document.getElementById('moyN1').innerText="-"; document.getElementById('moyN2').innerText="-"; document.getElementById('moyN3').innerText="-"; document.getElementById('moySyn').innerText="-"; document.getElementById('moyTotal').innerText="- / 20"; document.getElementById('moyMots').innerText="-"; return;}
-let s1=0,s2=0,s3=0,sSyn=0,sTot=0,sMots=0,c1=0,c2=0,c3=0,cSyn=0;
-notesEleves.forEach(e=>{let v1=parseFloat(e.n1); if(!isNaN(v1)){s1+=v1;c1++;} let v2=parseFloat(e.n2); if(!isNaN(v2)){s2+=v2;c2++;} let v3=parseFloat(e.n3); if(!isNaN(v3)){s3+=v3;c3++;} let vSyn=parseFloat(e.nSyn); if(!isNaN(vSyn)){sSyn+=vSyn;cSyn++;} let vTot=parseFloat(e.total); if(!isNaN(vTot))sTot+=vTot; let vMots=parseFloat(e.mots); if(!isNaN(vMots))sMots+=vMots;});
-let moyTot=(sTot/notesEleves.length).toFixed(2);
-document.getElementById('moyN1').innerText=c1?(s1/c1).toFixed(2):"-";
-document.getElementById('moyN2').innerText=c2?(s2/c2).toFixed(2):"-";
-document.getElementById('moyN3').innerText=c3?(s3/c3).toFixed(2):"-";
-document.getElementById('moySyn').innerText=cSyn?(sSyn/cSyn).toFixed(2):"-";
-document.getElementById('moyTotal').innerText=moyTot+" / 20";
-document.getElementById('moyMots').innerText=Math.round(sMots/notesEleves.length);
-document.getElementById('moyenneClasseGrand').innerText=moyTot+" / 20";
-document.getElementById('infoMoyenne').innerText="Calculee sur "+notesEleves.length+" eleve(s).";
-}
-function envoyerTableauWhatsApp(){
-if(notesEleves.length===0){alert('Tableau vide.');return;}
-let msg="TABLEAU NOTES TEEO - Prof BOYA\n\n";
-notesEleves.forEach((e,i)=>{msg+=(i+1)+". "+e.nom+" ("+e.classe+") - Note 1: "+e.n1+" | Note 2: "+e.n2+" | Note 3: "+e.n3+" | Synthese: "+e.nSyn+" | TOTAL: "+e.total+" | Mots: "+e.mots+" | ATS: "+e.ats+"\n";});
-msg+="\nMOYENNE CLASSE : "+document.getElementById('moyenneClasseGrand').innerText;
-window.open("https://wa.me/?text="+encodeURIComponent(msg),'_blank');
-}
-creerChampsNotes();
+function effacerToutNotes(){if(confirm('Effacer tout ?')){notesEleves=[]; afficherNotes();}}
+function calculerMoyenne(){if(notesEleves.length===0){document.getElementById('moyenneClasseGrand').innerText="- / 20"; document.getElementById('infoMoyenne').innerText="Aucune note."; document.getElementById('moyN1').innerText="-"; document.getElementById('moyN2').innerText="-"; document.getElementById('moyN3').innerText="-"; document.getElementById('moySyn').innerText="-"; document.getElementById('moyTotal').innerText="- / 20"; document.getElementById('moyMots').innerText="-"; return;} let s1=0,s2=0,s3=0,sSyn=0,sTot=0,sMots=0,c1=0,c2=0,c3=0,cSyn=0; notesEleves.forEach(e=>{let v1=parseFloat(e.n1); if(!isNaN(v1)){s1+=v1;c1++;} let v2=parseFloat(e.n2); if(!isNaN(v2)){s2+=v2;c2++;} let v3=parseFloat(e.n3); if(!isNaN(v3)){s3+=v3;c3++;} let vSyn=parseFloat(e.nSyn); if(!isNaN(vSyn)){sSyn+=vSyn;cSyn++;} let vTot=parseFloat(e.total); if(!isNaN(vTot))sTot+=vTot; let vMots=parseFloat(e.mots); if(!isNaN(vMots))sMots+=vMots;}); let moyTot=(sTot/notesEleves.length).toFixed(2); document.getElementById('moyN1').innerText=c1?(s1/c1).toFixed(2):"-"; document.getElementById('moyN2').innerText=c2?(s2/c2).toFixed(2):"-"; document.getElementById('moyN3').innerText=c3?(s3/c3).toFixed(2):"-"; document.getElementById('moySyn').innerText=cSyn?(sSyn/cSyn).toFixed(2):"-"; document.getElementById('moyTotal').innerText=moyTot+" / 20"; document.getElementById('moyMots').innerText=Math.round(sMots/notesEleves.length); document.getElementById('moyenneClasseGrand').innerText=moyTot+" / 20"; document.getElementById('infoMoyenne').innerText="Calculee sur "+notesEleves.length+" eleve(s).";}
+function envoyerTableauWhatsApp(){if(notesEleves.length===0){alert('Tableau vide.');return;} let msg="TABLEAU NOTES TEEO - Prof BOYA\n\n"; notesEleves.forEach((e,i)=>{msg+=(i+1)+". "+e.nom+" ("+e.classe+") - Note 1: "+e.n1+" | Note 2: "+e.n2+" | Note 3: "+e.n3+" | Synthese: "+e.nSyn+" | TOTAL: "+e.total+" | Mots: "+e.mots+" | ATS: "+e.ats+"\n";}); msg+="\nMOYENNE CLASSE : "+document.getElementById('moyenneClasseGrand').innerText; window.open("https://wa.me/?text="+encodeURIComponent(msg),'_blank');}
+remplirClasses(); creerChampsNotes(); voirEntrainement();
 </script></body></html>
