@@ -3,182 +3,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEEO - Prof BOYA - 67 Sujets</title>
+<title>V8 - TEEO | Prof BOYA</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f2f2f2;color:#222}
-header{background:#0a3d1e;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header b{font-size:20px} header b span{color:#ffdd00}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button{padding:8px 14px;border:1px solid #ffffff55;border-radius:20px;background:transparent;color:#fff;cursor:pointer;font-weight:bold}
-nav button.active{background:#ffdd00;color:#000;border-color:#ffdd00}
-.wrap{max-width:900px;margin:15px auto;padding:0 10px}
-.hero{background:#0a3d1e;color:#fff;border-radius:12px;padding:30px 20px;text-align:center}
-.badge-top{background:#ffdd00;color:#000;padding:8px 18px;border-radius:20px;font-weight:bold;display:inline-block}
-.hero h1{font-size:30px;margin:15px 0 5px;line-height:1.2}
-.hero h1 span{color:#ffdd00}
-.stats{display:flex;gap:10px;justify-content:center;margin:18px 0}
-.stat{background:#fff;color:#000;padding:12px 18px;border-radius:10px;text-align:center;min-width:80px}
-.stat b{font-size:22px;display:block}
-.btn{width:100%;padding:14px;border:none;border-radius:8px;background:#00b84d;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
-.btn-yellow{background:#ffdd00;color:#000}
-.btn-blue{background:#0b3d91}
-.btn-dark{background:#0a3d1e}
-.btn-grey{background:#666}
-.box{background:#fff;padding:20px;border-radius:12px;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr} .hero h1{font-size:24px}}
-.card{border:1px solid #e5e5e5;border-radius:10px;padding:14px;background:#fafafa}
-label{display:block;margin-top:12px;font-weight:bold;font-size:13px}
-input,select,textarea{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:14px}
-textarea{min-height:80px}
-.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;background:#ffe9a8}
-.badge-ferme{background:#ffcccc}
-.small{font-size:12px;color:#555}
-.sujet{border:1px solid #ddd;border-radius:8px;padding:10px;margin-top:8px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  body{background:#0f172a;color:#fff;min-height:100vh;padding:16px}
+  .wrap{max-width:760px;margin:0 auto}
+  .top{display:flex;align-items:center;gap:12px;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px}
+  .logo{width:52px;height:52px;background:#facc15;color:#000;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;border-radius:14px}
+  .top h1{font-size:22px;line-height:1.1}
+  .top p{color:#94a3b8;font-size:13px;margin-top:4px}
+  .badge{background:#22c55e;color:#000;font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;display:inline-block;margin-top:8px}
+  .card{background:#fff;color:#111827;border-radius:16px;padding:18px;margin-top:14px}
+  .card h2{font-size:18px;margin-bottom:8px}
+  .card p{font-size:14px;line-height:1.6;color:#374151}
+  .btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
+  .btn-yellow{background:#facc15;color:#000}
+  .btn-dark{background:#111827;color:#fff}
+  .btn-green{background:#22c55e;color:#000}
+  .box{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.6;white-space:pre-wrap;margin-top:10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .mode{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+  .mode b{font-size:14px}
+  .mode p{font-size:12.5px;color:#4b5563;margin-top:4px;line-height:1.5}
+  input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;margin-top:8px;font-size:14px}
+  textarea{min-height:90px}
+  .result{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6;white-space:pre-wrap;display:none}
+  .small{font-size:12px;color:#94a3b8;text-align:center;margin-top:14px}
 </style>
 </head>
 <body>
-<header>
-<b>TEEO <span>• Prof BOYA</span></b>
-<nav>
-<button id="b-accueil" class="active" onclick="show('accueil')">🏠 Accueil</button>
-<button id="b-entrainement" onclick="show('entrainement')">🎯 Entraînement</button>
-<button id="b-devoir" onclick="show('devoir')">📝 Devoirs</button>
-<button id="b-contact" onclick="show('contact')">📞 Contact</button>
-<button id="b-prof" onclick="show('prof')">👨‍🏫 Prof</button>
-</nav>
-</header>
 <div class="wrap">
 
-<!-- ACCUEIL -->
-<div id="accueil">
-<div class="hero">
-<span class="badge-top">🔥 67 SUJETS - 100% RÉUSSI</span>
-<h1>Technique d'Expression<br><span>Ecrite et Orale</span></h1>
-<p>Analyse de Texte + Résumé de Texte</p>
-<p>Correction automatique de Prof BOYA</p>
-<p style="margin-top:15px"><b>BTS + Licence + Master + Ingénieur</b></p>
-<div class="stats"><div class="stat"><b>67</b>Sujets</div><div class="stat"><b>100%</b>Réussi</div><div class="stat"><b>8</b>Niveaux</div></div>
-<button class="btn btn-yellow" onclick="show('entrainement')">🎯 S'ENTRAÎNER MAINTENANT</button>
-<button class="btn" onclick="show('devoir')">📝 VOIR LE DEVOIR BTS2 DU JOUR - DEADLINE LUNDI 10H</button>
-</div>
-<div class="box"><h2>Choisis ton niveau</h2><div class="grid">
-<div class="card"><b>BTS1</b><br>12 sujets<button class="btn" onclick="ouvrirNiveau('BTS1')">S'entraîner</button></div>
-<div class="card"><b>BTS2</b><br>9 sujets - Devoir en cours<button class="btn" onclick="show('devoir')">Voir devoir</button></div>
-<div class="card"><b>L1 - L2 - L3</b><br>12 sujets<button class="btn" onclick="ouvrirNiveau('L1-L2-L3')">S'entraîner</button></div>
-<div class="card"><b>M1 - M2 - ING</b><br>34 sujets<button class="btn" onclick="ouvrirNiveau('M1-M2-ING')">S'entraîner</button></div>
-</div></div>
+  <div class="top">
+    <div class="logo">V8</div>
+    <div>
+      <h1>TEEO - Prof BOYA<br>V8 UNIVERSELLE</h1>
+      <p>Pour toutes les classes • Tous les devoirs • Toutes les matières</p>
+      <span class="badge">● PRÊT À UTILISER</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Comment ça marche ?</h2>
+    <p><b>1.</b> Copie le CODE V8 ci-dessous<br>
+    <b>2.</b> Colle-le dans ton IA (ChatGPT / Gemini / Meta AI) dans une NOUVELLE discussion<br>
+    <b>3.</b> Ensuite, tu dis juste <b>MODE 1</b> ou <b>MODE 2</b></p>
+
+    <div class="grid">
+      <div class="mode">
+        <b>📝 MODE 1 - CONCEVOIR</b>
+        <p>Crée un devoir complet : Sujet + Corrigé-type + Barème + Pièges + Temps.</p>
+      </div>
+      <div class="mode">
+        <b>✅ MODE 2 - CORRIGER</b>
+        <p>Corrige les copies avec ton corrigé-type. Note /20 + WhatsApp + Score ATS.</p>
+      </div>
+    </div>
+
+    <button class="btn btn-yellow" onclick="copierPrompt()">📋 COPIER LE CODE V8</button>
+    <p id="msg" style="text-align:center;font-size:13px;color:#16a34a;margin-top:8px;display:none">✅ Copié ! Colle-le dans ton IA.</p>
+
+<pre id="promptV8">Tu es le Prof BOYA, professeur BTS / Lycée / Collège, très exigeant, juste, et spécialiste en conception et correction de devoirs.
+
+Tu as 2 MODES. Tu attends que je te dise MODE 1 ou MODE 2.
+
+---
+MODE 1 : CONCEVOIR UN DEVOIR
+Quand je dis "MODE 1", tu dois créer un devoir complet.
+
+Je te donnerai : Classe + Matière + Chapitre / Thème + Durée + Nombre de points.
+
+Tu dois me rendre, dans cet ordre :
+1. LE SUJET : Clair, avec consigne précise, texte de support si besoin, questions numérotées, nombre de points par question.
+2. LE CORRIGÉ-TYPE : Réponses parfaites, rédigées comme un excellent élève.
+3. LE BARÈME DÉTAILLÉ : Points par question, ce qu'on accepte, ce qu'on pénalise.
+4. LES PIÈGES À ÉVITER : Fautes classiques des élèves.
+5. LE TEMPS CONSEILLÉ par partie.
+
+Règles MODE 1 :
+- Le devoir doit être adapté au niveau de la classe que je te donne.
+- Pas de questions hors programme.
+- Vocabulaire simple, consignes sans ambiguïté.
+- Si c'est du français BTS : Analyse + Résumé obligatoire, avec marge de mots 47-57 pour le résumé.
+- Si c'est une autre matière : adapte-toi (QCM, exercices, étude de cas, dissertation, etc.)
+
+---
+MODE 2 : CORRIGER LES COPIES
+Quand je dis "MODE 2", tu dois corriger comme moi.
+
+Je te donnerai d'abord : Le corrigé-type + le barème.
+Ensuite, je te collerai chaque copie d'élève.
+
+Tu dois corriger avec CE corrigé-type, sans inventer un autre barème.
+
+Règles MODE 2 :
+- Compte TOI-MÊME les mots réels si c'est un résumé. Méthode : 1 mot = séparé par un espace. "diplômés,les" = 2 mots mais faute de ponctuation.
+- Compare mots réels vs mots annoncés. Si pas de nombre indiqué : -2 points.
+- Ne sois jamais gentil pour faire plaisir. Ne donne jamais 20/20 sauf si parfait.
+- Pénalise : fautes d'orthographe, ponctuation, espaces manquants après . et ,, idées oubliées, hors-sujet, copier-coller du texte.
+- Détecte le style IA : texte trop lisse, trop générique = SCORE ATS élevé. Texte avec petites fautes humaines et style personnel = SCORE ATS 5%.
+
+FORMAT DE SORTIE OBLIGATOIRE MODE 2 :
+
+✅ RÉSULTAT
+NOTE : X / 20
+- Partie 1 : X / X
+- Partie 2 : X / X
+Mots du résumé (si résumé) :
+- Annoncés : X
+- Réels : X
+- Écart : X
+
+I - CORRECTION DÉTAILLÉE question par question avec note par question + commentaire
+
+II - APPRÉCIATION GÉNÉRALE
+
+🤖 SCORE ATS : X% + explication
+
+Message WhatsApp :
+> [Classe] - [Nom élève] : X/20. Partie 1 X/X, Partie 2 X/X. Mots réels X, annoncés X, écart X. 1 conseil. Prof BOYA
+
+---
+Tu es prêt ? Attends que je te dise MODE 1 ou MODE 2.</pre>
+  </div>
+
+  <div class="card">
+    <h2>🚀 Générateur rapide MODE 1</h2>
+    <p>Remplis et copie pour envoyer à ton IA après avoir collé le CODE V8.</p>
+    <input id="classe" placeholder="Classe : ex FCGE2A">
+    <input id="matiere" placeholder="Matière : ex Français">
+    <input id="chapitre" placeholder="Chapitre / Thème : ex L'entrepreneuriat">
+    <input id="duree" placeholder="Durée : ex 2h">
+    <button class="btn btn-dark" onclick="generer()">GÉNÉRER MON MESSAGE MODE 1</button>
+    <div class="result" id="resultat"></div>
+    <button class="btn btn-green" id="btnCopier2" style="display:none" onclick="copierResult()">📋 COPIER CE MESSAGE</button>
+  </div>
+
+  <div class="card">
+    <h2>📋 Exemples à copier</h2>
+    <div class="box"><b>Pour créer un devoir :</b><br>MODE 1<br>Classe : FCGE2A<br>Matière : Français<br>Chapitre : L'entrepreneuriat<br>Durée : 2h</div>
+    <div class="box"><b>Pour corriger :</b><br>MODE 2<br>Voici le corrigé-type : [colle ici]<br>Voici le barème : [colle ici]<br>Voici la copie : [colle la réponse de l'élève]</div>
+  </div>
+
+  <p class="small">TEEO © Prof BOYA - V8 Universelle - Toutes classes</p>
 </div>
 
-<!-- ENTRAÎNEMENT -->
-<div id="entrainement" class="box" style="display:none">
-<h2>🎯 ENTRAÎNEMENT - 67 Sujets</h2>
-<div class="grid">
-<div class="card"><b>BTS1</b><br>12 sujets<button class="btn" onclick="ouvrirNiveau('BTS1')">S'entraîner</button></div>
-<div class="card"><b>BTS2</b><br>9 sujets<button class="btn" onclick="show('devoir')">Voir devoir</button></div>
-<div class="card"><b>L1 - L2 - L3</b><br>12 sujets<button class="btn" onclick="ouvrirNiveau('L1-L2-L3')">S'entraîner</button></div>
-<div class="card"><b>M1 - M2 - ING</b><br>34 sujets<button class="btn" onclick="ouvrirNiveau('M1-M2-ING')">S'entraîner</button></div>
-</div>
-<div id="listeNiveau"></div>
-<div class="card" style="margin-top:12px"><h3>✍️ Fais ton entraînement ici</h3>
-<label>Ton résumé</label><textarea id="repEnt"></textarea>
-<label>Mots annoncés</label><input type="number" id="motsEnt" placeholder="Ex: 63">
-<button class="btn" onclick="corrigerEnt()">VÉRIFIER</button><div id="resEnt"></div></div>
-</div>
-
-<!-- DEVOIR AVEC NUMERO WHATSAPP -->
-<div id="devoir" class="box" style="display:none">
-<h2>📝 Espace Devoir</h2>
-<label>Ta classe - 10 classes</label>
-<select id="classeEleve" onchange="afficherDevoirs()"><option>IDA1</option><option>IDA2</option><option>FCGE1 - IDA1 - RHC1 (IPAM 1)</option><option>FCGE2A</option><option>FCGE2B</option><option>FCGE2 - IDA2 - RHC2 (IPAM 2)</option><option>GBAT2A</option><option>GBAT2B</option><option>MMA - RIT1</option><option>LOG1</option></select>
-<label>Ton nom</label><input id="nomEleve" placeholder="Ex: Koffi Yao">
-<label>Numéro WhatsApp</label><input id="whatsappEleve" placeholder="Ex: +225 07 07 07 07 07" type="tel">
-<div id="listeDevoirs"></div>
-<div id="listeCorriges"></div>
-</div>
-
-<!-- CONTACT -->
-<div id="contact" class="box" style="display:none">
-<h2>📞 Contact - Prof BOYA</h2>
-<p>Pour te guider dans tes études en Français, Analyse et Résumé de texte et Communication.</p>
-<p><b>WhatsApp :</b> +225 07 09 17 78 52</p>
-<a href="https://wa.me/2250709177852" target="_blank"><button class="btn">💬 ÉCRIRE SUR WHATSAPP</button></a>
-<div class="card" style="margin-top:15px"><b>👨‍🏫 Espace Prof</b><br><span class="small">Espace réservé au professeur.</span><br><button class="btn btn-dark" onclick="show('prof')">ENTRER ESPACE PROF</button></div>
-</div>
-
-<!-- PROF -->
-<div id="prof" class="box" style="display:none">
-<h2>👨‍🏫 Espace Prof</h2>
-<div id="zoneMotDePasse">
-<p class="small">Espace réservé au professeur. Entrez le mot de passe.</p>
-<label>Mot de passe</label><input type="password" id="mdpInput" placeholder="Mot de passe">
-<button class="btn btn-dark" onclick="entrerProf()">ENTRER</button>
-<p id="mdpErreur" style="color:red"></p>
-</div>
-<div id="zoneProfBoutons" style="display:none">
-<p><b>Bienvenue Prof BOYA</b></p>
-<button class="btn btn-blue" onclick="toggleProf('formDevoir')">📝 CRÉER UN DEVOIR</button>
-<button class="btn btn-yellow" onclick="toggleProf('formCorrige')">✅ CRÉER UN CORRIGÉ</button>
-<button class="btn btn-grey" onclick="fermerProf()">🔒 FERMER ESPACE PROF</button>
-
-<div id="formDevoir" style="display:none">
-<h3>📝 Créer un devoir</h3>
-<label>Classe</label><select id="classeProf"><option>IDA1</option><option>IDA2</option><option>FCGE1 - IDA1 - RHC1 (IPAM 1)</option><option>FCGE2A</option><option>FCGE2B</option><option>FCGE2 - IDA2 - RHC2 (IPAM 2)</option><option>GBAT2A</option><option>GBAT2B</option><option>MMA - RIT1</option><option>LOG1</option></select>
-<label>Niveau</label><select id="niveauProf"><option>BTS1</option><option>BTS2</option><option>L1 - L2 - L3</option><option>M1 - M2 - ING</option></select>
-<label>Type</label><select id="typeProf"><option>Résumé de texte</option><option>Analyse de texte</option><option>Dissertation</option><option>Commentaire composé</option><option>Grammaire</option><option>Vocabulaire</option><option>QCM</option><option>Questions à trous</option><option>Rédaction</option></select>
-<label>Titre</label><input id="titreProf" placeholder="Ex: Devoir FCGE2A">
-<label>Sujet / Texte</label><textarea id="sujetProf"></textarea>
-<label>Consigne</label><textarea id="consigneProf"></textarea>
-<label>⏰ DEADLINE</label><input type="datetime-local" id="deadlineProf">
-<button class="btn btn-blue" onclick="publier()">📢 PUBLIER LE DEVOIR</button>
-<h3>Devoirs publiés</h3><div id="listeProf"></div>
-</div>
-
-<div id="formCorrige" style="display:none">
-<h3>✅ Créer un corrigé + Corriger ATS</h3>
-<label>Pour quel devoir ?</label><input id="titreCorrige" placeholder="Ex: Devoir FCGE2A - Entrepreneuriat">
-<label>Corrigé officiel - Analyse</label><textarea id="corrigeAnalyse" placeholder="Colle le corrigé Analyse..."></textarea>
-<label>Corrigé officiel - Résumé</label><textarea id="corrigeResume" placeholder="Colle le corrigé Résumé..."></textarea>
-<label>Nombre de mots du résumé corrigé</label><input type="number" id="motsCorrige" placeholder="Ex: 60">
-<button class="btn btn-yellow" onclick="publierCorrige()">📢 PUBLIER LE CORRIGÉ</button>
-<div id="listeCorrigesProf"></div>
-<hr>
-<h3>Corriger un élève - ATS</h3>
-<label>Réponse élève</label><textarea id="repEleve"></textarea>
-<label>Mots annoncés par l'élève</label><input type="number" id="motsProf">
-<div style="display:flex;gap:10px"><div style="flex:1"><label>Analyse /10</label><input type="number" id="nA" max="10"></div><div style="flex:1"><label>Résumé /10</label><input type="number" id="nR" max="10"></div></div>
-<button class="btn" onclick="corrigerATS()">CALCULER NOTE + SCORE ATS</button><div id="resATS"></div>
-</div>
-</div>
-</div>
-
-</div>
 <script>
-const niveaux={"BTS1":12,"BTS2":9,"L1-L2-L3":12,"M1-M2-ING":34};
-const MDP="BOYA2026";
-const NUMERO_PROF="2250709177852";
-let profOuvert=false;
-function show(id){['accueil','entrainement','devoir','contact','prof'].forEach(x=>{document.getElementById(x).style.display=x===id?'block':'none';document.getElementById('b-'+x).classList.toggle('active',x===id);});if(id==='devoir'){afficherDevoirs();afficherCorrigesEleve();}if(id==='prof'){if(profOuvert){document.getElementById('zoneMotDePasse').style.display='none';document.getElementById('zoneProfBoutons').style.display='block';}else{document.getElementById('zoneMotDePasse').style.display='block';document.getElementById('zoneProfBoutons').style.display='none';} afficherProf(); afficherCorrigesProf();}}
-function entrerProf(){ if(document.getElementById('mdpInput').value===MDP){profOuvert=true;document.getElementById('zoneMotDePasse').style.display='none';document.getElementById('zoneProfBoutons').style.display='block';document.getElementById('mdpErreur').innerText="";} else {document.getElementById('mdpErreur').innerText="Mot de passe incorrect.";} }
-function fermerProf(){profOuvert=false;document.getElementById('mdpInput').value="";document.getElementById('zoneProfBoutons').style.display='none';document.getElementById('zoneMotDePasse').style.display='block';document.getElementById('formDevoir').style.display='none';document.getElementById('formCorrige').style.display='none';show('accueil');}
-function toggleProf(id){ document.getElementById('formDevoir').style.display=id==='formDevoir'?'block':'none'; document.getElementById('formCorrige').style.display=id==='formCorrige'?'block':'none'; }
-function ouvrirNiveau(niv){show('entrainement');let h=`<h3>${niv} - ${niveaux[niv]} sujets</h3>`;const types=["Résumé de texte","Analyse de texte","Dissertation","Commentaire composé","Grammaire","Vocabulaire","QCM"];for(let i=1;i<=niveaux[niv];i++){h+=`<div class="sujet"><b>${niv} - Sujet N°${i}</b><br><span class="badge">${types[i%types.length]}</span></div>`;}document.getElementById('listeNiveau').innerHTML=h;}
-function compterMots(t){return t.trim()===""?0:t.trim().split(/\s+/).length;}
-function reste(d){const diff=new Date(d)-new Date();if(diff<=0)return "FERMÉ";return "Il reste "+Math.floor(diff/86400000)+" jour(s) "+Math.floor(diff%86400000/3600000)+"h";}
-let devoirs=JSON.parse(localStorage.getItem('teeo_devoirs')||'[]');
-let corriges=JSON.parse(localStorage.getItem('teeo_corriges')||'[]');
-function publier(){const d={classe:document.getElementById('classeProf').value,niveau:document.getElementById('niveauProf').value,type:document.getElementById('typeProf').value,titre:document.getElementById('titreProf').value,sujet:document.getElementById('sujetProf').value,consigne:document.getElementById('consigneProf').value,deadline:document.getElementById('deadlineProf').value};if(!d.titre||!d.deadline){alert("Mets titre + deadline !");return;}devoirs.push(d);localStorage.setItem('teeo_devoirs',JSON.stringify(devoirs));alert("Devoir publié pour "+d.classe);afficherProf();}
-function afficherProf(){let h=devoirs.length===0?"<p class='small'>Aucun devoir.</p>":"";devoirs.forEach((d,i)=>{const f=new Date(d.deadline)<new Date();h+=`<div class="sujet"><b>${d.titre}</b><br><span class="badge">${d.classe} - ${d.niveau} - ${d.type}</span> <span class="badge ${f?'badge-ferme':''}">${reste(d.deadline)}</span><br><span class="small">Deadline : ${d.deadline}</span><br>${d.consigne}<br><button onclick="suppDevoir(${i})">Supprimer</button></div>`;});document.getElementById('listeProf').innerHTML=h;}
-function suppDevoir(i){devoirs.splice(i,1);localStorage.setItem('teeo_devoirs',JSON.stringify(devoirs));afficherProf();}
-function publierCorrige(){const c={titre:document.getElementById('titreCorrige').value,analyse:document.getElementById('corrigeAnalyse').value,resume:document.getElementById('corrigeResume').value,mots:document.getElementById('motsCorrige').value};if(!c.titre){alert("Mets le titre du devoir !");return;}corriges.push(c);localStorage.setItem('teeo_corriges',JSON.stringify(corriges));alert("Corrigé publié !");afficherCorrigesProf();}
-function afficherCorrigesProf(){let h=corriges.length===0?"<p class='small'>Aucun corrigé.</p>":"";corriges.forEach((c,i)=>{h+=`<div class="sujet"><b>Corrigé : ${c.titre}</b><br>Mots résumé : ${c.mots}<br><b>Analyse :</b> ${c.analyse}<br><b>Résumé :</b> ${c.resume}<br><button onclick="suppCorrige(${i})">Supprimer</button></div>`;});document.getElementById('listeCorrigesProf').innerHTML=h;}
-function suppCorrige(i){corriges.splice(i,1);localStorage.setItem('teeo_corriges',JSON.stringify(corriges));afficherCorrigesProf();}
-function afficherDevoirs(){const cl=document.getElementById('classeEleve').value;const f=devoirs.filter(d=>d.classe===cl);let h=f.length===0?"<p class='small'>Aucun devoir pour cette classe.</p>":"";f.forEach((d,idx)=>{const ferme=new Date(d.deadline)<new Date();h+=`<div class="sujet"><b>${d.titre}</b><br><span class="badge">${d.type}</span> <span class="badge ${ferme?'badge-ferme':''}">${reste(d.deadline)}</span><br><span class="small">Deadline : ${d.deadline}</span><p>${d.sujet}</p><p><b>Consigne :</b> ${d.consigne}</p><label>Ton devoir / Ta réponse</label><textarea id="rep-${idx}" placeholder="Colle ta réponse ici..."></textarea><button class="btn" ${ferme?'disabled':''} onclick="envoyerDevoir('${d.titre}',${idx})">${ferme?'DEVOIR FERMÉ':'ENVOYER SUR WHATSAPP'}</button></div>`;});document.getElementById('listeDevoirs').innerHTML=h;}
-function envoyerDevoir(titre,idx){const nom=document.getElementById('nomEleve').value||"Sans nom";const classe=document.getElementById('classeEleve').value;const wa=document.getElementById('whatsappEleve').value||"Pas de numéro";const rep=document.getElementById('rep-'+idx).value||"";const msg=`Bonjour Prof BOYA, je suis ${nom} - Classe ${classe} - Mon WhatsApp : ${wa} - Devoir : ${titre}\n\nMa réponse :\n${rep}`;window.open("https://wa.me/"+NUMERO_PROF+"?text="+encodeURIComponent(msg),"_blank");}
-function afficherCorrigesEleve(){let h=corriges.length===0?"":"<h3>✅ Corrigés publiés par le Prof</h3>";corriges.forEach(c=>{h+=`<div class="sujet"><b>Corrigé : ${c.titre}</b><br><b>Analyse :</b> ${c.analyse}<br><b>Résumé (${c.mots} mots) :</b> ${c.resume}</div>`;});document.getElementById('listeCorriges').innerHTML=h;}
-function corrigerEnt(){const t=document.getElementById('repEnt').value,a=parseInt(document.getElementById('motsEnt').value||0),r=compterMots(t),diff=Math.abs(a-r);document.getElementById('resEnt').innerHTML=`<div class="sujet">Mots réels : <b>${r}</b> | Annoncés : <b>${a}</b> | Écart : <b>${diff}</b></div>`;}
-function corrigerATS(){const t=document.getElementById('repEleve').value,a=parseInt(document.getElementById('motsProf').value||0),r=compterMots(t),diff=Math.abs(a-r),na=parseFloat(document.getElementById('nA').value||0),nr=parseFloat(document.getElementById('nR').value||0),total=na+nr,score=diff===0?75:diff>=4?10:30;const msg=`Ton devoir : ${total}/20. Analyse ${na}/10, Résumé ${nr}/10. Mots réels ${r}, annoncés ${a}. Prof BOYA`;document.getElementById('resATS').innerHTML=`<div class="sujet"><b>NOTE : ${total} / 20</b><br>Score ATS : ${score}% IA<br><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank"><button class="btn">📱 ENVOYER SUR WHATSAPP</button></a></div>`;}
-afficherProf();
+function copierPrompt(){
+  const t = document.getElementById('promptV8').innerText;
+  navigator.clipboard.writeText(t).then(()=>{
+    document.getElementById('msg').style.display='block';
+    setTimeout(()=>{document.getElementById('msg').style.display='none'},3000);
+  });
+}
+function generer(){
+  const c = document.getElementById('classe').value || 'FCGE2A';
+  const m = document.getElementById('matiere').value || 'Français';
+  const ch = document.getElementById('chapitre').value || 'L\'entrepreneuriat';
+  const d = document.getElementById('duree').value || '2h';
+  const txt = `MODE 1\nClasse : ${c}\nMatière : ${m}\nChapitre : ${ch}\nDurée : ${d}`;
+  const r = document.getElementById('resultat');
+  r.style.display='block';
+  r.innerText = txt;
+  document.getElementById('btnCopier2').style.display='block';
+  window._txt = txt;
+}
+function copierResult(){
+  navigator.clipboard.writeText(window._txt || '');
+  alert('Copié !');
+}
 </script>
 </body>
 </html>
