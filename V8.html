@@ -86,12 +86,13 @@ textarea{min-height:80px}
 <button class="btn" onclick="corrigerEnt()">VÉRIFIER</button><div id="resEnt"></div></div>
 </div>
 
-<!-- DEVOIR -->
+<!-- DEVOIR AVEC NUMERO WHATSAPP -->
 <div id="devoir" class="box" style="display:none">
 <h2>📝 Espace Devoir</h2>
 <label>Ta classe - 10 classes</label>
 <select id="classeEleve" onchange="afficherDevoirs()"><option>IDA1</option><option>IDA2</option><option>FCGE1 - IDA1 - RHC1 (IPAM 1)</option><option>FCGE2A</option><option>FCGE2B</option><option>FCGE2 - IDA2 - RHC2 (IPAM 2)</option><option>GBAT2A</option><option>GBAT2B</option><option>MMA - RIT1</option><option>LOG1</option></select>
 <label>Ton nom</label><input id="nomEleve" placeholder="Ex: Koffi Yao">
+<label>Numéro WhatsApp</label><input id="whatsappEleve" placeholder="Ex: +225 07 07 07 07 07" type="tel">
 <div id="listeDevoirs"></div>
 <div id="listeCorriges"></div>
 </div>
@@ -100,31 +101,26 @@ textarea{min-height:80px}
 <div id="contact" class="box" style="display:none">
 <h2>📞 Contact - Prof BOYA</h2>
 <p>Pour te guider dans tes études en Français, Analyse et Résumé de texte et Communication.</p>
-<p><b>WhatsApp :</b> +225 00 00 00 00 00</p>
-<a href="https://wa.me/2250000000000" target="_blank"><button class="btn">💬 ÉCRIRE SUR WHATSAPP</button></a>
+<p><b>WhatsApp :</b> +225 07 09 17 78 52</p>
+<a href="https://wa.me/2250709177852" target="_blank"><button class="btn">💬 ÉCRIRE SUR WHATSAPP</button></a>
 <div class="card" style="margin-top:15px"><b>👨‍🏫 Espace Prof</b><br><span class="small">Espace réservé au professeur.</span><br><button class="btn btn-dark" onclick="show('prof')">ENTRER ESPACE PROF</button></div>
 </div>
 
 <!-- PROF -->
 <div id="prof" class="box" style="display:none">
 <h2>👨‍🏫 Espace Prof</h2>
-
-<!-- 1. MOT DE PASSE -->
 <div id="zoneMotDePasse">
 <p class="small">Espace réservé au professeur. Entrez le mot de passe.</p>
 <label>Mot de passe</label><input type="password" id="mdpInput" placeholder="Mot de passe">
 <button class="btn btn-dark" onclick="entrerProf()">ENTRER</button>
 <p id="mdpErreur" style="color:red"></p>
 </div>
-
-<!-- 2. LES 3 BOUTONS -->
 <div id="zoneProfBoutons" style="display:none">
 <p><b>Bienvenue Prof BOYA</b></p>
 <button class="btn btn-blue" onclick="toggleProf('formDevoir')">📝 CRÉER UN DEVOIR</button>
 <button class="btn btn-yellow" onclick="toggleProf('formCorrige')">✅ CRÉER UN CORRIGÉ</button>
 <button class="btn btn-grey" onclick="fermerProf()">🔒 FERMER ESPACE PROF</button>
 
-<!-- FORM CRÉER UN DEVOIR -->
 <div id="formDevoir" style="display:none">
 <h3>📝 Créer un devoir</h3>
 <label>Classe</label><select id="classeProf"><option>IDA1</option><option>IDA2</option><option>FCGE1 - IDA1 - RHC1 (IPAM 1)</option><option>FCGE2A</option><option>FCGE2B</option><option>FCGE2 - IDA2 - RHC2 (IPAM 2)</option><option>GBAT2A</option><option>GBAT2B</option><option>MMA - RIT1</option><option>LOG1</option></select>
@@ -138,7 +134,6 @@ textarea{min-height:80px}
 <h3>Devoirs publiés</h3><div id="listeProf"></div>
 </div>
 
-<!-- FORM CRÉER UN CORRIGÉ -->
 <div id="formCorrige" style="display:none">
 <h3>✅ Créer un corrigé + Corriger ATS</h3>
 <label>Pour quel devoir ?</label><input id="titreCorrige" placeholder="Ex: Devoir FCGE2A - Entrepreneuriat">
@@ -154,7 +149,6 @@ textarea{min-height:80px}
 <div style="display:flex;gap:10px"><div style="flex:1"><label>Analyse /10</label><input type="number" id="nA" max="10"></div><div style="flex:1"><label>Résumé /10</label><input type="number" id="nR" max="10"></div></div>
 <button class="btn" onclick="corrigerATS()">CALCULER NOTE + SCORE ATS</button><div id="resATS"></div>
 </div>
-
 </div>
 </div>
 
@@ -162,6 +156,7 @@ textarea{min-height:80px}
 <script>
 const niveaux={"BTS1":12,"BTS2":9,"L1-L2-L3":12,"M1-M2-ING":34};
 const MDP="BOYA2026";
+const NUMERO_PROF="2250709177852";
 let profOuvert=false;
 function show(id){['accueil','entrainement','devoir','contact','prof'].forEach(x=>{document.getElementById(x).style.display=x===id?'block':'none';document.getElementById('b-'+x).classList.toggle('active',x===id);});if(id==='devoir'){afficherDevoirs();afficherCorrigesEleve();}if(id==='prof'){if(profOuvert){document.getElementById('zoneMotDePasse').style.display='none';document.getElementById('zoneProfBoutons').style.display='block';}else{document.getElementById('zoneMotDePasse').style.display='block';document.getElementById('zoneProfBoutons').style.display='none';} afficherProf(); afficherCorrigesProf();}}
 function entrerProf(){ if(document.getElementById('mdpInput').value===MDP){profOuvert=true;document.getElementById('zoneMotDePasse').style.display='none';document.getElementById('zoneProfBoutons').style.display='block';document.getElementById('mdpErreur').innerText="";} else {document.getElementById('mdpErreur').innerText="Mot de passe incorrect.";} }
@@ -178,7 +173,8 @@ function suppDevoir(i){devoirs.splice(i,1);localStorage.setItem('teeo_devoirs',J
 function publierCorrige(){const c={titre:document.getElementById('titreCorrige').value,analyse:document.getElementById('corrigeAnalyse').value,resume:document.getElementById('corrigeResume').value,mots:document.getElementById('motsCorrige').value};if(!c.titre){alert("Mets le titre du devoir !");return;}corriges.push(c);localStorage.setItem('teeo_corriges',JSON.stringify(corriges));alert("Corrigé publié !");afficherCorrigesProf();}
 function afficherCorrigesProf(){let h=corriges.length===0?"<p class='small'>Aucun corrigé.</p>":"";corriges.forEach((c,i)=>{h+=`<div class="sujet"><b>Corrigé : ${c.titre}</b><br>Mots résumé : ${c.mots}<br><b>Analyse :</b> ${c.analyse}<br><b>Résumé :</b> ${c.resume}<br><button onclick="suppCorrige(${i})">Supprimer</button></div>`;});document.getElementById('listeCorrigesProf').innerHTML=h;}
 function suppCorrige(i){corriges.splice(i,1);localStorage.setItem('teeo_corriges',JSON.stringify(corriges));afficherCorrigesProf();}
-function afficherDevoirs(){const cl=document.getElementById('classeEleve').value;const f=devoirs.filter(d=>d.classe===cl);let h=f.length===0?"<p class='small'>Aucun devoir pour cette classe.</p>":"";f.forEach(d=>{const ferme=new Date(d.deadline)<new Date();h+=`<div class="sujet"><b>${d.titre}</b><br><span class="badge">${d.type}</span> <span class="badge ${ferme?'badge-ferme':''}">${reste(d.deadline)}</span><br><span class="small">Deadline : ${d.deadline}</span><p>${d.sujet}</p><p><b>Consigne :</b> ${d.consigne}</p><textarea placeholder="Ta réponse..."></textarea><button class="btn" ${ferme?'disabled':''}>${ferme?'DEVOIR FERMÉ':'ENVOYER'}</button></div>`;});document.getElementById('listeDevoirs').innerHTML=h;}
+function afficherDevoirs(){const cl=document.getElementById('classeEleve').value;const f=devoirs.filter(d=>d.classe===cl);let h=f.length===0?"<p class='small'>Aucun devoir pour cette classe.</p>":"";f.forEach((d,idx)=>{const ferme=new Date(d.deadline)<new Date();h+=`<div class="sujet"><b>${d.titre}</b><br><span class="badge">${d.type}</span> <span class="badge ${ferme?'badge-ferme':''}">${reste(d.deadline)}</span><br><span class="small">Deadline : ${d.deadline}</span><p>${d.sujet}</p><p><b>Consigne :</b> ${d.consigne}</p><label>Ton devoir / Ta réponse</label><textarea id="rep-${idx}" placeholder="Colle ta réponse ici..."></textarea><button class="btn" ${ferme?'disabled':''} onclick="envoyerDevoir('${d.titre}',${idx})">${ferme?'DEVOIR FERMÉ':'ENVOYER SUR WHATSAPP'}</button></div>`;});document.getElementById('listeDevoirs').innerHTML=h;}
+function envoyerDevoir(titre,idx){const nom=document.getElementById('nomEleve').value||"Sans nom";const classe=document.getElementById('classeEleve').value;const wa=document.getElementById('whatsappEleve').value||"Pas de numéro";const rep=document.getElementById('rep-'+idx).value||"";const msg=`Bonjour Prof BOYA, je suis ${nom} - Classe ${classe} - Mon WhatsApp : ${wa} - Devoir : ${titre}\n\nMa réponse :\n${rep}`;window.open("https://wa.me/"+NUMERO_PROF+"?text="+encodeURIComponent(msg),"_blank");}
 function afficherCorrigesEleve(){let h=corriges.length===0?"":"<h3>✅ Corrigés publiés par le Prof</h3>";corriges.forEach(c=>{h+=`<div class="sujet"><b>Corrigé : ${c.titre}</b><br><b>Analyse :</b> ${c.analyse}<br><b>Résumé (${c.mots} mots) :</b> ${c.resume}</div>`;});document.getElementById('listeCorriges').innerHTML=h;}
 function corrigerEnt(){const t=document.getElementById('repEnt').value,a=parseInt(document.getElementById('motsEnt').value||0),r=compterMots(t),diff=Math.abs(a-r);document.getElementById('resEnt').innerHTML=`<div class="sujet">Mots réels : <b>${r}</b> | Annoncés : <b>${a}</b> | Écart : <b>${diff}</b></div>`;}
 function corrigerATS(){const t=document.getElementById('repEleve').value,a=parseInt(document.getElementById('motsProf').value||0),r=compterMots(t),diff=Math.abs(a-r),na=parseFloat(document.getElementById('nA').value||0),nr=parseFloat(document.getElementById('nR').value||0),total=na+nr,score=diff===0?75:diff>=4?10:30;const msg=`Ton devoir : ${total}/20. Analyse ${na}/10, Résumé ${nr}/10. Mots réels ${r}, annoncés ${a}. Prof BOYA`;document.getElementById('resATS').innerHTML=`<div class="sujet"><b>NOTE : ${total} / 20</b><br>Score ATS : ${score}% IA<br><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank"><button class="btn">📱 ENVOYER SUR WHATSAPP</button></a></div>`;}
