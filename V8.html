@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEEO v8 - Prof BOYA</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f2f2f2;color:#222}
+header{background:#0b3d91;color:#fff;padding:15px;text-align:center}
+header h1{margin:0;font-size:22px}
+header p{margin:5px 0 0;font-size:13px}
+nav{display:flex;gap:5px;padding:10px;background:#fff;position:sticky;top:0}
+nav button{flex:1;padding:12px;border:none;border-radius:10px;background:#e8e8e8;font-weight:bold;cursor:pointer}
+nav button.active{background:#0b3d91;color:#fff}
+.box{background:#fff;margin:10px;padding:15px;border-radius:12px}
+label{display:block;margin-top:12px;font-weight:bold;font-size:13px}
+input,select,textarea{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:14px}
+textarea{min-height:90px}
+.btn{width:100%;padding:13px;margin-top:15px;border:none;border-radius:10px;background:#0b3d91;color:#fff;font-weight:bold;font-size:16px;cursor:pointer}
+.btn-green{background:#1a8a4a}
+.card{border:1px solid #ddd;border-radius:10px;padding:12px;margin-top:10px}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;background:#ffe9a8}
+.badge-ferme{background:#ffcccc}
+.small{font-size:12px;color:#555}
+h2{margin:0 0 10px;font-size:18px}
+h3{margin:10px 0 5px;font-size:15px}
+.bar{height:10px;background:#eee;border-radius:10px;overflow:hidden}
+.bar div{height:100%;background:#1a8a4a}
+</style>
+</head>
+<body>
+<header>
+<h1>TEEO v8 - Prof BOYA</h1>
+<p>Entraînement • Devoir • Prof • 10 Classes • 67 Sujets</p>
+</header>
+
+<nav>
+<button id="b-entrainement" onclick="show('entrainement')">ENTRAÎNEMENT</button>
+<button id="b-devoir" onclick="show('devoir')">DEVOIR</button>
+<button id="b-prof" class="active" onclick="show('prof')">PROF</button>
+</nav>
+
+<!-- ============ ENTRAÎNEMENT ============ -->
+<div id="entrainement" class="box" style="display:none">
+<h2>🎯 Espace Entraînement - 67 sujets - Pas noté</h2>
+<p class="small">Entraîne-toi seul. Le site te corrige tout de suite : comptage de mots, accords, Score ATS.</p>
+<label>Filtre par type</label>
+<select id="filtreType" onchange="afficherSujets()">
+<option value="TOUT">Tous les types</option>
+<option>Résumé de texte</option>
+<option>Analyse de texte</option>
+<option>Dissertation</option>
+<option>Commentaire composé</option>
+<option>Grammaire</option>
+<option>Vocabulaire</option>
+<option>QCM</option>
+<option>Questions à trous</option>
+<option>Rédaction</option>
+</select>
+<div id="listeSujets"></div>
+
+<div class="card">
+<h3>✍️ Fais ton entraînement ici</h3>
+<label>Ton résumé / ta réponse</label>
+<textarea id="repEntrainement" placeholder="Colle ta réponse ici..."></textarea>
+<label>Nombre de mots que tu as annoncé</label>
+<input type="number" id="motsAnnonces" placeholder="Ex: 63">
+<button class="btn btn-green" onclick="corrigerEntrainement()">VÉRIFIER MON ENTRAÎNEMENT</button>
+<div id="resultatEntrainement"></div>
+</div>
+</div>
+
+<!-- ============ DEVOIR ============ -->
+<div id="devoir" class="box" style="display:none">
+<h2>📝 Espace Devoir - Créé par le Prof</h2>
+<label>Ta classe</label>
+<select id="classeEleve" onchange="afficherDevoirs()">
+<option>IDA1</option><option>IDA2</option>
+<option>FCGE1 - IDA1 - RHC1 (IPAM 1)</option>
+<option>FCGE2A</option><option>FCGE2B</option>
+<option>FCGE2 - IDA2 - RHC2 (IPAM 2)</option>
+<option>GBAT2A</option><option>GBAT2B</option>
+<option>MMA - RIT1</option><option>LOG1</option>
+</select>
+<label>Ton nom</label>
+<input id="nomEleve" placeholder="Ex: Koffi Yao">
+<div id="listeDevoirs"></div>
+</div>
+
+<!-- ============ PROF ============ -->
+<div id="prof" class="box">
+<h2>👨‍🏫 Espace Prof - Créer un devoir</h2>
+
+<label>Classe</label>
+<select id="classeProf">
+<option>IDA1</option><option>IDA2</option>
+<option>FCGE1 - IDA1 - RHC1 (IPAM 1)</option>
+<option>FCGE2A</option><option>FCGE2B</option>
+<option>FCGE2 - IDA2 - RHC2 (IPAM 2)</option>
+<option>GBAT2A</option><option>GBAT2B</option>
+<option>MMA - RIT1</option><option>LOG1</option>
+</select>
+
+<label>Type de devoir</label>
+<select id="typeProf">
+<option>Résumé de texte</option>
+<option>Analyse de texte</option>
+<option>Dissertation</option>
+<option>Commentaire composé</option>
+<option>Grammaire</option>
+<option>Vocabulaire</option>
+<option>QCM</option>
+<option>Questions à trous</option>
+<option>Rédaction</option>
+</select>
+
+<label>Titre du devoir</label>
+<input id="titreProf" placeholder="Ex: Devoir FCGE2A - Entrepreneuriat">
+
+<label>Sujet / Texte</label>
+<textarea id="sujetProf" placeholder="Colle le texte du devoir ici..."></textarea>
+
+<label>Consigne</label>
+<textarea id="consigneProf" placeholder="Ex: Fais le résumé en 60 mots..."></textarea>
+
+<label>⏰ DEADLINE - Date limite</label>
+<input type="datetime-local" id="deadlineProf">
+
+<button class="btn" onclick="publierDevoir()">📢 PUBLIER LE DEVOIR</button>
+
+<h3 style="margin-top:20px">Devoirs publiés</h3>
+<div id="listeProf"></div>
+
+<hr>
+<h2>✅ Corriger un devoir - ATS</h2>
+<label>Réponse de l'élève (Résumé)</label>
+<textarea id="reponseEleve" placeholder="Colle la réponse de l'élève..."></textarea>
+<label>Mots annoncés par l'élève</label>
+<input type="number" id="motsAnnoncesProf" placeholder="Ex: 53">
+<div style="display:flex;gap:10px">
+<div style="flex:1"><label>Analyse /10</label><input type="number" id="noteAnalyse" max="10"></div>
+<div style="flex:1"><label>Résumé /10</label><input type="number" id="noteResume" max="10"></div>
+</div>
+<button class="btn btn-green" onclick="corrigerATS()">CALCULER NOTE + SCORE ATS</button>
+<div id="resultatATS"></div>
+</div>
+
+<script>
+// --- 67 SUJETS ---
+const types67 = [];
+for(let i=1;i<=15;i++) types67.push({type:"Résumé de texte",titre:"Résumé N°"+i+" - Entraînement"});
+for(let i=1;i<=12;i++) types67.push({type:"Analyse de texte",titre:"Analyse N°"+i+" - Entraînement"});
+for(let i=1;i<=10;i++) types67.push({type:"Dissertation",titre:"Dissertation N°"+i});
+for(let i=1;i<=8;i++) types67.push({type:"Commentaire composé",titre:"Commentaire N°"+i});
+for(let i=1;i<=10;i++) types67.push({type:"Grammaire",titre:"Grammaire N°"+i});
+for(let i=1;i<=6;i++) types67.push({type:"Vocabulaire",titre:"Vocabulaire N°"+i});
+for(let i=1;i<=6;i++) types67.push({type:"QCM",titre:"QCM N°"+i});
+function afficherSujets(){
+  const f=document.getElementById('filtreType').value;
+  let html="<p><b>"+types67.filter(s=>f==="TOUT"||s.type===f).length+" sujets</b> - Total 67</p>";
+  types67.filter(s=>f==="TOUT"||s.type===f).forEach((s,idx)=>{
+    html+=`<div class="card"><b>${s.titre}</b><br><span class="badge">${s.type}</span><br><span class="small">Sujet ${idx+1} / 67 - Clique pour t'entraîner</span></div>`;
+  });
+  document.getElementById('listeSujets').innerHTML=html;
+}
+afficherSujets();
+
+function show(id){
+  ['entrainement','devoir','prof'].forEach(x=>{
+    document.getElementById(x).style.display = x===id ? 'block':'none';
+    document.getElementById('b-'+x).classList.toggle('active', x===id);
+  });
+  if(id==='devoir') afficherDevoirs();
+  if(id==='prof') afficherProf();
+}
+
+function compterMots(t){ return t.trim()===""?0:t.trim().split(/\s+/).length; }
+function resteTemps(deadline){
+  const diff = new Date(deadline) - new Date();
+  if(diff<=0) return "FERMÉ";
+  const j=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000);
+  return "Il reste "+j+" jour(s) "+h+"h";
+}
+
+// --- DEVOIRS PROF ---
+let devoirs = JSON.parse(localStorage.getItem('teeo_devoirs')||'[]');
+function publierDevoir(){
+  const d={
+    classe:document.getElementById('classeProf').value,
+    type:document.getElementById('typeProf').value,
+    titre:document.getElementById('titreProf').value,
+    sujet:document.getElementById('sujetProf').value,
+    consigne:document.getElementById('consigneProf').value,
+    deadline:document.getElementById('deadlineProf').value,
+    date:new Date().toLocaleString()
+  };
+  if(!d.titre||!d.deadline){alert("Mets un titre et une deadline !");return;}
+  devoirs.push(d); localStorage.setItem('teeo_devoirs',JSON.stringify(devoirs));
+  alert("Devoir publié pour "+d.classe+" - Deadline : "+d.deadline);
+  afficherProf(); afficherDevoirs();
+}
+function afficherProf(){
+  let html = devoirs.length===0 ? "<p class='small'>Aucun devoir publié pour le moment.</p>" : "";
+  devoirs.forEach((d,i)=>{
+    const ferme = new Date(d.deadline) < new Date();
+    html+=`<div class="card"><b>${d.titre}</b><br><span class="badge">${d.classe} - ${d.type}</span> <span class="badge ${ferme?'badge-ferme':''}">${resteTemps(d.deadline)}</span><br><span class="small">Deadline : ${d.deadline} | Publié : ${d.date}</span><br>${d.consigne}<br><button onclick="supprimerDevoir(${i})">Supprimer</button></div>`;
+  });
+  document.getElementById('listeProf').innerHTML=html;
+}
+function supprimerDevoir(i){ devoirs.splice(i,1); localStorage.setItem('teeo_devoirs',JSON.stringify(devoirs)); afficherProf(); }
+function afficherDevoirs(){
+  const classe=document.getElementById('classeEleve').value;
+  let html="";
+  const filtres=devoirs.filter(d=>d.classe===classe);
+  if(filtres.length===0) html="<p class='small'>Aucun devoir pour cette classe pour le moment.</p>";
+  filtres.forEach(d=>{
+    const ferme = new Date(d.deadline) < new Date();
+    html+=`<div class="card"><b>${d.titre}</b><br><span class="badge">${d.type}</span> <span class="badge ${ferme?'badge-ferme':''}">${resteTemps(d.deadline)}</span><br><span class="small">Deadline : ${d.deadline}</span><p>${d.sujet}</p><p><b>Consigne :</b> ${d.consigne}</p>
+    <label>Ta réponse</label><textarea id="rep-${d.titre}" placeholder="Écris ta réponse..."></textarea>
+    <button class="btn btn-green" ${ferme?'disabled':''} onclick="envoyerDevoir('${d.titre}')">${ferme?'DEVOIR FERMÉ - DEADLINE DÉPASSÉE':'ENVOYER MON DEVOIR'}</button></div>`;
+  });
+  document.getElementById('listeDevoirs').innerHTML=html;
+}
+function envoyerDevoir(titre){
+  const nom=document.getElementById('nomEleve').value||"Élève sans nom";
+  alert("Devoir envoyé ! "+titre+" - "+nom+" - Le prof va corriger.");
+}
+
+// --- ATS ---
+function corrigerEntrainement(){
+  const txt=document.getElementById('repEntrainement').value;
+  const annonces=parseInt(document.getElementById('motsAnnonces').value||0);
+  const reels=compterMots(txt);
+  const diff=Math.abs(annonces-reels);
+  let msg=`<div class="card"><b>Résultat Entraînement</b><br>Mots réels : <b>${reels}</b> | Annoncés : <b>${annonces}</b> | Écart : <b>${diff}</b><br>`;
+  if(diff===0) msg+="⚠️ Écart 0 = suspect IA, recompte bien.<br>";
+  else if(diff>=3) msg+="✅ Écart "+diff+" = humain, c'est normal de se tromper.<br>";
+  else msg+="🟡 Écart petit, vérifie.<br>";
+  if(txt.includes("créé") && txt.includes("entreprises")) msg+="⚠️ Faute possible : entreprises nouvellement CRÉÉES avec -ES<br>";
+  msg+="Conseil : relis, recompte mot par mot.</div>";
+  document.getElementById('resultatEntrainement').innerHTML=msg;
+}
+function corrigerATS(){
+  const txt=document.getElementById('reponseEleve').value;
+  const annonces=parseInt(document.getElementById('motsAnnoncesProf').value||0);
+  const a=parseFloat(document.getElementById('noteAnalyse').value||0);
+  const r=parseFloat(document.getElementById('noteResume').value||0);
+  const reels=compterMots(txt);
+  const diff=Math.abs(annonces-reels);
+  const total=a+r;
+  let scoreIA = diff===0 ? 75 : diff>=4 ? 10 : 30;
+  let msgWhats=`Ton devoir : ${total}/20. Analyse ${a}/10, Résumé ${r}/10. Mots réels ${reels}, annoncés ${annonces}. Prof BOYA`;
+  let html=`<div class="card"><b>NOTE : ${total} / 20</b><br>Analyse ${a}/10 + Résumé ${r}/10<br>Mots réels ${reels} / annoncés ${annonces} = écart ${diff}<br><b>Score ATS : ${scoreIA}% IA</b><br>${scoreIA<30?'✅ VRAI ÉLÈVE - ON GARDE LA NOTE':'⚠️ À INTERROGER'}<br><br><b>Message WhatsApp :</b><br>${msgWhats}<br><br><a href="https://wa.me/?text=${encodeURIComponent(msgWhats)}" target="_blank"><button class="btn btn-green">📱 ENVOYER SUR WHATSAPP</button></a></div>`;
+  document.getElementById('resultatATS').innerHTML=html;
+}
+afficherProf();
+</script>
+</body>
+</html>
