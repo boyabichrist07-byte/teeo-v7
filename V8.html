@@ -20,7 +20,6 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 
 <h1 style="text-align:center;color:#0A2540">TEEO - Prof BOYA V9.4 FINAL</h1>
 
-<!-- NAV 5 ESPACES -->
 <div class="nav">
 <button id="btnNavProf" class="active" onclick="showEspace('prof')">👨‍🏫 PROF</button>
 <button id="btnNavDevoirs" onclick="showEspace('devoirs')">📝 DEVOIRS</button>
@@ -104,13 +103,13 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 </div>
 </div>
 
-<!-- ================= 3. ESPACE ENTRAINEMENT ================= -->
+<!-- ================= 3. ESPACE ENTRAINEMENT - 67 SUJETS ================= -->
 <div id="espaceEntrainement" style="display:none">
 <div class="card"><h2>🎯 ESPACE ENTRAINEMENT - Eleves - SANS NOTE</h2>
-<p class="small">Pour s'entrainer, sans stress. Pas de note, pas de deadline.</p>
+<p class="small">Pour s'entrainer, sans stress. Pas de note, pas de deadline. 67 sujets avec corriges automatiques.</p>
 <label><b>Ta classe :</b></label><select id="classeEleveEntrainement" class="selectClasse" onchange="voirEntrainement()"></select>
-<label><b>Choisis ton entrainement :</b></label>
-<select id="choixEntrainement" onchange="voirEntrainement()"><option>Analyse + Resume - Theme : Entrepreneuriat</option><option>Resume seul - Theme : Communication</option><option>Analyse seule - Theme : Gestion</option><option>QCM - 10 questions</option><option>Questions a trous</option><option>Dissertation - Theme libre</option></select>
+<label><b>Choisis ton entrainement (67 sujets) :</b></label>
+<select id="choixEntrainement" onchange="voirEntrainement()"></select>
 <div id="sujetEntrainementAffiche" style="border:2px solid #7C3AED;border-radius:12px;padding:12px">Choisis ta classe et ton entrainement.</div>
 <textarea id="reponseEntrainement" rows="5" placeholder="Ecris ton entrainement ici..."></textarea>
 <div id="chronoEntrainement" class="chronoBox">00:30:00</div>
@@ -158,11 +157,28 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 let mesClasses=["MMA-RIT1 CMD","LOG1 AND","FCGE2A ANGRE","FCGE2B CMD","FCGE-RHC-IDA1 IPAM","FCGE-IDA-RHC2 IPAM","MSP2 ANGRE","IDA2A ANGRE","GBAT2B CMD","GBAT2A ANGRE","Toutes classes"];
 let devoirs=[]; let corriges=[]; let notesEleves=[]; let corrigePublie=false;
 const CODE_PROF="BOYA2026";
+let profUnlocked=false; let corrigesUnlocked=false;
 let timerDevoirProf=null, secDevoirProf=5400, timerEleve=null, secEleve=5400, timerEntrain=null, secEntrain=1800;
 function fmt(s){let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(sec).padStart(2,'0');}
 function remplirClasses(){document.querySelectorAll('.selectClasse').forEach(sel=>{let v=sel.value; sel.innerHTML=""; mesClasses.forEach(c=>{let o=document.createElement('option'); o.text=c; sel.add(o);}); if(v)sel.value=v;});}
 function ajouterNouvelleClasse(){let n=document.getElementById('nouvelleClasse').value.trim(); if(!n){alert('Ecris le nom.');return;} if(!mesClasses.includes(n))mesClasses.splice(mesClasses.length-1,0,n); remplirClasses(); document.getElementById('nouvelleClasse').value=""; alert('Classe ajoutee partout : '+n);}
-function showEspace(nom){['prof','devoirs','entrainement','corriges','top3'].forEach(e=>{document.getElementById('espace'+e.charAt(0).toUpperCase()+e.slice(1)).style.display=e===nom?'block':'none';}); ['Prof','Devoirs','Entrainement','Corriges','Top3'].forEach(b=>{document.getElementById('btnNav'+b).classList.remove('active');}); document.getElementById('btnNav'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active'); if(nom==='corriges')voirCorrigeEleve(); if(nom==='entrainement')voirEntrainement();}
+function showEspace(nom){
+  if(nom==='prof' && !profUnlocked){
+    let c=prompt("ESPACE PROF - Entre ton code Prof :");
+    if(c!==CODE_PROF){alert("Code faux ! Acces refuse."); return;}
+    profUnlocked=true;
+  }
+  if(nom==='corriges' && !corrigesUnlocked){
+    let c=prompt("ESPACE CORRIGES - Entre ton code Prof :");
+    if(c!==CODE_PROF){alert("Code faux ! Acces refuse."); return;}
+    corrigesUnlocked=true;
+  }
+  ['prof','devoirs','entrainement','corriges','top3'].forEach(e=>{document.getElementById('espace'+e.charAt(0).toUpperCase()+e.slice(1)).style.display=e===nom?'block':'none';});
+  ['Prof','Devoirs','Entrainement','Corriges','Top3'].forEach(b=>{document.getElementById('btnNav'+b).classList.remove('active');});
+  document.getElementById('btnNav'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active');
+  if(nom==='corriges')voirCorrigeEleve();
+  if(nom==='entrainement')voirEntrainement();
+}
 function creerDevoir(){let titre=document.getElementById('titreDevoirProf').value, classe=document.getElementById('classeDevoir').value, type=document.getElementById('typeDevoir').value, sujet=document.getElementById('sujetDevoirProf').value, deadline=document.getElementById('deadlineDevoir').value, duree=document.getElementById('dureeDevoir').value; if(!titre||!sujet){alert('Mets titre et sujet.');return;} devoirs=[{titre,classe,type,texte:sujet,deadline,duree}]; corrigePublie=false; document.getElementById('statutCorrigeProf').innerText="Statut : 🔒 Corrige VERROUILLE"; document.getElementById('infoDeadline').innerText="Devoir cree : "+titre+" - "+classe+" - "+type; majChronoProfDepuisDevoir(); alert('Devoir cree. Corrige reste verrouille.');}
 function majChronoProfDepuisDevoir(){let d=document.getElementById('dureeDevoir').value; let min=90; if(d.includes("30 min"))min=30; if(d.includes("1h00"))min=60; if(d.includes("1h30"))min=90; if(d.includes("2h00"))min=120; secDevoirProf=min*60; secEleve=min*60; document.getElementById('chronoDevoirProf').innerText=fmt(secDevoirProf); document.getElementById('chronoEleveDevoir').innerText=fmt(secEleve); document.getElementById('infoChronoProf').innerText="Duree : "+d;}
 function envoyerLienDevoir(){if(devoirs.length===0){alert('Cree d’abord le devoir.');return;} let d=devoirs[0]; let lien=window.location.href.split('#')[0]+"#devoirs"; window.open("https://wa.me/?text="+encodeURIComponent("NOUVEAU DEVOIR TEEO - Prof BOYA\n\n"+d.titre+"\nClasse : "+d.classe+"\nType : "+d.type+"\nDeadline : "+d.deadline+"\nDuree : "+d.duree+"\n\nClique ici :\n"+lien),'_blank');}
@@ -173,10 +189,8 @@ function voirDevoirEleve(){if(devoirs.length===0){document.getElementById('devoi
 function startChronoEleve(){if(timerEleve)clearInterval(timerEleve); timerEleve=setInterval(()=>{secEleve--; document.getElementById('chronoEleveDevoir').innerText=fmt(secEleve); if(secEleve<=0){clearInterval(timerEleve); alert('Temps ecoule ! Envoie ton devoir.');}},1000);}
 function stopChronoEleve(){if(timerEleve)clearInterval(timerEleve); timerEleve=null;}
 function envoyerDevoirEleve(){let rep=document.getElementById('reponseEleveDevoir').value; let cl=document.getElementById('classeEleveDevoir').value; if(!rep){alert('Ecris ta reponse.');return;} window.open("https://wa.me/?text="+encodeURIComponent("DEVOIR TEEO - Eleve\nClasse : "+cl+"\n\n"+rep),'_blank'); alert('Devoir envoye ! Attends que le Prof publie le corrige avec son code.');}
-function voirEntrainement(){let choix=document.getElementById('choixEntrainement').value; let cl=document.getElementById('classeEleveEntrainement').value; document.getElementById('sujetEntrainementAffiche').innerHTML="<b>"+choix+"</b><br>Classe : "+cl+"<br><br><b>Sujet d'entrainement :</b><br>Fais un "+choix+". Tu as 30 min. Pas de note, c'est pour t'entrainer. Bon courage !"; document.getElementById('corrigeEntrainementAffiche').style.display='none';}
 function startChronoEntrainement(){if(timerEntrain)clearInterval(timerEntrain); secEntrain=1800; timerEntrain=setInterval(()=>{secEntrain--; document.getElementById('chronoEntrainement').innerText=fmt(secEntrain); if(secEntrain<=0){clearInterval(timerEntrain); alert('Temps entrainement ecoule !');}},1000);}
 function stopChronoEntrainement(){if(timerEntrain)clearInterval(timerEntrain); timerEntrain=null;}
-function voirCorrigeEntrainement(){let choix=document.getElementById('choixEntrainement').value; let d=document.getElementById('corrigeEntrainementAffiche'); d.style.display='block'; d.innerHTML="<b>Corrige-type d'entrainement - "+choix+"</b><br><br>1. Analyse : Idee principale + 2 arguments + exemple.<br>2. Resume : 1/3 du texte, avec tes propres mots, sans copier.<br>3. Verifie : Mots comptes ? Orthographe ? Ponctuation ?";}
 function envoyerEntrainement(){let rep=document.getElementById('reponseEntrainement').value; let cl=document.getElementById('classeEleveEntrainement').value; if(!rep){alert('Ecris ton entrainement.');return;} window.open("https://wa.me/?text="+encodeURIComponent("ENTRAINEMENT TEEO - Eleve\nClasse : "+cl+"\n\n"+rep),'_blank');}
 function enregistrerCorrige(){let t=document.getElementById('titreCorrige').value, c=document.getElementById('classeCorrige').value, ty=document.getElementById('typeCorrige').value, txt=document.getElementById('texteCorrige').value; if(!t||!txt){alert('Mets titre et corrige.');return;} corriges=[{titre:t,classe:c,type:ty,texte:txt}]; corrigePublie=false; document.getElementById('statutCorrigeProf').innerText="Statut : 🔒 Corrige VERROUILLE - Enregistre mais cache"; alert('Corrige enregistre mais CACHE. Entre ton code BOYA2026 pour publier.');}
 function publierCorrige(){if(corriges.length===0){alert('Enregistre d’abord le corrige.');return;} let code=document.getElementById('codeDeblocageCorrige').value; if(code!==CODE_PROF){alert('Code faux ! Seul le Prof peut publier.'); document.getElementById('codeDeblocageCorrige').value=""; return;} corrigePublie=true; document.getElementById('statutCorrigeProf').innerText="Statut : ✅ Corrige PUBLIE - Les eleves peuvent le voir"; document.getElementById('codeDeblocageCorrige').value=""; alert('✅ Corrige PUBLIE ! Les eleves peuvent maintenant le voir.');}
@@ -201,5 +215,12 @@ function filtrerNotes(){let q=document.getElementById('rechercheNotes').value.to
 function effacerToutNotes(){if(confirm('Effacer tout ?')){notesEleves=[]; afficherNotes();}}
 function calculerMoyenne(){if(notesEleves.length===0){document.getElementById('moyenneClasseGrand').innerText="- / 20"; document.getElementById('infoMoyenne').innerText="Aucune note."; document.getElementById('moyN1').innerText="-"; document.getElementById('moyN2').innerText="-"; document.getElementById('moyN3').innerText="-"; document.getElementById('moySyn').innerText="-"; document.getElementById('moyTotal').innerText="- / 20"; document.getElementById('moyMots').innerText="-"; return;} let s1=0,s2=0,s3=0,sSyn=0,sTot=0,sMots=0,c1=0,c2=0,c3=0,cSyn=0; notesEleves.forEach(e=>{let v1=parseFloat(e.n1); if(!isNaN(v1)){s1+=v1;c1++;} let v2=parseFloat(e.n2); if(!isNaN(v2)){s2+=v2;c2++;} let v3=parseFloat(e.n3); if(!isNaN(v3)){s3+=v3;c3++;} let vSyn=parseFloat(e.nSyn); if(!isNaN(vSyn)){sSyn+=vSyn;cSyn++;} let vTot=parseFloat(e.total); if(!isNaN(vTot))sTot+=vTot; let vMots=parseFloat(e.mots); if(!isNaN(vMots))sMots+=vMots;}); let moyTot=(sTot/notesEleves.length).toFixed(2); document.getElementById('moyN1').innerText=c1?(s1/c1).toFixed(2):"-"; document.getElementById('moyN2').innerText=c2?(s2/c2).toFixed(2):"-"; document.getElementById('moyN3').innerText=c3?(s3/c3).toFixed(2):"-"; document.getElementById('moySyn').innerText=cSyn?(sSyn/cSyn).toFixed(2):"-"; document.getElementById('moyTotal').innerText=moyTot+" / 20"; document.getElementById('moyMots').innerText=Math.round(sMots/notesEleves.length); document.getElementById('moyenneClasseGrand').innerText=moyTot+" / 20"; document.getElementById('infoMoyenne').innerText="Calculee sur "+notesEleves.length+" eleve(s).";}
 function envoyerTableauWhatsApp(){if(notesEleves.length===0){alert('Tableau vide.');return;} let msg="TABLEAU NOTES TEEO - Prof BOYA\n\n"; notesEleves.forEach((e,i)=>{msg+=(i+1)+". "+e.nom+" ("+e.classe+") - Note 1: "+e.n1+" | Note 2: "+e.n2+" | Note 3: "+e.n3+" | Synthese: "+e.nSyn+" | TOTAL: "+e.total+" | Mots: "+e.mots+" | ATS: "+e.ats+"\n";}); msg+="\nMOYENNE CLASSE : "+document.getElementById('moyenneClasseGrand').innerText; window.open("https://wa.me/?text="+encodeURIComponent(msg),'_blank');}
-remplirClasses(); creerChampsNotes(); voirEntrainement();
+// --- 67 SUJETS ENTRAINEMENT + REPONSES AUTO ---
+let sujets67=[];
+let themes67=["Entrepreneuriat","Urbanisation","Communication","Gestion","Environnement","Chomage des jeunes","Digital","Culture","Economie","Sante","Education","Transport","Agriculture","Tourisme","Sport","Femme et developpement","Jeunesse","Ville durable","Commerce","Finance","Marketing","Ressources humaines","Informatique","Energie","Eau","Dechets","Climat","Biodiversite","Migration","Securite","Justice","Democratie","Medias","Reseaux sociaux","Intelligence artificielle","Innovation","Creation d'entreprise","Fiscalite","Concurrence","Informel","Emploi","Formation","Stage","CV et entretien","Leadership","Negociation","Comptabilite","Budget","Epargne","Banque","Assurance","Logistique","Qualite","Productivite","Motivation","Conflit","Ethique","Citoyennete","Solidarite","Pauvrete","Developpement durable","Mondialisation","Cooperation","Industrie","Artisanat","Immobilier","Sante publique","Hygiene","Nutrition","Famille","Tradition et modernite"];
+for(let i=0;i<67;i++){let th=themes67[i%themes67.length]; let type=(i%3===0)?"Analyse + Resume":(i%3===1)?"Resume seul":"Analyse seule"; sujets67.push({num:i+1,type:type,theme:th});}
+function remplir67(){let sel=document.getElementById('choixEntrainement'); sel.innerHTML=""; sujets67.forEach(s=>{let o=document.createElement('option'); o.text="N°"+s.num+" - "+s.type+" - "+s.theme; o.value=s.num; sel.add(o);});}
+function voirEntrainement(){let num=parseInt(document.getElementById('choixEntrainement').value)||1; let s=sujets67[num-1]; let cl=document.getElementById('classeEleveEntrainement').value; document.getElementById('sujetEntrainementAffiche').innerHTML="<b>N°"+s.num+" - "+s.type+" - Theme : "+s.theme+"</b><br>Classe : "+cl+"<br><br><b>Sujet d'entrainement :</b><br>Fais un "+s.type+" sur le theme : "+s.theme+". Tu as 30 min. Pas de note, c'est pour t'entrainer. Bon courage !"; document.getElementById('corrigeEntrainementAffiche').style.display='none';}
+function voirCorrigeEntrainement(){let num=parseInt(document.getElementById('choixEntrainement').value)||1; let s=sujets67[num-1]; let d=document.getElementById('corrigeEntrainementAffiche'); d.style.display='block'; d.innerHTML="<b>Corrige-type AUTO - N°"+s.num+" - "+s.type+" - "+s.theme+"</b><br><br>1. Analyse : Idee principale sur "+s.theme+" + 2 arguments + 1 exemple a Abidjan.<br>2. Resume : 1/3 du texte, avec tes propres mots, sans copier.<br>3. Verifie : Mots comptes ? Orthographe ? Ponctuation ?<br><br><b>Exemple de phrase :</b> Le theme de "+s.theme+" pose un defi majeur mais offre aussi des opportunites de developpement.";}
+remplirClasses(); creerChampsNotes(); remplir67(); voirEntrainement();
 </script></body></html>
