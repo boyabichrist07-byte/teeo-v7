@@ -17,9 +17,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 .locked{background:#FEF2F2;border:2px dashed #EF4444;border-radius:12px;padding:14px;text-align:center}
 .unlocked{background:#F0FDF4;border:2px solid #22C55E;border-radius:12px;padding:14px}
 </style></head><body>
-
 <h1 style="text-align:center;color:#0A2540">TEEO - Prof BOYA V9.4 FINAL</h1>
-
 <div class="nav">
 <button id="btnNavProf" class="active" onclick="showEspace('prof')">👨‍🏫 PROF</button>
 <button id="btnNavDevoirs" onclick="showEspace('devoirs')">📝 DEVOIRS</button>
@@ -27,11 +25,8 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 <button id="btnNavCorriges" onclick="showEspace('corriges')">✅ CORRIGES</button>
 <button id="btnNavTop3" onclick="showEspace('top3')">🏆 TOP 3 / NOTES</button>
 </div>
-
 <div class="card" style="background:#FFF8D6"><b>➕ Ajouter une classe a venir :</b>
 <div class="row"><input id="nouvelleClasse" placeholder="Ex : FCGE3A ANGRE"><button class="btn btn-yellow" onclick="ajouterNouvelleClasse()">+ Ajouter partout</button></div></div>
-
-<!-- ================= 1. ESPACE PROF ================= -->
 <div id="espaceProf">
 <div class="card"><h2>Creer Devoir</h2>
 <input id="titreDevoirProf" placeholder="Titre : DEVOIR FCGE2A - Entrepreneuriat">
@@ -42,17 +37,14 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 <button class="btn" style="width:100%;background:#0A2540;color:white" onclick="creerDevoir()">+ Creer ce devoir</button>
 <div id="infoDeadline" style="text-align:center">Pas de deadline definie.</div>
 <button class="btn btn-green" style="width:100%" onclick="envoyerLienDevoir()">Envoyer ce devoir par WhatsApp</button></div>
-
 <div class="card"><h2>Chrono Prof</h2><div id="chronoDevoirProf" class="chronoBox">01:30:00</div>
 <div class="row"><button class="btn btn-green" onclick="startChronoDevoirProf()">Demarrer</button><button class="btn btn-red" onclick="stopChronoDevoirProf()">Arreter</button><button class="btn" onclick="resetChronoDevoirProf()">Reset</button></div>
 <p class="small" id="infoChronoProf" style="text-align:center">Duree du devoir en cours : 1h30</p></div>
-
 <div class="card"><h2>MODE 1 - Fabriquer</h2>
 <select id="typeSujetProf"><option>Devoir Analyse + Resume</option><option>Entrainement Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option></select>
 <textarea id="sujetMode1" rows="3" placeholder="Colle le sujet ou le theme..."></textarea>
 <button class="btn btn-yellow" style="width:100%" onclick="genererMode1()">1 - Generer le texte MODE 1</button><textarea id="promptMode1" rows="4"></textarea>
 <button class="btn" style="width:100%;background:#0A2540;color:white" onclick="copierPrompt1()">2 - Copier le prompt</button></div>
-
 <div class="card"><h2>MODE 2 - Corriger : Confronter</h2>
 <div class="row"><select id="classeMode2Conf" class="selectClasse"></select>
 <select id="typeMode2Conf" onchange="changerExempleCorrige()"><option>Analyse + Resume</option><option>Analyse seule</option><option>Resume seul</option><option>Dissertation</option><option>Commentaire de texte</option><option>Synthese</option><option>Expression Orale</option><option>QCM</option><option>Questions a trous</option><option>Examen BTS / Licence</option></select></div>
@@ -61,7 +53,6 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 <div class="row"><input id="nomEleveConf" placeholder="Nom eleve"><select id="classeEleveConf" class="selectClasse"></select><input id="motsAnnonces" placeholder="Mots annonces : Ex : 52"></div>
 <p class="small">Mots annonces = Nombre de mots que l'eleve dit avoir fait.</p>
 <button class="btn btn-yellow" style="width:100%" onclick="confronter()">CONFRONTER</button><div id="resConfronter" style="font-weight:bold"></div></div>
-
 <div class="card"><h2>Mets les notes :</h2>
 <label><b>Combien d'exercices ?</b></label>
 <select id="nbExos" onchange="creerChampsNotes()"><option value="1">1 exercice</option><option value="2" selected>2 exercices</option><option value="3">3 exercices</option><option value="4">4 exercices</option></select>
@@ -74,7 +65,6 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 <textarea id="msgCorrectionFinal" rows="4"></textarea>
 <button class="btn btn-green" style="width:100%" onclick="envoyerCorrectionFinal()">ENVOYER CORRECTION PAR WHATSAPP</button>
 <button class="btn btn-yellow" style="width:100%" onclick="ajouterNoteTableau()">+ AJOUTER au Tableau Notes</button></div>
-
 <div class="card"><h2>Creer Corrige + Publier - SEUL LE PROF</h2>
 <input id="titreCorrige" placeholder="Titre corrige">
 <select id="classeCorrige" class="selectClasse"></select>
@@ -89,8 +79,6 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 </div>
 </div>
 </div>
-
-<!-- ================= 2. ESPACE DEVOIRS ================= -->
 <div id="espaceDevoirs" style="display:none">
 <div class="card"><h2>📝 ESPACE DEVOIRS - Eleves - NOTE</h2>
 <label><b>Ta classe :</b></label><select id="classeEleveDevoir" class="selectClasse" onchange="voirDevoirEleve()"></select>
@@ -102,25 +90,26 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 <p class="small" style="text-align:center">Apres avoir envoye ton devoir, attends que le Prof publie le corrige.</p>
 </div>
 </div>
-
-<!-- ================= 3. ESPACE ENTRAINEMENT - 67 SUJETS ================= -->
 <div id="espaceEntrainement" style="display:none">
-<div class="card"><h2>🎯 ESPACE ENTRAINEMENT - Eleves - SANS NOTE</h2>
-<p class="small">Pour s'entrainer, sans stress. Pas de note, pas de deadline. 67 sujets avec corriges automatiques.</p>
-<label><b>Ta classe :</b></label><select id="classeEleveEntrainement" class="selectClasse" onchange="voirEntrainement()"></select>
-<label><b>Choisis ton entrainement (67 sujets) :</b></label>
-<select id="choixEntrainement" onchange="voirEntrainement()"></select>
-<div id="sujetEntrainementAffiche" style="border:2px solid #7C3AED;border-radius:12px;padding:12px">Choisis ta classe et ton entrainement.</div>
-<textarea id="reponseEntrainement" rows="5" placeholder="Ecris ton entrainement ici..."></textarea>
-<div id="chronoEntrainement" class="chronoBox">00:30:00</div>
-<div class="row"><button class="btn btn-purple" onclick="startChronoEntrainement()">Demarrer 30 min</button><button class="btn btn-red" onclick="stopChronoEntrainement()">Arreter</button></div>
-<button class="btn btn-purple" style="width:100%" onclick="voirCorrigeEntrainement()">Voir le corrige-type d'entrainement</button>
+<div class="card"><h2>🎯 ENTRAÎNEMENT - 67 Sujets + 67 Corrigés TEEO</h2>
+<p class="small">Chaque sujet a SON propre corrige-type. Pas de corrige generique. Techniques d'Expression Ecrite et Orale en francais - Tous niveaux.</p>
+<label><b>Ta classe :</b></label><select id="classeEleveEntrainement" class="selectClasse"></select>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">
+<div style="border:1px solid #ddd;border-radius:12px;padding:12px"><b>BTS1</b><br>12 sujets + 12 corriges<br><button class="btn btn-green" style="width:100%;margin-top:8px" onclick="afficherNiveauEntrainement('BTS1')">S'entraîner</button></div>
+<div style="border:1px solid #ddd;border-radius:12px;padding:12px"><b>BTS2</b><br>9 sujets + 9 corriges<br><button class="btn btn-green" style="width:100%;margin-top:8px" onclick="afficherNiveauEntrainement('BTS2')">Voir devoir</button></div>
+<div style="border:1px solid #ddd;border-radius:12px;padding:12px"><b>L1 - L2 - L3</b><br>12 sujets + 12 corriges<br><button class="btn btn-green" style="width:100%;margin-top:8px" onclick="afficherNiveauEntrainement('LICENCE')">S'entraîner</button></div>
+<div style="border:1px solid #ddd;border-radius:12px;padding:12px"><b>M1 - M2 - ING</b><br>34 sujets + 34 corriges<br><button class="btn btn-green" style="width:100%;margin-top:8px" onclick="afficherNiveauEntrainement('MASTER')">S'entraîner</button></div>
+</div>
+<div id="listeSujetsEntrainement" style="display:none;border:2px solid #7C3AED;border-radius:12px;padding:12px"></div>
+<div id="sujetEntrainementAffiche" style="display:none;border:2px solid #7C3AED;border-radius:12px;padding:12px;margin-top:10px"></div>
+<textarea id="reponseEntrainement" rows="5" placeholder="Ecris ton entrainement ici..." style="display:none"></textarea>
+<div id="chronoEntrainement" class="chronoBox" style="display:none">00:30:00</div>
+<div class="row" id="btnsChronoEntrainement" style="display:none"><button class="btn btn-purple" onclick="startChronoEntrainement()">Demarrer 30 min</button><button class="btn btn-red" onclick="stopChronoEntrainement()">Arreter</button></div>
+<button id="btnVoirCorrigeEntrainement" class="btn btn-purple" style="width:100%;display:none" onclick="voirCorrigeEntrainement()">Voir MON corrige-type pour CE sujet</button>
 <div id="corrigeEntrainementAffiche" style="display:none;border:2px solid #22C55E;border-radius:12px;padding:12px;margin-top:10px"></div>
-<button class="btn btn-green" style="width:100%" onclick="envoyerEntrainement()">Envoyer mon entrainement au Prof (optionnel)</button>
+<button id="btnEnvoyerEntrainement" class="btn btn-green" style="width:100%;display:none" onclick="envoyerEntrainement()">Envoyer mon entrainement au Prof (optionnel)</button>
 </div>
 </div>
-
-<!-- ================= 4. ESPACE CORRIGES - VERROUILLE ================= -->
 <div id="espaceCorriges" style="display:none">
 <div class="card"><h2>✅ ESPACE CORRIGES - Apres le devoir</h2>
 <label><b>Ta classe :</b></label><select id="classeEleveCorrige" class="selectClasse" onchange="voirCorrigeEleve()"></select>
@@ -128,8 +117,6 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 <p class="small" style="text-align:center">Tu vois le corrige SEULEMENT quand le Prof l'a publie avec son code BOYA2026.</p>
 </div>
 </div>
-
-<!-- ================= 5. ESPACE TOP 3 / NOTES ================= -->
 <div id="espaceTop3" style="display:none">
 <div class="card"><h2>🏆 TOP 3 - TEEO</h2>
 <div style="text-align:center"><button class="btn btn-yellow" onclick="showTop3('top3')">Top 3</button> <button class="btn btn-blue" onclick="showTop3('attestation')">Attestation</button> <button class="btn btn-green" onclick="showTop3('rappel')">Rappel</button></div>
@@ -152,7 +139,6 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6p
 <div class="row" style="margin-top:10px"><button class="btn btn-green" onclick="envoyerTableauWhatsApp()">Envoyer Tableau par WhatsApp</button><button class="btn btn-red" onclick="effacerToutNotes()">Effacer tout</button></div>
 </div>
 </div>
-
 <script>
 let mesClasses=["MMA-RIT1 CMD","LOG1 AND","FCGE2A ANGRE","FCGE2B CMD","FCGE-RHC-IDA1 IPAM","FCGE-IDA-RHC2 IPAM","MSP2 ANGRE","IDA2A ANGRE","GBAT2B CMD","GBAT2A ANGRE","Toutes classes"];
 let devoirs=[]; let corriges=[]; let notesEleves=[]; let corrigePublie=false;
@@ -163,21 +149,12 @@ function fmt(s){let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;retu
 function remplirClasses(){document.querySelectorAll('.selectClasse').forEach(sel=>{let v=sel.value; sel.innerHTML=""; mesClasses.forEach(c=>{let o=document.createElement('option'); o.text=c; sel.add(o);}); if(v)sel.value=v;});}
 function ajouterNouvelleClasse(){let n=document.getElementById('nouvelleClasse').value.trim(); if(!n){alert('Ecris le nom.');return;} if(!mesClasses.includes(n))mesClasses.splice(mesClasses.length-1,0,n); remplirClasses(); document.getElementById('nouvelleClasse').value=""; alert('Classe ajoutee partout : '+n);}
 function showEspace(nom){
-  if(nom==='prof' && !profUnlocked){
-    let c=prompt("ESPACE PROF - Entre ton code Prof :");
-    if(c!==CODE_PROF){alert("Code faux ! Acces refuse."); return;}
-    profUnlocked=true;
-  }
-  if(nom==='corriges' && !corrigesUnlocked){
-    let c=prompt("ESPACE CORRIGES - Entre ton code Prof :");
-    if(c!==CODE_PROF){alert("Code faux ! Acces refuse."); return;}
-    corrigesUnlocked=true;
-  }
+  if(nom==='prof' && !profUnlocked){let c=prompt("ESPACE PROF - Entre ton code Prof :"); if(c!==CODE_PROF){alert("Code faux ! Acces refuse."); return;} profUnlocked=true;}
+  if(nom==='corriges' && !corrigesUnlocked){let c=prompt("ESPACE CORRIGES - Entre ton code Prof :"); if(c!==CODE_PROF){alert("Code faux ! Acces refuse."); return;} corrigesUnlocked=true;}
   ['prof','devoirs','entrainement','corriges','top3'].forEach(e=>{document.getElementById('espace'+e.charAt(0).toUpperCase()+e.slice(1)).style.display=e===nom?'block':'none';});
   ['Prof','Devoirs','Entrainement','Corriges','Top3'].forEach(b=>{document.getElementById('btnNav'+b).classList.remove('active');});
   document.getElementById('btnNav'+nom.charAt(0).toUpperCase()+nom.slice(1)).classList.add('active');
   if(nom==='corriges')voirCorrigeEleve();
-  if(nom==='entrainement')voirEntrainement();
 }
 function creerDevoir(){let titre=document.getElementById('titreDevoirProf').value, classe=document.getElementById('classeDevoir').value, type=document.getElementById('typeDevoir').value, sujet=document.getElementById('sujetDevoirProf').value, deadline=document.getElementById('deadlineDevoir').value, duree=document.getElementById('dureeDevoir').value; if(!titre||!sujet){alert('Mets titre et sujet.');return;} devoirs=[{titre,classe,type,texte:sujet,deadline,duree}]; corrigePublie=false; document.getElementById('statutCorrigeProf').innerText="Statut : 🔒 Corrige VERROUILLE"; document.getElementById('infoDeadline').innerText="Devoir cree : "+titre+" - "+classe+" - "+type; majChronoProfDepuisDevoir(); alert('Devoir cree. Corrige reste verrouille.');}
 function majChronoProfDepuisDevoir(){let d=document.getElementById('dureeDevoir').value; let min=90; if(d.includes("30 min"))min=30; if(d.includes("1h00"))min=60; if(d.includes("1h30"))min=90; if(d.includes("2h00"))min=120; secDevoirProf=min*60; secEleve=min*60; document.getElementById('chronoDevoirProf').innerText=fmt(secDevoirProf); document.getElementById('chronoEleveDevoir').innerText=fmt(secEleve); document.getElementById('infoChronoProf').innerText="Duree : "+d;}
@@ -215,12 +192,105 @@ function filtrerNotes(){let q=document.getElementById('rechercheNotes').value.to
 function effacerToutNotes(){if(confirm('Effacer tout ?')){notesEleves=[]; afficherNotes();}}
 function calculerMoyenne(){if(notesEleves.length===0){document.getElementById('moyenneClasseGrand').innerText="- / 20"; document.getElementById('infoMoyenne').innerText="Aucune note."; document.getElementById('moyN1').innerText="-"; document.getElementById('moyN2').innerText="-"; document.getElementById('moyN3').innerText="-"; document.getElementById('moySyn').innerText="-"; document.getElementById('moyTotal').innerText="- / 20"; document.getElementById('moyMots').innerText="-"; return;} let s1=0,s2=0,s3=0,sSyn=0,sTot=0,sMots=0,c1=0,c2=0,c3=0,cSyn=0; notesEleves.forEach(e=>{let v1=parseFloat(e.n1); if(!isNaN(v1)){s1+=v1;c1++;} let v2=parseFloat(e.n2); if(!isNaN(v2)){s2+=v2;c2++;} let v3=parseFloat(e.n3); if(!isNaN(v3)){s3+=v3;c3++;} let vSyn=parseFloat(e.nSyn); if(!isNaN(vSyn)){sSyn+=vSyn;cSyn++;} let vTot=parseFloat(e.total); if(!isNaN(vTot))sTot+=vTot; let vMots=parseFloat(e.mots); if(!isNaN(vMots))sMots+=vMots;}); let moyTot=(sTot/notesEleves.length).toFixed(2); document.getElementById('moyN1').innerText=c1?(s1/c1).toFixed(2):"-"; document.getElementById('moyN2').innerText=c2?(s2/c2).toFixed(2):"-"; document.getElementById('moyN3').innerText=c3?(s3/c3).toFixed(2):"-"; document.getElementById('moySyn').innerText=cSyn?(sSyn/cSyn).toFixed(2):"-"; document.getElementById('moyTotal').innerText=moyTot+" / 20"; document.getElementById('moyMots').innerText=Math.round(sMots/notesEleves.length); document.getElementById('moyenneClasseGrand').innerText=moyTot+" / 20"; document.getElementById('infoMoyenne').innerText="Calculee sur "+notesEleves.length+" eleve(s).";}
 function envoyerTableauWhatsApp(){if(notesEleves.length===0){alert('Tableau vide.');return;} let msg="TABLEAU NOTES TEEO - Prof BOYA\n\n"; notesEleves.forEach((e,i)=>{msg+=(i+1)+". "+e.nom+" ("+e.classe+") - Note 1: "+e.n1+" | Note 2: "+e.n2+" | Note 3: "+e.n3+" | Synthese: "+e.nSyn+" | TOTAL: "+e.total+" | Mots: "+e.mots+" | ATS: "+e.ats+"\n";}); msg+="\nMOYENNE CLASSE : "+document.getElementById('moyenneClasseGrand').innerText; window.open("https://wa.me/?text="+encodeURIComponent(msg),'_blank');}
-// --- 67 SUJETS ENTRAINEMENT + REPONSES AUTO ---
-let sujets67=[];
-let themes67=["Entrepreneuriat","Urbanisation","Communication","Gestion","Environnement","Chomage des jeunes","Digital","Culture","Economie","Sante","Education","Transport","Agriculture","Tourisme","Sport","Femme et developpement","Jeunesse","Ville durable","Commerce","Finance","Marketing","Ressources humaines","Informatique","Energie","Eau","Dechets","Climat","Biodiversite","Migration","Securite","Justice","Democratie","Medias","Reseaux sociaux","Intelligence artificielle","Innovation","Creation d'entreprise","Fiscalite","Concurrence","Informel","Emploi","Formation","Stage","CV et entretien","Leadership","Negociation","Comptabilite","Budget","Epargne","Banque","Assurance","Logistique","Qualite","Productivite","Motivation","Conflit","Ethique","Citoyennete","Solidarite","Pauvrete","Developpement durable","Mondialisation","Cooperation","Industrie","Artisanat","Immobilier","Sante publique","Hygiene","Nutrition","Famille","Tradition et modernite"];
-for(let i=0;i<67;i++){let th=themes67[i%themes67.length]; let type=(i%3===0)?"Analyse + Resume":(i%3===1)?"Resume seul":"Analyse seule"; sujets67.push({num:i+1,type:type,theme:th});}
-function remplir67(){let sel=document.getElementById('choixEntrainement'); sel.innerHTML=""; sujets67.forEach(s=>{let o=document.createElement('option'); o.text="N°"+s.num+" - "+s.type+" - "+s.theme; o.value=s.num; sel.add(o);});}
-function voirEntrainement(){let num=parseInt(document.getElementById('choixEntrainement').value)||1; let s=sujets67[num-1]; let cl=document.getElementById('classeEleveEntrainement').value; document.getElementById('sujetEntrainementAffiche').innerHTML="<b>N°"+s.num+" - "+s.type+" - Theme : "+s.theme+"</b><br>Classe : "+cl+"<br><br><b>Sujet d'entrainement :</b><br>Fais un "+s.type+" sur le theme : "+s.theme+". Tu as 30 min. Pas de note, c'est pour t'entrainer. Bon courage !"; document.getElementById('corrigeEntrainementAffiche').style.display='none';}
-function voirCorrigeEntrainement(){let num=parseInt(document.getElementById('choixEntrainement').value)||1; let s=sujets67[num-1]; let d=document.getElementById('corrigeEntrainementAffiche'); d.style.display='block'; d.innerHTML="<b>Corrige-type AUTO - N°"+s.num+" - "+s.type+" - "+s.theme+"</b><br><br>1. Analyse : Idee principale sur "+s.theme+" + 2 arguments + 1 exemple a Abidjan.<br>2. Resume : 1/3 du texte, avec tes propres mots, sans copier.<br>3. Verifie : Mots comptes ? Orthographe ? Ponctuation ?<br><br><b>Exemple de phrase :</b> Le theme de "+s.theme+" pose un defi majeur mais offre aussi des opportunites de developpement.";}
-remplirClasses(); creerChampsNotes(); remplir67(); voirEntrainement();
+// --- 67 SUJETS + 67 CORRIGES SPECIFIQUES ---
+let sujetsTEEO=[
+ {niveau:"BTS1",type:"Analyse + Resume",titre:"La communication orale en entreprise",corrige:"Theme : communiquer a l'oral au travail. These : bien communiquer = mieux travailler. Plan : 1) Ecouter et parler clair 2) Adapter son langage. Exemple : reunion a Abidjan, presenter son idee en 2 min sans lire."},
+ {niveau:"BTS1",type:"Resume seul",titre:"Rediger un CV efficace",corrige:"CV = 1 page, clair, sans faute. Structure : etat civil, formation, experiences, competences. Exemple : BTS FCGE2A, stage a Angre, competences Word / Excel. Erreur a eviter : mentir sur les diplomes."},
+ {niveau:"BTS1",type:"Expression Orale",titre:"L'entretien d'embauche",corrige:"Introduction : se presenter en 1 min. Partie 1 : mes forces + 1 exemple concret. Partie 2 : pourquoi cette entreprise. Conclusion : poser 1 question. Exemple : 'J'ai fait un stage ou j'ai accueilli 20 clients par jour.'"},
+ {niveau:"BTS1",type:"Compte-rendu",titre:"Le compte-rendu de reunion",corrige:"En-tete : date, lieu, participants. 1) Ordre du jour 2) Decisions prises 3) Actions a faire + qui + quand. Phrases courtes, au passe. Exemple : 'Decision : organiser le devoir le lundi. Action : Kouassi envoie le lien.'"},
+ {niveau:"BTS1",type:"Expression Orale",titre:"La prise de parole en public",corrige:"Avant : preparer 3 idees. Pendant : regarder le public, parler lentement, respirer. Apres : conclure par 1 phrase forte. Exemple : commencer par 'Bonjour, aujourd'hui je vais vous parler de...'"},
+ {niveau:"BTS1",type:"Expression Orale",titre:"L'expose oral",corrige:"Plan : intro (accroche + problematique), 2 parties, conclusion + ouverture. Support : 3 mots-cles, pas de texte lu. Exemple : expose sur le CV, avec 1 exemple reel."},
+ {niveau:"BTS1",type:"Analyse seule",titre:"La note de service",corrige:"Note = information courte pour tous. Structure : objet, destinataires, message, date, signature. Ton neutre, phrases courtes. Exemple : 'Objet : changement d'horaire du cours de TEEO.'"},
+ {niveau:"BTS1",type:"Resume seul",titre:"Le resume de texte - methode",corrige:"Methode : lire 2 fois, souligner les idees, supprimer les exemples, reecrire avec tes mots en 1/3. Ne pas copier, ne pas ajouter ton avis. Compter les mots exactement."},
+ {niveau:"BTS1",type:"Analyse seule",titre:"L'analyse de texte - methode",corrige:"1) Vocabulaire : 2 mots-cles definis. 2) Theme + these. 3) Connecteurs : En effet = explication, Toutefois = opposition, Ainsi = consequence. 4) Reformulation avec tes mots."},
+ {niveau:"BTS1",type:"Synthese",titre:"La synthese de 2 documents",corrige:"Ne pas resumer l'un puis l'autre. Confronter : point commun + difference. Plan : 1) Ce que les 2 disent pareil 2) Ce qui les oppose. Conclusion : ton bilan."},
+ {niveau:"BTS1",type:"QCM",titre:"QCM - Vocabulaire et connecteurs",corrige:"Corrige QCM : 1-B (En effet = explication) 2-A (Toutefois = opposition) 3-C (Ainsi = consequence) 4-B (Resume = 1/3) 5-A (These = ce que l'auteur defend). Relis chaque question."},
+ {niveau:"BTS1",type:"Questions a trous",titre:"Questions a trous - Grammaire et conjugaison",corrige:"1) ...cependant... 2) ...ainsi... 3) ...en effet... 4) ...demeurent... 5) ...indispensable... Verifie les accords : sujet + verbe + adjectif."},
+ {niveau:"BTS2",type:"Devoir Analyse + Resume",titre:"L'entrepreneuriat des jeunes",corrige:"Theme : pousser les jeunes a creer. These : discours trompeur si on cache les obstacles. Obstacles : credit difficile, fiscalite lourde, concurrence informelle, inexperience. Conclusion : former + financer avant d'inciter."},
+ {niveau:"BTS2",type:"Devoir Analyse + Resume",titre:"Le chomage des diplomes",corrige:"Theme : diplomes sans emploi. These : l'entrepreneuriat n'est pas une panacee. Arguments : formation inadaptee, manque d'experience, marche sature. Solution : formation pratique + stage."},
+ {niveau:"BTS2",type:"Devoir Analyse + Resume",titre:"L'etalement urbain anarchique",corrige:"Theme : villes qui grandissent sans plan. These : ville = moteur mais crise si pas geree. Problemes : embouteillages, dechets, manque d'eau. Solution : transports propres, recyclage, espaces verts, gouvernance."},
+ {niveau:"BTS2",type:"Dissertation",titre:"La ville durable : mythe ou realite ?",corrige:"Problematique : la ville durable est-elle possible a Abidjan ? Plan : 1) Oui, si gestion rigoureuse (transports, tri) 2) Non, si on laisse l'anarchie. Conclusion : possible si ecocitoyennete + volonte politique."},
+ {niveau:"BTS2",type:"Commentaire de texte",titre:"Le brassage culturel en ville",corrige:"Idee 1 : rencontre des cultures = richesse. Idee 2 : risque de conflit si pas de respect. Procedes : exemples, opposition (cependant), enumeration. Conclusion : la ville doit organiser le vivre-ensemble."},
+ {niveau:"BTS2",type:"Synthese",titre:"Communication digitale et vie privee",corrige:"Doc 1 : le digital aide a communiquer. Doc 2 : il expose la vie privee. Synthese : 1) Avantages (rapide, gratuit) 2) Dangers (donnees volees). Bilan : utiliser avec prudence."},
+ {niveau:"BTS2",type:"Expression Orale",titre:"Le travail en equipe - Expose",corrige:"Intro : pourquoi travailler en equipe ? Partie 1 : avantages (idees, entraide). Partie 2 : difficultes (conflits, paresse). Exemple : projet de classe a 4, chacun sa tache. Conclusion : repartir les roles."},
+ {niveau:"BTS2",type:"Examen BTS",titre:"Examen BTS blanc - Analyse + Resume",corrige:"Bareme Examen : Analyse 12 pts (vocab 2, theme/these 3, connecteurs 3, reformulation 4) + Resume 8 pts (fidelite 4, mots 2, langue 2). Temps : 1h30. Relis 5 min a la fin."},
+ {niveau:"BTS2",type:"QCM",titre:"QCM Examen BTS - 20 questions TEEO",corrige:"Corrige : panacee = solution miracle, jeunes pousses = jeunes entreprises fragiles, injonction = ordre, occulte = cache, promoteur = createur d'entreprise. Reviser le vocabulaire du cours."},
+ {niveau:"LICENCE",type:"Dissertation",titre:"Dissertation : methode et plan",corrige:"Plan dissertation : intro (accroche, problematique, annonce), 2 parties equilibrees, conclusion (reponse + ouverture). Chaque partie : argument + exemple + transition."},
+ {niveau:"LICENCE",type:"Commentaire de texte",titre:"Commentaire de texte litteraire",corrige:"1) Situer le texte (auteur, theme). 2) Degager 2 axes. 3) Analyser style : champs lexicaux, figures, rythme. 4) Conclure : interet du texte."},
+ {niveau:"LICENCE",type:"Synthese",titre:"Synthese de 3 documents",corrige:"Tableau : idees communes aux 3, idees propres a chacun. Plan : 1) Accord des 3 2) Desaccords. Ne pas donner ton avis avant la conclusion."},
+ {niveau:"LICENCE",type:"Analyse + Resume",titre:"L'argumentation",corrige:"Argumenter = these + arguments + exemples. Types : logique, emotion, autorite. Connecteurs : d'abord, ensuite, en outre, cependant, donc. Exemple : argument + 'par exemple a Abidjan...'"},
+ {niveau:"LICENCE",type:"Questions a trous",titre:"La reformulation et les connecteurs",corrige:"Reformuler = dire pareil avec d'autres mots. Exemple : 'L'auteur soutient que...' = 'Selon l'auteur...'. Connecteurs a maitriser : en effet, toutefois, ainsi, par consequent, neanmoins."},
+ {niveau:"LICENCE",type:"Expression Orale",titre:"La presentation orale du memoire",corrige:"Structure : 5 min : problematique, methode, resultats, conclusion. Diapos : 5 max, que des mots-cles. Ne pas lire. Preparer 3 questions possibles du jury."},
+ {niveau:"LICENCE",type:"Expression Orale",titre:"La soutenance L3",corrige:"Tenue propre, voix forte, regard jury. Debut : 'Mesdames, Messieurs, bonjour...' Fin : 'Je vous remercie, je suis pret pour vos questions.' Ne pas dire 'euh' 20 fois."},
+ {niveau:"LICENCE",type:"Analyse seule",titre:"La recherche documentaire",corrige:"Etapes : definir le sujet, chercher dans 3 sources fiables, noter les references, trier, faire un plan. Ne pas copier Wikipedia sans verifier."},
+ {niveau:"LICENCE",type:"Synthese",titre:"La fiche de lecture",corrige:"Fiche : auteur, titre, resume en 10 lignes, 3 idees principales, 2 citations, ton avis en 3 lignes. Utile pour reviser avant l'examen."},
+ {niveau:"LICENCE",type:"Expression Orale",titre:"Le debat contradictoire",corrige:"Regles : ecouter, ne pas couper, argumenter avec 1 exemple, respecter l'autre. Structure : pour / contre / synthese. Exemple : pour ou contre l'IA a l'ecole ?"},
+ {niveau:"LICENCE",type:"Analyse + Resume",titre:"La redaction academique",corrige:"Style academique : phrases completes, pas de langage SMS, pas de 'je pense que' partout. Utiliser : 'il apparait que', 'on constate que', 'en conclusion'."},
+ {niveau:"LICENCE",type:"Examen Licence",titre:"Examen Licence - Dissertation + Resume",corrige:"Examen : 2h. Partie 1 : dissertation (12 pts). Partie 2 : resume (8 pts). Gerer le temps : 1h10 dissertation, 40 min resume, 10 min relecture."},
+ {niveau:"MASTER",type:"Dissertation",titre:"Memoire Master : problematique",corrige:"Problematique = question centrale en 1 phrase, avec un ?. Exemple : 'Comment la communication digitale influence-t-elle la performance des PME a Abidjan ?' Elle guide tout le memoire."},
+ {niveau:"MASTER",type:"Analyse + Resume",titre:"L'introduction du memoire",corrige:"Introduction : contexte, problematique, hypothese, annonce du plan. 2 pages max. Ne pas tout dire dans l'intro."},
+ {niveau:"MASTER",type:"Analyse + Resume",titre:"La conclusion du memoire",corrige:"Conclusion : repondre a la problematique, rappeler les resultats, limites, ouvertures. Ne pas ajouter de nouvelles idees."},
+ {niveau:"MASTER",type:"Synthese",titre:"La revue de litterature",corrige:"Revue = ce que les autres ont deja dit sur ton sujet. Comparer 5 auteurs, montrer ce qui manque, justifier ton sujet. Citer les sources."},
+ {niveau:"MASTER",type:"Analyse seule",titre:"La methodologie de recherche",corrige:"Methodo : qualitatif (entretiens) ou quantitatif (questionnaires). Justifier ton choix, expliquer ton echantillon (ex : 50 etudiants a Abidjan)."},
+ {niveau:"MASTER",type:"Analyse seule",titre:"L'analyse des resultats",corrige:"Presenter les resultats en tableaux, commenter, comparer avec la theorie. Ne pas juste recopier les chiffres, les expliquer."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"La soutenance de Master",corrige:"20 min : 5 min intro, 10 min resultats, 5 min conclusion. Repondre aux questions calmement : 'Merci pour votre question, ...' Ne pas inventer."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"La communication scientifique",corrige:"Clarte : 1 idee par diapo, vocabulaire precis, chiffres exacts. Eviter le jargon inutile. Exemple : presenter une etude en 3 chiffres cles."},
+ {niveau:"MASTER",type:"Synthese",titre:"La publication d'article",corrige:"Article : titre, resume, introduction, methode, resultats, discussion, references. Respecter les normes de la revue."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"Le projet professionnel - Pitch",corrige:"Pitch 3 min : probleme, solution, marche, equipe, besoin. Finir par : 'Je cherche 2 millions FCFA pour lancer.' Parler avec conviction."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"Le leadership",corrige:"Leader = ecouter, decider, motiver. Exemple : un chef qui repartit les taches et felicite. Difference : chef commande, leader inspire."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"La negociation",corrige:"Negocier : preparer son objectif, ecouter l'autre, proposer, faire une concession, conclure par un accord ecrit. Exemple : negocier un salaire ou un prix."},
+ {niveau:"MASTER",type:"Synthese",titre:"La gestion de projet - Rapport",corrige:"Rapport : objectifs, planning, budget, risques, resultats. Utiliser un tableau Gantt. Exemple : projet d'ouverture d'une boutique a Angre."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"La gestion de conflit - Jeu de role",corrige:"Etapes : laisser parler chacun, identifier le vrai probleme, chercher 2 solutions, choisir ensemble. Ne pas crier, ne pas accuser."},
+ {niveau:"MASTER",type:"Analyse + Resume",titre:"La communication de crise",corrige:"Crise = reagir vite, dire la verite, proposer une solution. Exemple : produit defectueux : s'excuser, retirer, rembourser. Ne pas mentir."},
+ {niveau:"MASTER",type:"Analyse + Resume",titre:"La communication interculturelle",corrige:"Idee : chaque culture a ses codes. Exemple : saluer, regarder, parler fort = different selon les pays. Solution : observer, respecter, adapter."},
+ {niveau:"MASTER",type:"Synthese",titre:"La redaction du rapport d'ingenieur",corrige:"Rapport ingenieur : probleme technique, solution proposee, calculs, schemas, conclusion. Phrases courtes, chiffres precis, pas de blabla."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"La presentation technique",corrige:"Presenter un produit : probleme, solution technique, demonstration, avantages, prix. Utiliser 1 schema, 1 chiffre, 1 exemple."},
+ {niveau:"MASTER",type:"Dissertation",titre:"L'innovation et la creativite",corrige:"Problematique : innover, est-ce seulement inventer ? Plan : 1) Innover = ameliorer 2) Creativite = oser. Exemple : Orange Money = innovation en Cote d'Ivoire."},
+ {niveau:"MASTER",type:"Dissertation",titre:"L'entrepreneuriat innovant",corrige:"Plan : 1) Innover pour se demarquer 2) Risques et soutien necessaire. Exemple : start-up qui livre des repas a Abidjan via WhatsApp."},
+ {niveau:"MASTER",type:"Synthese",titre:"Le developpement durable en entreprise",corrige:"Synthese : economique + social + environnement. Exemple : entreprise qui recycle, paye bien, gagne de l'argent. C'est possible si on planifie."},
+ {niveau:"MASTER",type:"Analyse + Resume",titre:"La RSE - Responsabilite societale",corrige:"RSE = entreprise qui respecte l'environnement et les gens. Exemples : tri des dechets, formation des employes, aide au quartier. Avantage : bonne image + clients fideles."},
+ {niveau:"MASTER",type:"Synthese",titre:"La qualite et la performance",corrige:"Qualite = faire bien du premier coup. Performance = resultat + qualite + delai. Exemple : livraison a l'heure + produit sans defaut."},
+ {niveau:"MASTER",type:"Analyse + Resume",titre:"La gestion des ressources humaines",corrige:"GRH = recruter, former, motiver, evaluer. Exemple : entretien annuel, formation Word, prime si objectif atteint."},
+ {niveau:"MASTER",type:"Analyse seule",titre:"Le management",corrige:"Manager = fixer des objectifs clairs, repartir, controler, feliciter. Difference avec chef : manager fait grandir son equipe."},
+ {niveau:"MASTER",type:"Analyse seule",titre:"La prise de decision",corrige:"Decider : lister les options, avantages / inconvenients, choisir, assumer. Exemple : ouvrir ou non une 2e boutique."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"La gestion du temps - Expose",corrige:"Methode : urgent / important, planning de la semaine, dire non aux distractions. Exemple : 1h TEEO, 1h revision, 30 min repos."},
+ {niveau:"MASTER",type:"Analyse + Resume",titre:"La motivation au travail",corrige:"Motiver = salaire + reconnaissance + evolution. Exemple : feliciter en public, former, donner des responsabilites. Un employe motive = 2 fois plus efficace."},
+ {niveau:"MASTER",type:"Analyse + Resume",titre:"La culture d'entreprise",corrige:"Culture = valeurs, habitudes, facon de parler dans l'entreprise. Exemple : entreprise ou on dit bonjour, on s'entraide, on est a l'heure."},
+ {niveau:"MASTER",type:"Dissertation",titre:"IA et expression ecrite : menace ou outil ?",corrige:"Problematique : l'IA remplace-t-elle l'etudiant ? Plan : 1) Danger : copier sans comprendre 2) Outil : corriger, reformuler, s'entrainer. Conclusion : utiliser l'IA pour apprendre, pas pour tricher."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"Les reseaux sociaux professionnels",corrige:"LinkedIn : photo pro, CV clair, poster 1 fois par semaine. Ne pas melanger vie privee et pro. Exemple : post sur ton stage."},
+ {niveau:"MASTER",type:"Expression Orale",titre:"La marque personnelle - Personal branding",corrige:"Marque = ce qu'on dit de toi quand tu n'es pas la. Construire : competences + serieux + visibilite. Exemple : etudiant connu pour ses bons exposes."},
+ {niveau:"MASTER",type:"Dissertation",titre:"L'ethique de l'ingenieur",corrige:"Ethique = ne pas tricher, respecter la securite, proteger l'environnement. Exemple : refuser de construire avec du materiel de mauvaise qualite."},
+ {niveau:"MASTER",type:"Examen Master",titre:"Examen Master - Synthese + Soutenance",corrige:"Examen : 3h. Synthese (10 pts) + soutenance (10 pts). Temps : 1h30 synthese, 1h preparation soutenance, 30 min oral. Relire 10 min."}
+];
+let sujetEntrainementActuel=null;
+function afficherNiveauEntrainement(niveau){
+  let liste=document.getElementById('listeSujetsEntrainement');
+  liste.style.display='block';
+  let filtres=sujetsTEEO.filter(s=>s.niveau===niveau);
+  let titreNiveau=niveau==="BTS1"?"BTS1 - 12 sujets":niveau==="BTS2"?"BTS2 - 9 sujets":niveau==="LICENCE"?"L1 - L2 - L3 - 12 sujets":"M1 - M2 - ING - 34 sujets";
+  let html="<b>"+titreNiveau+" - TEEO - Chaque sujet a son corrige</b><br><span class='small'>Total : "+sujetsTEEO.length+" sujets + "+sujetsTEEO.length+" corriges</span><br><br>";
+  filtres.forEach((s,i)=>{ html+='<button class="btn" style="width:100%;background:#F2F2F2;text-align:left" onclick="ouvrirSujetEntrainement(\''+niveau+'\','+i+')"><b>['+s.type+']</b> - '+s.titre+'</button>'; });
+  liste.innerHTML=html;
+  document.getElementById('sujetEntrainementAffiche').style.display='none';
+}
+function ouvrirSujetEntrainement(niveau,idx){
+  let filtres=sujetsTEEO.filter(s=>s.niveau===niveau);
+  sujetEntrainementActuel=filtres[idx];
+  let box=document.getElementById('sujetEntrainementAffiche');
+  box.style.display='block';
+  box.innerHTML="<b>["+sujetEntrainementActuel.type+"] - "+sujetEntrainementActuel.titre+"</b><br>Niveau : "+niveau+" - TEEO - Francais<br><br><b>SUJET :</b><br>"+sujetEntrainementActuel.titre+"<br><br><b>CONSIGNE :</b><br>Travaille ce sujet en "+sujetEntrainementActuel.type+". Methode Prof BOYA. Bareme : 20 pts.<br><br><b>Tu auras un corrige SPECIFIQUE pour CE sujet, pas un corrige generique.</b>";
+  document.getElementById('reponseEntrainement').style.display='block';
+  document.getElementById('chronoEntrainement').style.display='block';
+  document.getElementById('btnsChronoEntrainement').style.display='flex';
+  document.getElementById('btnVoirCorrigeEntrainement').style.display='block';
+  document.getElementById('btnEnvoyerEntrainement').style.display='block';
+  document.getElementById('corrigeEntrainementAffiche').style.display='none';
+}
+function voirCorrigeEntrainement(){
+  if(!sujetEntrainementActuel){alert("Choisis d'abord un sujet.");return;}
+  let d=document.getElementById('corrigeEntrainementAffiche');
+  d.style.display='block';
+  d.innerHTML="<b>✅ CORRIGE-TYPE SPECIFIQUE - ["+sujetEntrainementActuel.type+"] - "+sujetEntrainementActuel.titre+" - Prof BOYA</b><br><br>"+sujetEntrainementActuel.corrige+"<br><br><b>Rappel methode :</b> Plan en 2 parties, phrases simples, connecteurs, relecture orthographe, nombre de mots exact si resume.";
+}
+remplirClasses(); creerChampsNotes();
 </script></body></html>
